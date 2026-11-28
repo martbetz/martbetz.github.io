@@ -4,8 +4,6 @@ categories: photography computing
 layout: post
 ---
 
-I'm saddened and shocked to learn that the world of broadcasting has lost one of its most comforting and articulate radio presenters and podcast hosts: Howard Hughes. 
-
 If you're not happy, do it yourself (or so the saying goes). So I did. I've been busy beavering away on three different apps that (I hope) will make my life just a little easier.
 
 First up is my hyperfocal guide that's completely customisable on the fly.
