@@ -4,11 +4,11 @@ categories: photography computing
 layout: post
 ---
 
-If you're not happy, do it yourself (or so the saying goes). So I did. I've been busy beavering away on three different apps that (I hope) will make my life just a little easier.
+If you're not happy, do it yourself (or so the saying goes). So I did. I've been busy beavering away on three different apps that should help make life a little easier.
 
 First up is my hyperfocal guide that's completely customisable on the fly.
 
-Next up is my packing list manager&nbso;— so I don't forget that spare lens (or where I've put it).
+Next up is my packing list manager&nbsp;— so I don't forget that spare lens (or where I've put it).
 
 And finally, there's my battery charge logger&nbsp;— so no more dead or dangerous batteries (hopefully).
 
