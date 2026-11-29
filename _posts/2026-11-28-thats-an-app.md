@@ -17,3 +17,7 @@ All of them work in a web browser, none of them require an internet connection (
 I would make them freely available, but I'm far too mean for that. 😉
 
 Anyway... if I'm still not happy, I've no one to blame but myself. 😁
+
+---
+
+P.S. I've now built a forth one for tracking trip expenses&mbsp;— <i>told you I was bored, Bob!</i>
