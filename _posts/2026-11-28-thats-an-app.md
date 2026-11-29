@@ -20,4 +20,4 @@ Anyway... if I'm still not happy, I've no one to blame but myself. 😁
 
 ---
 
-P.S. I've now built a forth one for tracking trip expenses&mbsp;— <i>told you I was bored, Bob!</i>
+P.S. I've now built a forth one for tracking trip expenses&nbsp;— <i>told you I was bored, Bob!</i>
