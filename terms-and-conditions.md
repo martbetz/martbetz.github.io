@@ -103,13 +103,13 @@ By interacting with this website, you (the visitor) hereby subsequently acknowle
 <ul>
 <li>
 (as per the <a href="#privacy">Privacy Policy</a>) 
-while <a href="https://developer.mozilla.org/en-US/docs/Web/javascript">JavaScript</a> is employed by this website to serve an enhanced experience, it is not a critical component of the website’s core operation (that is, with the exception of where/when password-protection has been invoked); it may, therefore, be disabled at the visitor’s sole discretion (browser features permitting)
+while <a href="https://developer.mozilla.org/en-US/docs/Web/javascript">JavaScript</a> is employed by this website both to serve an enhanced experience and enable the use of browser-based applications (when and where applicable), it is not a critical component of the website’s core operation (that is, with the exception of where/when password-protection has been invoked); it may, therefore, be disabled at the visitor’s sole discretion (browser features permitting)
 </li>
 </ul>
 <ul>
 <li>
 (as per the <a href="#privacy">Privacy Policy</a>) 
-this website does employ the use of local storage (when JavaScript is enabled) for the purpose of retaining theme preferences; this website does not employ the use of local storage for any other purpose (such as tracking, profiling, or analytics)
+this website does employ the use of local storage (when JavaScript is enabled) for the purpose of both retaining theme preferences and locally storing application data (when and where applicable); this website does not employ the use of local storage for any other purpose (such as tracking, profiling, or analytics)
 </li>
 </ul>
 <ul>
@@ -191,10 +191,10 @@ This website does not collect data directly (of any kind or in any form); howeve
 This website does not employ the use of cookies, and neither does any of its content; however, the author does reserve the right to use non-affiliated hyperlinks that direct to <a href="#terms-external">external sources</a>.
 </p>
 <p>
-While <a href="https://developer.mozilla.org/en-US/docs/Web/javascript">JavaScript</a> is employed by this website to serve an enhanced experience, it is not a critical component of the website’s core operation (that is, with the exception of where/when password-protection has been invoked); it may, therefore, be disabled at the visitor’s sole discretion (browser features permitting).
+While <a href="https://developer.mozilla.org/en-US/docs/Web/javascript">JavaScript</a> is employed by this website both to serve an enhanced experience and enable the use of browser-based applications (when and where applicable), it is not a critical component of the website’s core operation (that is, with the exception of where/when password-protection has been invoked); it may, therefore, be disabled at the visitor’s sole discretion (browser features permitting).
    </p> 
 <p>
-This website does employ the use of local storage (when JavaScript is enabled) for the purpose of retaining theme preferences; this website does not employ the use of local storage for any other purpose (such as tracking, profiling, or analytics).
+This website does employ the use of local storage (when JavaScript is enabled) for the purpose of both retaining theme preferences and locally storing application data (when and where applicable); this website does not employ the use of local storage for any other purpose (such as tracking, profiling, or analytics).
 </p>
 <p>
    This website does employ the use of <a href="https://fonts.google.com ">  Google fonts</a> (via the Google Fonts Web API) to preserve consistant typography across a range of devices; while every trust is placed in the <a href="https://fonts.google.com/faq#privacy ">Google Fonts Privacy Statement</a>, the author cannot be held responsible should Google breach these terms.
