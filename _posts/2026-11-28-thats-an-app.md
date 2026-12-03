@@ -14,10 +14,12 @@ And finally, there's my battery charge logger&nbsp;— so no more dead or danger
 
 All of them work in a web browser, none of them require an internet connection (though I do have the option), and all of them will output to a simple markdown file. 
 
-I would make them freely available, but I'm far too mean for that. 😉
+I would make them freely available, but I'm far too mean for that.&nbsp;😉
 
-Anyway... if I'm still not happy, I've no one to blame but myself. 😁
+Anyway... if I'm still not happy, I've no one to blame but myself.&nbsp;😁
 
 ---
 
 P.S. I've now built a forth one for tracking trip expenses&nbsp;— <i>told you I was bored, Bob!</i>
+
+P.P.S. And yet another one: a lens-collection database&nbsp;— <i>somebody stop me, Bob!</i>&nbdp;😆
