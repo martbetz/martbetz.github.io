@@ -22,4 +22,4 @@ Anyway... if I'm still not happy, I've no one to blame but myself.&nbsp;😁
 
 P.S. I've now built a forth one for tracking trip expenses&nbsp;— <i>told you I was bored, Bob!</i>
 
-P.P.S. And yet another one: a lens-collection database&nbsp;— <i>somebody stop me, Bob!</i>&nbdp;😆
+P.P.S. And yet another one: a lens-collection database&nbsp;— <i>somebody stop me, Bob!</i>&nbsp;😆
