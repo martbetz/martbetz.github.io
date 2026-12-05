@@ -35,7 +35,12 @@ Clonus is associated with UMN pathology&nbsp;— and, given my thoracic cord iss
 
 In **early July 2026**, I had my next neurology appointment. My clonus was acknowledged, but I passed my UMN exam without any issues for yet another time; we also went over the MRI of my thoracic region, and the neurologist concluded that the clonus was likely a lasting consequence of the cord compression with no obvious evidence of progression.
 
-And that just about brings us up to date. I remain under observation with neurology, and only time will tell how things progress. Right now, though, things aren't going great&nbsp;— nothing's improved at all four months post-op (except for the clonus, which has now somehow magically disappeared&nbsp;🤔), and some things have declined even further. I've got a surgical follow-up next week and a neurology appointment shortly after that&nbsp;— I'm looking forward to neither.
+In **early September 2026**, I suffered a major setback. After three months post-surgery, my legs were starting to feel a fair bit better, and I started doing some exercise that I thought may tax my body a bit more and help make my legs and back stronger. Unfortunately, things went very much in the opposite direction; I overdid it, and my calves just plummeted in function (as of three months later, they have remained in this state).
+
+In **late October 2026**, I had my first follow-up call with my surgeon. I explained that my mobility had declined rather than improved, and we discussed the sudden drop-out of my calf function. He arranged an MRI to check for any mechanical changes (unsuccessful decompression, new or progressive structural problems, etc.), and we'd convene after that. My physio is also aware of the issues, and we decided to stick to telephone appointments as just getting there has now become unmanageable.
+
+**We're now in early December 2026**. Tomorrow, I have the MRI. I also spoke to my GP about my consistent and long-standing low B12, and he arranged for a retest; he's also concerned that I may have a malabsorption problem, so we're checking that out as well. I started taking high-strength B12 supplements back in November, but we may need to go for injections if these aren't doing the trick. B12 is essential for healthy nerve function and repair, so this is and needs to be taken very seriously - especially in my circumstances. I also reached out to a spinal injury charity to get some help and support, and have an appointment in early January.
+
 
 
 
