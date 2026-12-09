@@ -18,12 +18,18 @@ layout: page
     max-width: 280px;
     display: flex;
     flex-direction: column;
-    text-align: left;
+    text-align: left !important;
     padding: 16px 18px;
     border: 1px solid #888888;
     border-radius: 8px;
-    text-decoration: none;
-    color: inherit;
+    text-decoration: none !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
     background: rgba(128, 128, 128, 0.03);
     box-shadow: none !important;
   }
@@ -34,50 +40,77 @@ layout: page
     top: 0 !important;
     box-shadow: none !important;
     border-color: #999;
-    text-decoration: none;
+    text-decoration: none !important;
+    color: inherit !important;
   }
   .app-title {
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: inherit !important;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
   }
+  .app-title > span:first-child {
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: inherit !important;
+  }
   .badge-new {
     align-self: flex-start;
     margin-top: 2px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1;
-    color: white;
-    background: red;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    color: white !important;
+    background: red !important;
     padding: 5px 7px;
     border-radius: 999px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.03em !important;
+    text-transform: none !important;
+    text-decoration: none !important;
   }
   .app-desc {
     margin-top: 1px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    opacity: 0.85;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    line-height: 1.3 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: inherit !important;
+    opacity: 0.85 !important;
   }
   .app-blurb {
     margin-top: 9px;
     padding-top: 9px;
     border-top: 1px solid #888888;
-    font-size: 0.82rem;
-    line-height: 1.2;
-    opacity: 0.75;
+    font-size: 0.82rem !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: inherit !important;
+    opacity: 0.75 !important;
   }
   .intro-text {
-    font-size: 4;
+    font-size: 1.125rem !important;
   }
   .intro-disclaimer {
     display: block;
     margin: 0 2em;
-    font-size: 4;
+    font-size: 1.125rem !important;
   }
   .intro-rule {
     background-color: #ccc;
@@ -86,11 +119,11 @@ layout: page
 
 <div id="intro">
   <p class="intro-text">
-    Welcome to my collection of custom made apps&nbsp;— made with hope of solving life’s problems; likely not helping with many at all. Everything on this page works straight from a web browser.
+    <font size="4">Welcome to my collection of custom made apps&nbsp;— made with hope of solving life’s problems; likely not helping with many at all. Everything on this page works straight from a web browser.</font>
   </p>
   <hr>
   <span class="intro-disclaimer">
-    <b>The following tools are first and foremost intended for my own personal use; while you’re also more than welcome to use them, please keep in mind that you do so entirely at your own discretion and risk&nbsp;— <i>best go read the <a href="">important stuff</a> first, then, Bob.</i></b>
+    <font size="4"><b>The following tools are first and foremost intended for my own personal use; while you’re also more than welcome to use them, please keep in mind that you do so entirely at your own discretion and risk&nbsp;— <i>best go read the <a href="">important stuff</a> first, then, Bob.</i></b></font>
   </span>
   <hr class="intro-rule">
 </div>
