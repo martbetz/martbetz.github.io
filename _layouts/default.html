@@ -8,7 +8,7 @@
   <body>
 
   <script>
-if (localStorage.getItem('theme') === 'dark') {
+if (localStorage.getItem('theme') !== 'light') {
     document.body.classList.add('dark');
 }
 if (localStorage.getItem('imageMode') === 'mf') {
@@ -658,14 +658,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateDial(isDark) {
         if (isDark) {
             document.body.classList.add('dark');
-            dial.style.transform = 'rotate(60deg)';
+            dial.style.transform = 'rotate(0deg)';
         } else {
             document.body.classList.remove('dark');
-            dial.style.transform = 'rotate(0deg)';
+            dial.style.transform = 'rotate(-60deg)';
         }
     }
 
-    const darkMode = localStorage.getItem('theme') === 'dark';
+    const darkMode = localStorage.getItem('theme') !== 'light';
     updateDial(darkMode);
 
     toggle.addEventListener('click', function () {
