@@ -41,12 +41,13 @@ layout: page
     font-size: 1.5rem;
     line-height: 1.2;
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
   }
   .badge-new {
-    padding-top: -15px;
+    align-self: flex-start;
+    margin-top: -4px;
     font-size: 0.8rem;
     font-weight: 700;
     line-height: 1;
@@ -70,25 +71,28 @@ layout: page
     line-height: 1.2;
     opacity: 0.75;
   }
+  .intro-text {
+    font-size: 1.15rem;
+  }
+  .intro-disclaimer {
+    display: block;
+    margin: 0 2em;
+    font-size: 1.15rem;
+  }
+  .intro-rule {
+    background-color: #ccc;
+  }
 </style>
 
 <div id="intro">
-<font size="4">
-Welcome to my collection of custom made apps&nbsp;— made with hope of solving life's problems; likely not helping with many at all. Everything on this page works strait from a web browser.
-</font>
-&nbsp;
-<span style="margin-top:-20px">
-<!-- <hr style="height:0.75px">-->
-<!-- <hr style="background-color: #ccc"> ,-->
-<hr>
-
-</span>
-<span style="display:block; margin-left:2em; margin-right:2em">
-<font size="4">
-<b>The following tools are first and foremost intended for my own personal use; while you're also more than welcome to use them, please keep in mind that you do so entirely at your own discretion and risk&nbsp;— <i>best go read the <a href="">important stuff</a> first, then, young Bob.</i></b>
-</span>
-</font>
-<hr style="background-color: #ccc">
+  <p class="intro-text">
+    Welcome to my collection of custom made apps&nbsp;— made with hope of solving life's problems; likely not helping with many at all. Everything on this page works straight from a web browser.
+  </p>
+  <hr>
+  <span class="intro-disclaimer">
+    <b>The following tools are first and foremost intended for my own personal use; while you're also more than welcome to use them, please keep in mind that you do so entirely at your own discretion and risk&nbsp;— <i>best go read the <a href="">important stuff</a> first, then, young Bob.</i></b>
+  </span>
+  <hr class="intro-rule">
 </div>
 
 <div class="app-grid">
@@ -134,7 +138,7 @@ Welcome to my collection of custom made apps&nbsp;— made with hope of solving 
       <span class="badge-new">NEW</span>
     </div>
     <div class="app-desc">Travel-Expense Log</div>
-    <div class="app-blurb">A lightweight and offline-capable app for manging and logging trip expenses.</div>
+    <div class="app-blurb">A lightweight and offline-capable app for managing and logging trip expenses.</div>
   </a>
 
   <a class="app-card" href="#anncalc">
@@ -143,8 +147,6 @@ Welcome to my collection of custom made apps&nbsp;— made with hope of solving 
       <span class="badge-new">NEW</span>
     </div>
     <div class="app-desc">Annoyance Calculator</div>
-    <div class="app-blurb">A lightweight and offline-capable app for accurately calculating how long it takes before your your candid photography subject gets anoyed with you and punches you on the nose.</div>
+    <div class="app-blurb">A lightweight and offline-capable app for accurately calculating how long it takes before your candid photography subject gets annoyed with you and punches you on the nose.</div>
   </a>
 </div>
-
-<br>
