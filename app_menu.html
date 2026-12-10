@@ -195,7 +195,6 @@ layout: page
     background: var(--bg-colour, #ffffff);
     color: var(--text-colour, #111111);
     font-family: 'Lato', sans-serif;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     overflow-y: auto;
   }
   dialog.anncalc-dialog::backdrop {
@@ -356,7 +355,7 @@ Welcome to my collection of custom made apps&nbsp;— made with hope of solving 
     if (!trigger || !dialog || !messageEl) return;
 
     messageEl.textContent =
-      "Gotcha! 😆 This one's just a space filler — but if I ever <i>do</i> develop another cool app, that'll get posted here instead. 😎";
+      "Gotcha! 😆 This one's just a space filler — but if I ever get around to making another app, that'll get posted here instead. 😎";
 
     trigger.addEventListener('click', function (event) {
       event.preventDefault();
