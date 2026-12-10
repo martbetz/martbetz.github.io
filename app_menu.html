@@ -180,6 +180,53 @@ layout: page
     letter-spacing: 0.4px !important;
     fill: #ffffff !important;
   }
+
+  /* AnnCalc modal dialog */
+  dialog.anncalc-dialog {
+    max-width: 420px;
+    width: calc(100% - 32px);
+    padding: 20px 22px;
+    border: 1px solid #888888;
+    border-radius: 10px;
+    background: var(--bg-colour, #ffffff);
+    color: var(--text-colour, #111111);
+    font-family: 'Lato', sans-serif;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  dialog.anncalc-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .anncalc-dialog-body {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .anncalc-dialog-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .anncalc-dialog-close {
+    padding: 7px 16px;
+    border: 1px solid #888888;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.12);
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .anncalc-dialog-close:hover,
+  .anncalc-dialog-close:focus {
+    background: rgba(128, 128, 128, 0.22);
+    border-color: #999999;
+  }
+  body.merriweather-font dialog.anncalc-dialog,
+  body.merriweather-font dialog.anncalc-dialog * {
+    font-family: 'Lato', sans-serif !important;
+  }
 </style>
 
 <div id="intro">
@@ -259,7 +306,7 @@ Welcome to my collection of custom made apps&nbsp;— made with hope of solving 
     <div class="app-blurb"><font size="2">A lightweight and offline-capable app for managing and logging trip expenses.</font></div>
   </a>
 
-  <a class="app-card" href="#anncalc">
+  <a class="app-card" href="#anncalc" data-anncalc-trigger>
     <div class="app-title">
       <span><font size="5">AnnCalc</font></span>
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
@@ -271,5 +318,48 @@ Welcome to my collection of custom made apps&nbsp;— made with hope of solving 
     <div class="app-blurb"><font size="2">A lightweight and offline-capable app for accurately calculating how long it takes before your candid photography subject gets annoyed with you and punches you on the nose.</font></div>
   </a>
 </div>
+
+<dialog id="anncalc-dialog" class="anncalc-dialog" aria-labelledby="anncalc-dialog-title">
+  <p id="anncalc-dialog-title" class="anncalc-dialog-body"></p>
+  <div class="anncalc-dialog-actions">
+    <button type="button" class="anncalc-dialog-close" data-anncalc-close>Got it</button>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    const trigger = document.querySelector('[data-anncalc-trigger]');
+    const dialog = document.getElementById('anncalc-dialog');
+    const messageEl = document.getElementById('anncalc-dialog-title');
+    const closeBtn = dialog ? dialog.querySelector('[data-anncalc-close]') : null;
+
+    if (!trigger || !dialog || !messageEl) return;
+
+    // Set via textContent so literal angle brackets in "<do>" render verbatim
+    messageEl.textContent =
+      "Gotcha! 😆 This one's just a space filler — but if I ever <do> develop another cool app, that'll get posted here instead. 😎";
+
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        window.alert(messageEl.textContent);
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+    }
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  })();
+</script>
 
 <br>
