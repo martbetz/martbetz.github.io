@@ -98,7 +98,7 @@ layout: page
     fill: #ffffff;
   }
   .app-desc {
-    margin-top: 1px;
+    margin-top: 5px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.5rem;
     font-weight: 600;
