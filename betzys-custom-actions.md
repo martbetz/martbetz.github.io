@@ -109,6 +109,7 @@ layout: page
     opacity: 0.85;
   }
   .app-desc font {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.9rem;
     font-weight: 600;
     font-style: normal;
@@ -216,7 +217,7 @@ Here’s a list of my custom ‘right-click’ desktop actions that I use with Q
 <div align="left">
 
 <p style="margin-top: -0px;">
-All of the executable scripting is contained within the action files; however, there may be situations in the future where (should complexity demand it) seperate scripts will used.
+All of the executable scripting is contained within the action files; however, there may be situations in the future where (should complexity demand it) seperate scripts will be used.
 </p>
 </div>
 </font>
