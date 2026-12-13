@@ -29,13 +29,13 @@ So, I completed my pre-op on the same day as my neurosurgery consultation, and t
 
 Then, in **early June 2026**, I got the call. Three days later, I was on the operating table. 
 
-According to the surgeon, everything went well. I was home by the following day, and that's pretty much where I am to date. The only thing that bothered me at the time was the physio noticing I have clonus in my ankle. 
+According to the surgeon, everything went well. I was home by the following day, and that's pretty much that. The only thing that bothered me at the time was the physio noticing I have clonus in my ankle. 
 
 Clonus is associated with UMN pathology&nbsp;— and, given my thoracic cord issues and previous scares over MND, this confirmation makes me very anxious indeed&nbsp;— however, I have had this for a *very* long time (I just didn't think anything of it), and I also passed the rest of the UMN exam she gave me with flying colours (as I did on three separate previous occasions with both my neurologist and GP). Still...
 
 In **early July 2026**, I had my next neurology appointment. My clonus was acknowledged, but I passed my UMN exam without any issues for yet another time; we also went over the MRI of my thoracic region, and the neurologist concluded that the clonus was likely a lasting consequence of the cord compression with no obvious evidence of progression.
 
-In **early September 2026**, I suffered a major setback. After three months post-surgery, my legs were starting to feel a fair bit better, and I started doing some exercise that I thought may tax my body a bit more and help make my legs and back stronger. Unfortunately, things went very much in the opposite direction; I overdid it, and my calves just plummeted in function (as of three months later, they have remained in this state).
+In **early September 2026**, I suffered a major setback. After three months post-surgery, my legs were starting to feel a bit better, and I started doing some exercise that I thought may tax my body a bit more and help make my legs and back stronger. Unfortunately, things went very much in the opposite direction; I overdid it, and my calves just plummeted in function (as of three months later, they've remained in the same state).
 
 In **late October 2026**, I had my first follow-up call with my surgeon. I explained that my mobility had declined rather than improved, and we discussed the sudden drop-out of my calf function. He arranged an MRI to check for any mechanical changes (unsuccessful decompression, new or progressive structural problems, etc.), and we'd convene after that. My physio is also aware of the issues, and we decided to stick to telephone appointments as just getting there has now become unmanageable.
 
