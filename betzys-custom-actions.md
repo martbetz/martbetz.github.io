@@ -224,8 +224,6 @@ All of the executable scripting is contained within the action files; however, t
 
 ---
 
-<br>
-
 <div class="app-grid">
   <a class="app-card" href="https://raw.githubusercontent.com/martbetz/Custom-Actions/refs/heads/main/calc_sha.desktop">
     <div class="app-title">
@@ -290,7 +288,7 @@ All of the executable scripting is contained within the action files; however, t
 
 <br>
 
-<p style="padding-top: 40px;">
+<p style="padding-top: 0px;">
 <a class="github-button" href="https://github.com/martbetz/Custom-Actions/tree/main" data-size="large" aria-label="View Repo">View Repo</a>
 
 </p>
