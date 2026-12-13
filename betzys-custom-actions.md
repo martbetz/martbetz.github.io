@@ -99,6 +99,7 @@ layout: page
   }
   .app-desc {
     margin-top: 1px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.9rem;
     font-weight: 600;
     font-style: normal;
@@ -145,6 +146,10 @@ layout: page
   body.merriweather-font .app-card,
   body.merriweather-font .app-card * {
     font-family: 'Lato', sans-serif !important;
+  }
+  body.merriweather-font .app-card .app-desc,
+  body.merriweather-font .app-card .app-desc font {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
   }
   body.merriweather-font .app-card {
     font-size: 1rem !important;
@@ -293,4 +298,3 @@ All of the executable scripting is contained within the action files; however, t
 <a class="github-button" href="https://github.com/martbetz/Custom-Actions/tree/main" data-size="large" aria-label="View Repo">View Repo</a>
 
 </p>
-
