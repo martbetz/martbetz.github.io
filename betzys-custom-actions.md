@@ -288,7 +288,7 @@ All of the executable scripting is contained within the action files; however, t
       </svg> -->
     </div>
     <div class="app-desc"><font size="3">ExifTool</font></div>
-    <div class="app-blurb"><font size="2">Displays the exif data of a selected image in the terminal&nbsp;— a quick and light way to view the full EXIF data of any image file right there and then (works great along side a lightweight image viewer such as FEH).</font></div>
+    <div class="app-blurb"><font size="2">Displays the exif data of a selected image in the terminal&nbsp;— a quick and light way to view the full EXIF data of any image file right there and then (works great alongside a lightweight image viewer such as FEH).</font></div>
   </a>
 </div>
 
