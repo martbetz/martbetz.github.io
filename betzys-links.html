@@ -939,7 +939,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 
     countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
     if (headerHr) {
-      headerHr.style.display = q ? "none" : "";
+      headerHr.style.display = (q && !visible) ? "none" : "";
     }
     if (emptyEl) {
       emptyEl.style.display = q && !visible ? "" : "none";
