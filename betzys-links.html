@@ -815,7 +815,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 </div>
 <hr>
 
-
+<!-- 
 <div id="community-resources">
 <h2>Community Resources</h2>
 <ul>
@@ -956,3 +956,292 @@ Please find below my personal list of bookmarks. At some point (most likely neve
   updateFilter();
 })();
 </script>
+-->
+
+<style>
+  mark.bookmark-hit {
+    background: #fff176;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+(function () {
+  var input = document.getElementById("bookmark-filter");
+  var clearBtn = document.getElementById("bookmark-filter-clear");
+  var countEl = document.getElementById("bookmark-filter-count");
+  var emptyEl = document.getElementById("bookmark-filter-empty");
+  var filterBar = document.getElementById("bookmark-filter-bar");
+  var headerHr = (filterBar && filterBar.nextElementSibling && filterBar.nextElementSibling.tagName === "HR")
+    ? filterBar.nextElementSibling
+    : document.querySelector("hr ~ hr ~ hr");
+  var sectionIds = [
+    "software-packages", "software-projects", "software-resources", "software-references", "online-tools",
+    "reference-guides", "reference-articles", "reference-resources", "reference-libraries", "how-to-guides",
+    "buying-guides", "buying-resources", "service-reference", "service-guides", "service-resources",
+    "service-libraries", "archival-resources", "archival-references", "community-projects",
+    "community-resources", "clubs-and-societies", "events"
+  ];
+
+  var sections = sectionIds.map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function tokenizeQuery(raw) {
+    var tokens = [];
+    var re = /(-?"[^"]+"|\S+)/g;
+    var match;
+    while ((match = re.exec(raw)) !== null) {
+      var part = match[0];
+      var negate = false;
+      if (part.charAt(0) === "-") {
+        negate = true;
+        part = part.slice(1);
+      }
+      var exact = false;
+      if (part.length >= 2 && part.charAt(0) === '"' && part.charAt(part.length - 1) === '"') {
+        exact = true;
+        part = part.slice(1, -1);
+      }
+      part = part.trim().toLowerCase();
+      if (part) {
+        tokens.push({ term: part, negate: negate, exact: exact });
+      }
+    }
+    return tokens;
+  }
+
+  function buildTokenRegex(token, isPrefix) {
+    var escaped = escapeRegex(token.term);
+    if (isPrefix) {
+      return new RegExp("(^|[^a-z0-9_])(" + escaped + ")", "gi");
+    }
+    return new RegExp("(^|[^a-z0-9_])(" + escaped + ")(?=[^a-z0-9_]|$)", "gi");
+  }
+
+  function matchesToken(haystack, token) {
+    var re = buildTokenRegex(token, false);
+    var found = re.test(haystack);
+
+    if (!found && !token.exact && token.term.slice(-1) === "*") {
+      var prefix = token.term.slice(0, -1);
+      if (prefix) {
+        var prefixRe = new RegExp("(^|[^a-z0-9_])" + escapeRegex(prefix), "i");
+        found = prefixRe.test(haystack);
+      }
+    }
+    return token.negate ? !found : found;
+  }
+
+  function buildHighlightPatterns(tokens) {
+    var patterns = [];
+    tokens.forEach(function (tok) {
+      if (tok.negate) return;
+      if (tok.term.slice(-1) === "*" && !tok.exact) {
+        var prefix = tok.term.slice(0, -1);
+        if (prefix) {
+          patterns.push(new RegExp("(^|[^a-z0-9_])(" + escapeRegex(prefix) + "[a-z0-9_-]*)", "gi"));
+        }
+      } else {
+        patterns.push(new RegExp("(^|[^a-z0-9_])(" + escapeRegex(tok.term) + ")(?=[^a-z0-9_]|$)", "gi"));
+      }
+    });
+    return patterns;
+  }
+
+  function clearHighlights(li) {
+    var marks = li.querySelectorAll("mark.bookmark-hit");
+    for (var i = marks.length - 1; i >= 0; i--) {
+      var mark = marks[i];
+      var parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    }
+  }
+
+  function highlightItem(li, patterns) {
+    clearHighlights(li);
+    if (!patterns.length) return;
+
+    var walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT, null, false);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim() !== "") {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var ranges = [];
+
+      patterns.forEach(function (re) {
+        re.lastIndex = 0;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          var prefixLen = m[1] ? m[1].length : 0;
+          var start = m.index + prefixLen;
+          var end = start + m[2].length;
+          if (end > start) {
+            ranges.push([start, end]);
+          }
+          if (re.lastIndex === m.index) {
+            re.lastIndex += 1;
+          }
+        }
+      });
+
+      if (!ranges.length) return;
+
+      ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+      var merged = [ranges[0]];
+      for (var i = 1; i < ranges.length; i++) {
+        var prev = merged[merged.length - 1];
+        var curr = ranges[i];
+        if (curr[0] <= prev[1]) {
+          prev[1] = Math.max(prev[1], curr[1]);
+        } else {
+          merged.push(curr);
+        }
+      }
+
+      var frag = document.createDocumentFragment();
+      var cursor = 0;
+      merged.forEach(function (r) {
+        if (r[0] > cursor) {
+          frag.appendChild(document.createTextNode(text.slice(cursor, r[0])));
+        }
+        var mark = document.createElement("mark");
+        mark.className = "bookmark-hit";
+        mark.textContent = text.slice(r[0], r[1]);
+        frag.appendChild(mark);
+        cursor = r[1];
+      });
+      if (cursor < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(cursor)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  function readQueryFromHash() {
+    var h = window.location.hash || "";
+    var match = h.match(/(?:^#|&)q=([^&]*)/);
+    if (!match) return "";
+    try {
+      return decodeURIComponent(match[1].replace(/\+/g, " "));
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function writeQueryToHash(rawQuery) {
+    var trimmed = rawQuery.trim();
+    var nextHash = trimmed ? "#q=" + encodeURIComponent(trimmed) : "";
+    if (window.location.hash === nextHash) return;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", nextHash || (window.location.pathname + window.location.search));
+    } else {
+      window.location.hash = nextHash;
+    }
+  }
+
+  function updateFilter(syncHash) {
+    var raw = input.value;
+    var q = raw.trim().toLowerCase();
+    var tokens = tokenizeQuery(q);
+    var highlightPatterns = q ? buildHighlightPatterns(tokens) : [];
+    var total = 0;
+    var visible = 0;
+
+    if (syncHash) {
+      writeQueryToHash(raw);
+    }
+
+    sections.forEach(function (sec) {
+      var items = Array.prototype.slice.call(sec.querySelectorAll("ul > li"));
+      var secVisible = 0;
+
+      items.forEach(function (li) {
+        total += 1;
+        var text = li.textContent.toLowerCase();
+        var hrefs = Array.prototype.slice.call(li.querySelectorAll("a")).map(function (a) {
+          return (a.getAttribute("href") || "").toLowerCase();
+        }).join(" ");
+        var haystack = text + " " + hrefs;
+
+        var match = !tokens.length || tokens.every(function (tok) {
+          return matchesToken(haystack, tok);
+        });
+
+        li.style.display = match ? "" : "none";
+        if (match) {
+          highlightItem(li, highlightPatterns);
+          secVisible += 1;
+          visible += 1;
+        } else {
+          clearHighlights(li);
+        }
+      });
+
+      sec.style.display = secVisible > 0 ? "" : "none";
+      var hr = sec.nextElementSibling;
+      if (hr && hr.tagName === "HR") {
+        hr.style.display = secVisible > 0 ? "" : "none";
+      }
+    });
+
+    var visibleSections = sections.filter(function (sec) {
+      return sec.style.display !== "none";
+    });
+
+    visibleSections.forEach(function (sec, idx) {
+      var hr = sec.nextElementSibling;
+      if (hr && hr.tagName === "HR") {
+        var isLastVisible = idx === visibleSections.length - 1;
+        hr.style.display = (q && isLastVisible) ? "none" : "";
+      }
+    });
+
+    countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
+    if (headerHr) {
+      headerHr.style.display = (q && !visible) ? "none" : "";
+    }
+    if (emptyEl) {
+      emptyEl.style.display = q && !visible ? "" : "none";
+    }
+  }
+
+  input.addEventListener("input", function () {
+    updateFilter(true);
+  });
+
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    updateFilter(true);
+    input.focus();
+  });
+
+  window.addEventListener("hashchange", function () {
+    var fromHash = readQueryFromHash();
+    if (fromHash !== input.value) {
+      input.value = fromHash;
+      updateFilter(false);
+    }
+  });
+
+  var initialQuery = readQueryFromHash();
+  if (initialQuery) {
+    input.value = initialQuery;
+  }
+  updateFilter(false);
+})();
+</script>
+
