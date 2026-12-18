@@ -920,6 +920,18 @@ Please find below my personal list of bookmarks. At some point (most likely neve
       }
     });
 
+    var visibleSections = sections.filter(function (sec) {
+      return sec.style.display !== "none";
+    });
+
+    visibleSections.forEach(function (sec, idx) {
+      var hr = sec.nextElementSibling;
+      if (hr && hr.tagName === "HR") {
+        var isLastVisible = idx === visibleSections.length - 1;
+        hr.style.display = (q && isLastVisible) ? "none" : "";
+      }
+    });
+
     countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
   }
 
