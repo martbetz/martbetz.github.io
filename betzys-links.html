@@ -879,6 +879,10 @@ Please find below my personal list of bookmarks. At some point (most likely neve
   var clearBtn = document.getElementById("bookmark-filter-clear");
   var countEl = document.getElementById("bookmark-filter-count");
   var emptyEl = document.getElementById("bookmark-filter-empty");
+  var filterBar = document.getElementById("bookmark-filter-bar");
+  var headerHr = (filterBar && filterBar.nextElementSibling && filterBar.nextElementSibling.tagName === "HR")
+    ? filterBar.nextElementSibling
+    : document.querySelector("hr ~ hr ~ hr");
   var sectionIds = [
     "software-packages", "software-projects", "software-resources", "software-references", "online-tools",
     "reference-guides", "reference-articles", "reference-resources", "reference-libraries", "how-to-guides",
@@ -934,7 +938,9 @@ Please find below my personal list of bookmarks. At some point (most likely neve
     });
 
     countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
-    document.querySelector("hr ~ hr ~ hr").style.display = q && !visible ? "none" : "";
+    if (headerHr) {
+      headerHr.style.display = q ? "none" : "";
+    }
     if (emptyEl) {
       emptyEl.style.display = q && !visible ? "" : "none";
     }
