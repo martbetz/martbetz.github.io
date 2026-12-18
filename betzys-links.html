@@ -933,6 +933,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
     });
 
     countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
+    document.querySelector("hr ~ hr ~ hr").style.display = q && !visible ? "none" : "";
   }
 
   input.addEventListener("input", updateFilter);
