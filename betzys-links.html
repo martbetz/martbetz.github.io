@@ -21,7 +21,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 </span>
 <span style="display:block; margin-left:2em; margin-right:2em">
 <font size="4">
-<b>I’ve included this list here for general reference only. Please note that<!--, with the exception of <a href="https://martbetz.github.io">JPEG Junkie</a> and <a href="https://github.com/martbetz/The-Promura-Project">The Promura Project</a>,--> I’m neither affiliated with nor endorsing any of the following content.</b>
+<b>I’ve included this list here for general reference only. Please note that<!--, with the exception of <a href="https://martbetz.github.io">JPEG Junkie</a> and <a href="https://github.com/martbetz/The-Promura-Project">The Promura-Project</a>,--> I’m neither affiliated with nor endorsing any of the following content.</b>
 </font>
 </span>
 <hr style="background-color: #ccc">
@@ -102,11 +102,18 @@ Please find below my personal list of bookmarks. At some point (most likely neve
     text-align: center;
     box-sizing: border-box;
   }
+
+  mark.bookmark-hit {
+    background: #fff176;
+    color: #000;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
 </style>
 
 <div id="bookmark-filter-bar" style="margin: 1em 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 5px;">
   <div style="display: flex; align-items: center; gap: 8px; width: 100%; max-width: 460px; box-sizing: border-box;">
-    <input id="bookmark-filter" type="search" placeholder="Filter links by name, description, or URL..." aria-label="Filter links" style="padding: 6px 10px; margin: 0; flex: 1 1 auto; min-width: 120px; box-sizing: border-box;">
+    <input id="bookmark-filter" type="search" placeholder="Filter links by name, description, or url:..." aria-label="Filter links" style="padding: 6px 10px; margin: 0; flex: 1 1 auto; min-width: 120px; box-sizing: border-box;">
     <button id="bookmark-filter-clear" type="button" style="padding: 6px 10px; margin: 0; width: 64px; flex: 0 0 64px; box-sizing: border-box;">Clear</button>
   </div>
   <div style="width: 100%; max-width: 460px; padding-right: 72px; box-sizing: border-box; text-align: center;">
@@ -173,7 +180,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 <li><a href="https://github.com/jonjomckay/fritter">Fritter</a> - a free and open-source Twitter client for Android</li>
 <li><a href="https://github.com/whyorean/AuroraStore">Aurora Store</a> - a free and open-source alternative to the Google Play Store client for Android</li>
 <li><a href="https://git-scm.com">Git</a> - a free and open-source version-control system</li>
-<li><a href="https://git-lfs.github.com">Git LFS</a> - a free and open-source Git extension for managing large binary files</li>
+<li><a href="https://git-lfs.github.io">Git LFS</a> - a free and open-source Git extension for managing large binary files</li>
 <li><a href="https://git-annex.branchable.com/">git-annex</a> - a free and open-source tool for externally managing large files with Git</li>
 <li><a href="https://github.com/jesseduffield/lazygit">lazygit</a> - a free and open-source terminal UI for Git</li>
 <li><a href="https://klaussinani.github.io/tusk/">Tusk</a> - a free and open-source alternative to Evernote</li>
@@ -815,7 +822,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 </div>
 <hr>
 
-<!-- 
+
 <div id="community-resources">
 <h2>Community Resources</h2>
 <ul>
@@ -895,101 +902,6 @@ Please find below my personal list of bookmarks. At some point (most likely neve
     return document.getElementById(id);
   }).filter(Boolean);
 
-  function updateFilter() {
-    var q = input.value.trim().toLowerCase();
-    var total = 0;
-    var visible = 0;
-
-    sections.forEach(function (sec) {
-      var items = Array.prototype.slice.call(sec.querySelectorAll("ul > li"));
-      var secVisible = 0;
-
-      items.forEach(function (li) {
-        total += 1;
-        var text = li.textContent.toLowerCase();
-        var hrefs = Array.prototype.slice.call(li.querySelectorAll("a")).map(function (a) {
-          return (a.getAttribute("href") || "").toLowerCase();
-        }).join(" ");
-        var match = !q || text.indexOf(q) !== -1 || hrefs.indexOf(q) !== -1;
-        li.style.display = match ? "" : "none";
-        if (match) {
-          secVisible += 1;
-          visible += 1;
-        }
-      });
-
-      sec.style.display = secVisible > 0 ? "" : "none";
-      var hr = sec.nextElementSibling;
-      if (hr && hr.tagName === "HR") {
-        hr.style.display = secVisible > 0 ? "" : "none";
-      }
-    });
-
-    var visibleSections = sections.filter(function (sec) {
-      return sec.style.display !== "none";
-    });
-
-    visibleSections.forEach(function (sec, idx) {
-      var hr = sec.nextElementSibling;
-      if (hr && hr.tagName === "HR") {
-        var isLastVisible = idx === visibleSections.length - 1;
-        hr.style.display = (q && isLastVisible) ? "none" : "";
-      }
-    });
-
-    countEl.textContent = q ? ("Showing " + visible + " of " + total + " links") : ("Total links: " + total);
-    if (headerHr) {
-      headerHr.style.display = (q && !visible) ? "none" : "";
-    }
-    if (emptyEl) {
-      emptyEl.style.display = q && !visible ? "" : "none";
-    }
-  }
-
-  input.addEventListener("input", updateFilter);
-  clearBtn.addEventListener("click", function () {
-    input.value = "";
-    updateFilter();
-    input.focus();
-  });
-
-  updateFilter();
-})();
-</script>
--->
-
-<style>
-  <style>
-  mark.bookmark-hit {
-    background: #fff176; /* or #000 if you want a solid black highlight block */
-    color: #000;          /* or #fff if background is #000 */
-    padding: 0 2px;
-    border-radius: 2px;
-  }
-</style>
-
-<script>
-(function () {
-  var input = document.getElementById("bookmark-filter");
-  var clearBtn = document.getElementById("bookmark-filter-clear");
-  var countEl = document.getElementById("bookmark-filter-count");
-  var emptyEl = document.getElementById("bookmark-filter-empty");
-  var filterBar = document.getElementById("bookmark-filter-bar");
-  var headerHr = (filterBar && filterBar.nextElementSibling && filterBar.nextElementSibling.tagName === "HR")
-    ? filterBar.nextElementSibling
-    : document.querySelector("hr ~ hr ~ hr");
-  var sectionIds = [
-    "software-packages", "software-projects", "software-resources", "software-references", "online-tools",
-    "reference-guides", "reference-articles", "reference-resources", "reference-libraries", "how-to-guides",
-    "buying-guides", "buying-resources", "service-reference", "service-guides", "service-resources",
-    "service-libraries", "archival-resources", "archival-references", "community-projects",
-    "community-resources", "clubs-and-societies", "events"
-  ];
-
-  var sections = sectionIds.map(function (id) {
-    return document.getElementById(id);
-  }).filter(Boolean);
-
   function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
@@ -1043,7 +955,7 @@ Please find below my personal list of bookmarks. At some point (most likely neve
   function buildHighlightPatterns(tokens) {
     var patterns = [];
     tokens.forEach(function (tok) {
-      if (tok.negate) return;
+      if (tok.negate || tok.term.indexOf("url:") === 0) return;
       if (tok.term.slice(-1) === "*" && !tok.exact) {
         var prefix = tok.term.slice(0, -1);
         if (prefix) {
@@ -1176,10 +1088,17 @@ Please find below my personal list of bookmarks. At some point (most likely neve
         var hrefs = Array.prototype.slice.call(li.querySelectorAll("a")).map(function (a) {
           return (a.getAttribute("href") || "").toLowerCase();
         }).join(" ");
-        var haystack = text + " " + hrefs;
 
         var match = !tokens.length || tokens.every(function (tok) {
-          return matchesToken(haystack, tok);
+          if (tok.term.indexOf("url:") === 0) {
+            var urlTok = {
+              term: tok.term.slice(4),
+              negate: tok.negate,
+              exact: tok.exact
+            };
+            return matchesToken(hrefs, urlTok);
+          }
+          return matchesToken(text, tok);
         });
 
         li.style.display = match ? "" : "none";
@@ -1245,4 +1164,3 @@ Please find below my personal list of bookmarks. At some point (most likely neve
   updateFilter(false);
 })();
 </script>
-
