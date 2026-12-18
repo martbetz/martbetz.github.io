@@ -56,11 +56,16 @@ Please find below my personal list of bookmarks. At some point (most likely neve
 
 <hr>
 
-<div id="bookmark-filter-bar" style="margin: 1em 0;">
-  <input id="bookmark-filter" type="search" placeholder="Filter links by name, description, or URL..." aria-label="Filter links" style="padding: 6px 10px; width: 100%; max-width: 260px;">
-  <button id="bookmark-filter-clear" type="button" style="padding: 6px 10px;">Clear</button>
-  <span id="bookmark-filter-count" style="margin-left: 8px;"></span>
+
+<div id="bookmark-filter-bar" style="margin: 1em 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px;">
+  <div style="display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 460px;">
+    <input id="bookmark-filter" type="search" placeholder="Filter links by name, description, or URL..." aria-label="Filter links" style="padding: 6px 10px; flex: 1 1 auto; min-width: 120px; box-sizing: border-box;">
+    <button id="bookmark-filter-clear" type="button" style="padding: 6px 10px; flex: 0 0 auto;">Clear</button>
+  </div>
+  <span id="bookmark-filter-count"></span>
 </div>
+
+
 
 <hr>
 
