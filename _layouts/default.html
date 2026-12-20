@@ -533,6 +533,8 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
 
 .camera-button-wrapper {
     position: relative;
+    display: block;
+    text-decoration: none;
     cursor: pointer;
     user-select: none;
     transform: scale(0.2625);
@@ -616,9 +618,9 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
     </div>
 
     <!-- Menu Button -->
-    <div class="camera-button-wrapper"
-         onclick="window.location.href='https://martbetz.github.io/camera-menu-3';"
-         title="Camera Menu">
+    <a class="camera-button-wrapper"
+       href="https://martbetz.github.io/camera-menu-3"
+       title="Camera Menu">
 
         <div class="camera-button">
             <div class="camera-icon">
@@ -629,12 +631,12 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
                 </svg>
             </div>
         </div>
-    </div>
+    </a>
 
     <!-- Playback Button -->
-    <div class="camera-button-wrapper"
-         onclick="window.location.href='https://martbetz.github.io/camera_menu';"
-         title="Playback">
+    <a class="camera-button-wrapper"
+       href="https://martbetz.github.io/camera_menu"
+       title="Playback">
 
         <div class="camera-button">
             <div class="camera-icon">
@@ -643,7 +645,7 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
                 </svg>
             </div>
         </div>
-    </div>
+    </a>
 
 </div>
 
