@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FUJIFILM Menu</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b0b0b;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.menu-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+}
+
+.menu-panel {
+    width: 100%;
+    max-width: 320px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #181818;
+    border: 1px solid #3c3c3c;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+}
+
+.menu-header {
+    height: 36px;
+    background: #242424;
+    border-bottom: 1px solid #3c3c3c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+.menu-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    padding: 10px 12px;
+    color: #e0e0e0;
+    border-bottom: 1px solid #282828;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+}
+
+.menu-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.menu-item.active {
+    background: #0055ec;
+    color: #ffffff;
+}
+
+.arrow {
+    opacity: 0.8;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.menu-footer {
+    height: 32px;
+    background: #202020;
+    border-top: 1px solid #3c3c3c;
+    color: #9a9a9a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 11px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+}
+
+.menu-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-ok,
+.menu-back {
+    cursor: pointer;
+}
+
+.menu-ok.ready {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.menu-back {
+    color: #e74c3c;
+}
+
+@media (max-height: 480px) {
+    .menu-screen {
+        padding: 12px 10px;
+    }
+
+    .menu-header {
+        height: 30px;
+        font-size: 11px;
+    }
+
+    .menu-item {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .menu-icon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .menu-footer {
+        height: 26px;
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="menu-screen">
+    <div class="menu-panel">
+        <div class="menu-header">SETTINGS</div>
+
+        <div class="menu-body">
+            <!-- APPS -->
+            <div class="menu-item active" data-url="https://martbetz.github.io/app_menu.html#jmarkgen">
+                <span class="menu-label">
+                    <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                        <rect x="4" y="4" width="8" height="8" rx="1" />
+                        <path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6h2.5M1.5 10h2.5M12 6h2.5M12 10h2.5" />
+                    </svg>
+                    <span>FIRMWARE</span>
+                </span>
+                <span class="arrow">►</span>
+            </div>
+
+            <!-- SCRIPTS -->
+           <!-- <div class="menu-item" data-url="https://www.google.com">
+                <span class="menu-label">
+                    <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                        <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+                        <circle cx="5.5" cy="4" r="1.5" fill="#181818" />
+                        <circle cx="10.5" cy="8" r="1.5" fill="#181818" />
+                        <circle cx="7" cy="12" r="1.5" fill="#181818" />
+                    </svg>
+                    <span>PRESETS</span>
+                </span>
+                <span class="arrow">►</span>
+            </div> -->
+
+                        <!-- ACTIONS -->
+            <div class="menu-item" data-url="https://martbetz.github.io/betzys-custom-actions.html">
+                <span class="menu-label">
+                    <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="8" r="2.2" />
+                        <path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" />
+                    </svg>
+                    <span>CONFIGS</span>
+                </span>
+                <span class="arrow">►</span>
+            </div>
+            
+
+            <!-- BOOKMARKS-->
+            <div class="menu-item" data-url="https://martbetz.github.io/betzys-links.html">
+                <span class="menu-label">
+                    <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="8" cy="11.5" r="1.4" fill="currentColor" stroke="none" />
+                        <path d="M5.4 9.1a3.7 3.7 0 0 1 5.2 0" />
+                        <path d="M3.1 6.8a7 7 0 0 1 9.8 0" />
+                    </svg>
+                    <span>COMMS</span>
+                </span>
+                <span class="arrow">►</span>
+            </div>
+        </div>
+
+        <div class="menu-footer">
+            <span>PAGE 1 / 1</span>
+            <span class="menu-actions"><span class="menu-back" id="backBtn">BACK</span><span class="menu-ok ready" id="okBtn">OK</span></span>
+        </div>
+    </div>
+</div>
+
+<script>
+const items = document.querySelectorAll(".menu-item");
+const okBtn = document.getElementById("okBtn");
+let selectedItem = document.querySelector(".menu-item.active") || null;
+
+function setOkReady(ready) {
+    okBtn.classList.toggle("ready", ready);
+}
+
+setOkReady(Boolean(selectedItem));
+
+items.forEach((item) => {
+    item.addEventListener("click", () => {
+        items.forEach((i) => i.classList.remove("active"));
+        item.classList.add("active");
+        selectedItem = item;
+        setOkReady(true);
+    });
+});
+
+okBtn.addEventListener("click", () => {
+    if (!selectedItem) return;
+    const url = selectedItem.dataset.url;
+    if (url) {
+        window.location.href = url;
+    }
+});
+
+document.getElementById("backBtn").addEventListener("click", () => {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "/";
+    }
+});
+</script>
+
+</body>
+</html>
