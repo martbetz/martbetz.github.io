@@ -70,6 +70,7 @@ body {
     font-size: 13px;
     cursor: pointer;
     user-select: none;
+    text-decoration: none;
     transition: background 0.1s;
 }
 
@@ -124,6 +125,7 @@ body {
 .menu-ok,
 .menu-back {
     cursor: pointer;
+    text-decoration: none;
 }
 
 .menu-ok.ready {
@@ -133,6 +135,19 @@ body {
 
 .menu-back {
     color: #e74c3c;
+}
+
+/* No-JS fallback: rows become direct links, highlight on hover/focus, hide OK */
+html.no-js .menu-ok,
+.menu-fallback-link {
+    display: none;
+}
+
+html.no-js .menu-item:hover,
+html.no-js .menu-item:focus-visible {
+    background: #0055ec;
+    color: #ffffff;
+    outline: none;
 }
 
 @media (max-height: 480px) {
@@ -161,8 +176,15 @@ body {
     }
 }
 </style>
+<script>
+document.documentElement.classList.remove("no-js");
+</script>
 </head>
-<body>
+<body class="no-js">
+<script>
+document.body.classList.remove("no-js");
+document.documentElement.classList.add("js");
+</script>
 
 <div class="menu-screen">
     <div class="menu-panel">
@@ -170,7 +192,7 @@ body {
 
         <div class="menu-body">
             <!-- APPS -->
-            <div class="menu-item active" data-url="https://martbetz.github.io/app_menu.html#jmarkgen">
+            <a class="menu-item active" href="https://martbetz.github.io/app_menu.html#jmarkgen" data-url="https://martbetz.github.io/app_menu.html#jmarkgen">
                 <span class="menu-label">
                     <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                         <rect x="4" y="4" width="8" height="8" rx="1" />
@@ -179,10 +201,10 @@ body {
                     <span>FIRMWARE</span>
                 </span>
                 <span class="arrow">►</span>
-            </div>
+            </a>
 
             <!-- SCRIPTS -->
-           <!-- <div class="menu-item" data-url="https://www.google.com">
+            <!-- <a class="menu-item" href="https://www.google.com" data-url="https://www.google.com">
                 <span class="menu-label">
                     <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
                         <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
@@ -193,10 +215,10 @@ body {
                     <span>PRESETS</span>
                 </span>
                 <span class="arrow">►</span>
-            </div> -->
+            </a> -->
 
-                        <!-- ACTIONS -->
-            <div class="menu-item" data-url="https://martbetz.github.io/betzys-custom-actions.html">
+            <!-- ACTIONS -->
+            <a class="menu-item" href="https://martbetz.github.io/betzys-custom-actions.html" data-url="https://martbetz.github.io/betzys-custom-actions.html">
                 <span class="menu-label">
                     <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="8" cy="8" r="2.2" />
@@ -205,11 +227,10 @@ body {
                     <span>CONFIGS</span>
                 </span>
                 <span class="arrow">►</span>
-            </div>
-            
+            </a>
 
-            <!-- BOOKMARKS-->
-            <div class="menu-item" data-url="https://martbetz.github.io/betzys-links.html">
+            <!-- BOOKMARKS -->
+            <a class="menu-item" href="https://martbetz.github.io/betzys-links.html" data-url="https://martbetz.github.io/betzys-links.html">
                 <span class="menu-label">
                     <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
                         <circle cx="8" cy="11.5" r="1.4" fill="currentColor" stroke="none" />
@@ -219,15 +240,26 @@ body {
                     <span>COMMS</span>
                 </span>
                 <span class="arrow">►</span>
-            </div>
+            </a>
         </div>
 
         <div class="menu-footer">
             <span>PAGE 1 / 1</span>
-            <span class="menu-actions"><span class="menu-back" id="backBtn">BACK</span><span class="menu-ok ready" id="okBtn">OK</span></span>
+            <span class="menu-actions">
+                <a class="menu-back" id="backBtn" href="/">BACK</a>
+                <span class="menu-ok ready" id="okBtn">OK</span>
+            </span>
         </div>
     </div>
 </div>
+
+<noscript>
+<style>
+.menu-ok { display: none !important; }
+.menu-item:hover,
+.menu-item:focus-visible { background: #0055ec; color: #ffffff; outline: none; }
+</style>
+</noscript>
 
 <script>
 const items = document.querySelectorAll(".menu-item");
@@ -241,7 +273,8 @@ function setOkReady(ready) {
 setOkReady(Boolean(selectedItem));
 
 items.forEach((item) => {
-    item.addEventListener("click", () => {
+    item.addEventListener("click", (event) => {
+        event.preventDefault();
         items.forEach((i) => i.classList.remove("active"));
         item.classList.add("active");
         selectedItem = item;
@@ -251,13 +284,14 @@ items.forEach((item) => {
 
 okBtn.addEventListener("click", () => {
     if (!selectedItem) return;
-    const url = selectedItem.dataset.url;
+    const url = selectedItem.dataset.url || selectedItem.getAttribute("href");
     if (url) {
         window.location.href = url;
     }
 });
 
-document.getElementById("backBtn").addEventListener("click", () => {
+document.getElementById("backBtn").addEventListener("click", (event) => {
+    event.preventDefault();
     if (window.history.length > 1) {
         window.history.back();
     } else {
