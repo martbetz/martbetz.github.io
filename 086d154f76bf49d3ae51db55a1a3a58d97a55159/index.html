@@ -51,9 +51,10 @@ paginate: true
     object-fit: cover;
   }
 
-   === SCALE_HERO_START (comment out this whole block to disable scaling) ===
+  /* === SCALE_HERO_START (wrap rules in /* ... */ to disable scaling) === */
   .jpeg-title,
-  .jpeg-title-scale {
+  .jpeg-title-scale,
+  .jpeg-title-scale span {
     font-size: clamp(28px, 4.4vw, 60px) !important;
   }
 
