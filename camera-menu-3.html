@@ -219,7 +219,7 @@ document.documentElement.classList.add("js");
 
         <div class="menu-body">
             <!-- LEGALITIES -->
-            <a class="menu-item active" href="https://martbetz.github.io/terms-and-conditions.html" data-url="https://martbetz.github.io/terms-and-conditions.html">
+            <a class="menu-item" href="https://martbetz.github.io/terms-and-conditions.html" data-url="https://martbetz.github.io/terms-and-conditions.html">
                 <span class="menu-label">
                     <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                         <rect x="4" y="4" width="8" height="8" rx="1" />
@@ -229,7 +229,7 @@ document.documentElement.classList.add("js");
                 </span>
                 <span class="arrow">►</span>
             </a>
-            
+
             <!-- TEST PAGE -->
             <a class="menu-item" href="https://martbetz.github.io/test.html" data-url="https://martbetz.github.io/test.html">
                 <span class="menu-label">
@@ -267,7 +267,7 @@ document.documentElement.classList.add("js");
                     <span>WIRELESS</span>
                 </span>
                 <span class="arrow">►</span>
-            </a>     
+            </a>
 
             <!-- BLUETOOTH (RSS feed) -->
             <a class="menu-item" href="https://martbetz.github.io/feed" data-url="https://martbetz.github.io/feed">
@@ -278,14 +278,14 @@ document.documentElement.classList.add("js");
                     <span>BLUETOOTH</span>
                 </span>
                 <span class="arrow">►</span>
-            </a>          
+            </a>
         </div>
 
         <div class="menu-footer">
             <span>PAGE 1 / 1</span>
             <span class="menu-actions">
                 <a class="menu-back" id="backBtn" href="/">BACK</a>
-                <span class="menu-ok ready" id="okBtn">OK</span>
+                <!-- <span class="menu-ok ready" id="okBtn">OK</span> -->
             </span>
         </div>
     </div>
@@ -303,8 +303,10 @@ document.documentElement.classList.add("js");
 const items = document.querySelectorAll(".menu-item");
 const okBtn = document.getElementById("okBtn");
 let selectedItem = document.querySelector(".menu-item.active") || null;
+let navTimer = null;
 
 function setOkReady(ready) {
+    if (!okBtn) return;
     okBtn.classList.toggle("ready", ready);
 }
 
@@ -317,19 +319,30 @@ items.forEach((item) => {
         item.classList.add("active");
         selectedItem = item;
         setOkReady(true);
+
+        const url = item.dataset.url || item.getAttribute("href");
+        if (!url) return;
+
+        clearTimeout(navTimer);
+        navTimer = setTimeout(() => {
+            window.location.href = url;
+        }, 500);
     });
 });
 
-okBtn.addEventListener("click", () => {
-    if (!selectedItem) return;
-    const url = selectedItem.dataset.url || selectedItem.getAttribute("href");
-    if (url) {
-        window.location.href = url;
-    }
-});
+if (okBtn) {
+    okBtn.addEventListener("click", () => {
+        if (!selectedItem) return;
+        const url = selectedItem.dataset.url || selectedItem.getAttribute("href");
+        if (url) {
+            window.location.href = url;
+        }
+    });
+}
 
 document.getElementById("backBtn").addEventListener("click", (event) => {
     event.preventDefault();
+    clearTimeout(navTimer);
     if (window.history.length > 1) {
         window.history.back();
     } else {
