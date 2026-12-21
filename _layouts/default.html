@@ -808,5 +808,32 @@ body {
 }
 </style>
 
+<style>
+  /* Mirror the top desktop frame gap at the bottom on all viewports */
+  html {
+    background: #555555;
+  }
+
+  body {
+    max-width: none;
+    margin: 20px auto 40px;
+    background: var(--bg-colour);
+  }
+
+  @media screen and (min-width: 600px) {
+    body {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+  }
+
+  @media screen and (min-width: 1140px) {
+    body {
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+  }
+</style>
+
 </body>
 </html>
