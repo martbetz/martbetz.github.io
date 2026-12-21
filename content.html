@@ -4,76 +4,25 @@ layout: page
 ---
 
 <style>
-  .content-hub {
-    max-width: 960px;
-    margin: 1.5rem auto 0 auto;
-    padding: 0 4px;
-    font-family: 'Lato', sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    font-style: normal;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text-colour);
-  }
-
-  .content-hub h2 {
-    margin: 0;
-    font-family: 'Lato', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    font-style: normal;
-    line-height: 1.2;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text-colour);
-  }
-
-  .content-intro {
-    max-width: 68ch;
-    margin: 1.5rem auto 0 auto;
-    margin-top: -15px;
-    padding-top: 10px;
-    font-family: 'Lato', sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 1.6;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text-colour);
-  }
-
-  .content-rule {
-    border: 0;
-    border-top: 1px solid #888888;
-    opacity: 0.4;
-    margin: 1.5rem auto 0 auto;
-  }
-
-  .content-grid {
+  .app-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: stretch;
     gap: 16px;
     margin: 1.5rem auto 0 auto;
     margin-top: 50px;
     max-width: 900px;
   }
-
-  .content-card {
-    flex: 1 1 280px;
-    max-width: 440px;
+  .app-card {
+    flex: 1 1 240px;
+    max-width: 280px;
     display: flex;
     flex-direction: column;
     text-align: left;
     padding: 16px 18px;
     border: 1px solid #888888;
     border-radius: 8px;
-    background: rgba(128, 128, 128, 0.03);
-    box-shadow: none;
-    min-width: 0;
+    text-decoration: none;
     color: var(--text-colour);
     font-family: 'Lato', sans-serif;
     font-size: 1rem;
@@ -81,34 +30,98 @@ layout: page
     font-style: normal;
     letter-spacing: normal;
     text-transform: none;
+    background: rgba(128, 128, 128, 0.03);
+    box-shadow: none;
   }
-
-  .content-card h3 {
-    margin: 0 0 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #888888;
-    font-family: 'Lato', sans-serif;
-    font-size: 1.25rem;
+  .app-card:link,
+  .app-card:visited,
+  .app-card:hover,
+  .app-card:focus,
+  .app-card:active {
+    transform: none;
+    top: 0;
+    box-shadow: none;
+    border-color: #999;
+    text-decoration: none;
+    color: var(--text-colour);
+  }
+  .app-title {
     font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
     font-style: normal;
-    line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .app-title > span:first-child,
+  .app-title > span:first-child font {
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--link-colour);
+  }
+  .app-card:visited .app-title > span:first-child,
+  .app-card:visited .app-title > span:first-child font {
+    color: var(--link-visited-colour);
+  }
+  .app-card:hover .app-title > span:first-child,
+  .app-card:hover .app-title > span:first-child font,
+  .app-card:focus .app-title > span:first-child,
+  .app-card:focus .app-title > span:first-child font {
+    color: var(--link-hover-colour);
+  }
+  .app-card:active .app-title > span:first-child,
+  .app-card:active .app-title > span:first-child font {
+    color: var(--link-active-colour);
+  }
+  .badge-new {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 2px;
+    width: 42px;
+    height: 20px;
+    display: inline-block;
+    overflow: visible;
+  }
+  .badge-new text {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    fill: #ffffff;
+  }
+  .app-desc {
+    margin-top: 1px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.3;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-colour);
+    opacity: 0.85;
+  }
+  .app-desc font {
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.3;
     letter-spacing: normal;
     text-transform: none;
     color: var(--text-colour);
   }
-
-  .content-card .digest-heading {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .digest-note {
-    display: block;
-    margin-top: 4px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #888888;
-    font-family: 'Lato', sans-serif;
-    font-size: 0.85rem;
+  .app-blurb {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid #888888;
+    font-size: 0.82rem;
     font-weight: 400;
     font-style: normal;
     line-height: 1.2;
@@ -117,116 +130,130 @@ layout: page
     color: var(--text-colour);
     opacity: 0.75;
   }
-
-  .content-card ul {
-    margin: 0;
-    padding-left: 1.15rem;
-    font-family: 'Lato', sans-serif;
-    font-size: 0.92rem;
+  .app-blurb font {
+    font-size: 0.82rem;
     font-weight: 400;
     font-style: normal;
-    line-height: 1.5;
+    line-height: 1.2;
     letter-spacing: normal;
     text-transform: none;
     color: var(--text-colour);
   }
-
-  .content-card li {
+  .app-blurb ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    line-height: 1.5;
+  }
+  .app-blurb li {
     margin: 0.3rem 0;
   }
 
-  .content-outro {
-    max-width: 68ch;
-    margin: 1.5rem auto 0 auto;
-    padding-top: 40px;
-    font-family: 'Lato', sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 1.6;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text-colour);
-  }
-
-  @media (max-width: 600px) {
-    .content-card {
-      flex: 1 1 100%;
-      max-width: 100%;
-    }
-  }
-
-  /* Keep hub, cards, and text immune to Merriweather font mode in the layout */
-  body.merriweather-font .content-hub,
-  body.merriweather-font .content-hub * {
+  /* Keep cards and NEW badge immune to Merriweather font mode in the layout */
+  body.merriweather-font .app-card,
+  body.merriweather-font .app-card * {
     font-family: 'Lato', sans-serif !important;
   }
-  body.merriweather-font .content-card {
+  body.merriweather-font .app-card {
     font-size: 1rem !important;
     font-weight: 400 !important;
     line-height: normal !important;
   }
-  body.merriweather-font .content-hub h2 {
+  body.merriweather-font .app-card .app-title,
+  body.merriweather-font .app-card .app-title > span:first-child,
+  body.merriweather-font .app-card .app-title > span:first-child font {
     font-size: 1.5rem !important;
     font-weight: 700 !important;
     line-height: 1.2 !important;
   }
-  body.merriweather-font .content-card h3 {
-    font-size: 1.25rem !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
+  body.merriweather-font .app-card .app-desc,
+  body.merriweather-font .app-card .app-desc font {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
   }
-  body.merriweather-font .digest-note {
-    font-size: 0.85rem !important;
+  body.merriweather-font .app-card .app-blurb,
+  body.merriweather-font .app-card .app-blurb font {
+    font-size: 0.82rem !important;
     font-weight: 400 !important;
     line-height: 1.2 !important;
   }
-  body.merriweather-font .content-card ul {
-    font-size: 0.92rem !important;
-    font-weight: 400 !important;
-    line-height: 1.5 !important;
+  body.merriweather-font .app-card .badge-new {
+    width: 42px !important;
+    height: 20px !important;
+  }
+  body.merriweather-font .app-card .badge-new text {
+    font-family: system-ui, -apple-system, sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    fill: #ffffff !important;
   }
 </style>
 
-<div class="content-hub">
-  <h2>Obsessive Observation &amp; Perfect Preservation!</h2>
+<div>
+  <p>
+  <center>
+    <h2>Obsessive Observation &amp; Perfect Preservation!</h2>
+  </center>
+  </p>
+</div>
 
-  <font size="4">
-    <div class="content-intro" align="left">
-      <p style="margin-top: -15px;">
-        This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
-      </p>
+<br>
+
+<font size="4">
+<div align="left">
+
+<p style="margin-top: -15px;">
+This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.</p>
+</div>
+</font>
+
+<style>
+  pre, code {
+    white-space: pre-wrap !important;
+    word-break: break-all;
+  }
+</style>
+
+---
+
+<br>
+
+<div class="app-grid">
+  <div id="articles" class="app-card">
+    <div class="app-title">
+      <span><font size="5">(Not a) Digest</font></span>
     </div>
-  </font>
-
-  <hr class="content-rule">
-
-  <br>
-
-  <div class="content-grid">
-    <section id="articles" class="content-card">
-      <h3 class="digest-heading">
-        <span class="digest-title">(Not a) Digest</span>
-        <span class="digest-note">I’m neither a writer nor a journalist!</span>
-      </h3>
+    <div class="app-desc"><font size="3">I’m neither a writer nor a journalist!</font></div>
+    <div class="app-blurb"><font size="2">
       <ul>
         <li><a href="https://martbetz.github.io/photography/computing/2022/10/27/exploring-jpegxl.html">Exploring the Potential of JXL</a></li>
         <li><a href="https://martbetz.github.io/photography/computing/2022/10/02/03-08-exploring-apng.html">Exploring the Potential of APNG</a></li>
       </ul>
-    </section>
+    </font></div>
+  </div>
 
-    <section id="research" class="content-card">
-      <h3>Research Projects</h3>
+  <div id="research" class="app-card">
+    <div class="app-title">
+      <span><font size="5">Research Projects</font></span>
+    </div>
+    <div class="app-desc"><font size="3">Investigations &amp; notes</font></div>
+    <div class="app-blurb"><font size="2">
       <ul>
         <li><a href="https://github.com/martbetz/The-Promura-Project">The Promura Project</a></li>
         <li><a href="https://github.com/martbetz/The-Presgrip-Project/tree/main">The Presgrip Project</a></li>
         <li><a href="https://github.com/martbetz/The-Traffolyte-Project/blob/main/README.md">The Traffolyte Project</a></li>
         <li>The Dymo Project</li>
       </ul>
-    </section>
+    </font></div>
+  </div>
 
-    <section id="diy" class="content-card">
-      <h3>Practical Projects</h3>
+  <div id="diy" class="app-card">
+    <div class="app-title">
+      <span><font size="5">Practical Projects</font></span>
+    </div>
+    <div class="app-desc"><font size="3">Builds, scripts &amp; repairs</font></div>
+    <div class="app-blurb"><font size="2">
       <ul>
         <li><a href="https://martbetz.github.io/photography/computing/2022/08/23/custom-lensfun-lcps.html">Custom Lensfun LCPs</a></li>
         <li>Betzy’s Bash Scripts</li>
@@ -239,10 +266,15 @@ layout: page
         <li>Actioncam Button Protectors</li>
         <li>Secure Cyberdeck</li>
       </ul>
-    </section>
+    </font></div>
+  </div>
 
-    <section id="genref" class="content-card">
-      <h3>Misc</h3>
+  <div id="genref" class="app-card">
+    <div class="app-title">
+      <span><font size="5">Misc</font></span>
+    </div>
+    <div class="app-desc"><font size="3">Guides, lists &amp; references</font></div>
+    <div class="app-blurb"><font size="2">
       <ul>
         <li><a href="https://martbetz.github.io/favorite-apps.html">Favourite Apps &amp; Projects</a></li>
         <li><a href="https://martbetz.github.io/favorite-sites.html">Favourite Websites</a></li>
@@ -253,16 +285,14 @@ layout: page
         <li><a href="https://martbetz.github.io/servicing-and-repair-resources.html">Servicing &amp; Repair Resources</a></li>
         <li><a href="https://martbetz.github.io/hse-and-lse-polymers.html">HSE &amp; LSE Polymers</a></li>
       </ul>
-    </section>
+    </font></div>
   </div>
-
-  <br>
-
-  <hr class="content-rule">
-
-  <font size="4">
-    <p class="content-outro" style="padding-top: 40px;">
-      If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
-    </p>
-  </font>
 </div>
+
+<br>
+
+<p style="padding-top: 40px;">
+<font size="4">
+If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
+</font>
+</p>
