@@ -46,7 +46,8 @@
     body.af-scale .page-content p[style*="font-weight: 900"] {
       line-height: 47.6px !important;
     }
-    body.af-scale .page-content center:first-of-type {
+    body.af-scale .page-content center:first-of-type p[style*="font-weight: 900"],
+    body.af-scale .page-content center:first-of-type .jpeg-title-scale {
       margin-top: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
     }
     body.af-scale .gif-container {
@@ -118,7 +119,7 @@ document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
 p:has(font[size="2"]),
 font[size="2"]:has(p) {
     margin-top: 0 !important;
-    margin-bottom: 10 !important; 
+    margin-bottom: 10px !important;
 }
 
   /* Force all blockquote text, links, and citations to stay strictly identical in size */
