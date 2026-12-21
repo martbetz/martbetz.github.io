@@ -4,14 +4,37 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
-    /* AF: responsive fluid scaling for body text only (line-height & headings untouched) */
+    /* AF: responsive fluid scaling for headings & body text (line-height untouched) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
+    }
+    body.af-scale .page-content h1,
+    body.af-scale .post-title {
+      font-size: clamp(1.75rem, 1.25rem + 2.1vw, 3.05rem) !important;
+    }
+    body.af-scale .page-content h2 {
+      font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
+    }
+    body.af-scale .page-content h3 {
+      font-size: clamp(1.15rem, 0.98rem + 0.72vw, 1.62rem) !important;
+    }
+    body.af-scale .post-list h3,
+    body.af-scale .post-list h3 a,
+    body.af-scale .post-link {
+      font-size: clamp(1.08rem, 0.96rem + 0.5vw, 1.38rem) !important;
+    }
+    body.af-scale h4,
+    body.af-scale font[size="4"] {
+      font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.16rem);
     }
 
     /* MF: original fixed/unscaled baseline */
     body.mf-original .page-content {
       font-size: 1em;
+    }
+    body.mf-original h4,
+    body.mf-original font[size="4"] {
+      font-size: 1.05em;
     }
   </style>
 </head>
@@ -574,7 +597,7 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
 
     <!-- AF / MF Switch -->
     <div class="jxl-switch-container">
-        <div class="jxl-switch af" id="jxlSwitch" title="Body Text Scale (AF = Responsive, MF = Original)">
+        <div class="jxl-switch af" id="jxlSwitch" title="Heading Text Scale (AF = Responsive, MF = Original)">
             <div class="jxl-label manual">MF</div>
             <div class="jxl-label auto">AF</div>
             <div class="jxl-slider"></div>
