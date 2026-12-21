@@ -11,7 +11,6 @@ layout: page
   }
 
   .content-intro {
-    font-size: 4;
     max-width: 68ch;
     margin: 0.75rem auto 1.5rem;
     line-height: 1.6;
@@ -30,7 +29,9 @@ layout: page
     justify-content: center;
     align-items: stretch;
     gap: 16px;
-    margin: 1.5rem auto 0;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .content-card {
@@ -44,6 +45,8 @@ layout: page
     border-radius: 8px;
     background: rgba(128, 128, 128, 0.03);
     min-width: 0;
+    color: var(--text-colour);
+    font-family: 'Lato', sans-serif;
   }
 
   .content-card h3 {
@@ -52,7 +55,7 @@ layout: page
     border-bottom: 1px solid #888888;
     font-size: 1.25rem;
     line-height: 1.25;
-    color: var(--link-colour);
+    color: var(--text-colour);
   }
 
   .content-card .digest-heading {
@@ -100,19 +103,23 @@ layout: page
 <div class="content-hub">
   <h2>Obsessive Observation &amp; Perfect Preservation!</h2>
 
-  <div class="content-intro">
-    <p>
-      This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
-    </p>
-  </div>
+  <font size="4">
+    <div class="content-intro" align="left">
+      <p style="padding-top: 10px;">
+        This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
+      </p>
+    </div>
+  </font>
 
   <hr class="content-rule">
+
+  <br>
 
   <div class="content-grid">
     <section id="articles" class="content-card">
       <h3 class="digest-heading">
         <span class="digest-title">(Not a) Digest</span>
-             <span class="digest-note"><!--I’m neither a writer nor a journalist!--></span>
+        <span class="digest-note">I’m neither a writer nor a journalist!</span>
       </h3>
       <ul>
         <li><a href="https://martbetz.github.io/photography/computing/2022/10/27/exploring-jpegxl.html">Exploring the Potential of JXL</a></li>
@@ -161,9 +168,15 @@ layout: page
     </section>
   </div>
 
+  <br>
+
   <hr class="content-rule">
 
-  <p class="content-outro">
-    If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
-  </p>
+  <br>
+
+  <font size="4">
+    <p class="content-outro" style="padding-top: 40px;">
+      If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
+    </p>
+  </font>
 </div>
