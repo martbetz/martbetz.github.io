@@ -11,14 +11,29 @@
     })();
   </script>
   <style>
+    /* Immediate dark-first paint guard to prevent dark text / light bg flash */
     html.dark,
     html.dark body {
-      background-color: #404040;
-      color: #F2F2F2;
+      background-color: #404040 !important;
+      color: #F2F2F2 !important;
+    }
+    html.dark h1,
+    html.dark h2,
+    html.dark h3,
+    html.dark h4,
+    html.dark h5,
+    html.dark h6,
+    html.dark p,
+    html.dark li,
+    html.dark span,
+    html.dark .post-title,
+    html.dark .page-heading,
+    html.dark .site-title {
+      color: #F2F2F2 !important;
     }
     @media screen and (min-width: 1140px) {
       html.dark {
-        background-color: #2b2b2b;
+        background-color: #2b2b2b !important;
       }
     }
   </style>
@@ -252,6 +267,12 @@ if ((localStorage.getItem('imageMode') || 'af') === 'af') {
 
   font[size="4"] {
       font-size: 1.05em;
+  }
+
+  /* Prevent dark text on <font> tags in dark mode */
+  html.dark font[color],
+  body.dark font[color] {
+      color: #F2F2F2 !important;
   }
 </style>
     
