@@ -52,6 +52,38 @@
       width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
       height: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
     }
+    @media screen and (max-width: 599px) {
+      body.af-scale .page-content {
+        font-size: 1em;
+      }
+      body.af-scale h4,
+      body.af-scale font[size="4"] {
+        font-size: 1.05em !important;
+      }
+      body.af-scale font[size="3"] {
+        font-size: 1em !important;
+      }
+      body.af-scale .jpeg-title,
+      body.af-scale .jpeg-title-scale,
+      body.af-scale .jpeg-title-scale span,
+      body.af-scale .jpeg-title-scale b,
+      body.af-scale .page-content p[style*="font-weight: 900"],
+      body.af-scale .page-content p[style*="font-weight: 900"] span,
+      body.af-scale .page-content p[style*="font-weight: 900"] b {
+        font-size: 28px !important;
+      }
+      body.af-scale .jpeg-title,
+      body.af-scale .jpeg-title-scale,
+      body.af-scale .page-content p[style*="font-weight: 900"] {
+        line-height: 47.6px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+      }
+      body.af-scale .gif-container {
+        width: 240px !important;
+        height: 240px !important;
+      }
+    }
     /* === AF_HERO_SCALE_END === */
 
     /* MF: original fixed/unscaled baseline */
