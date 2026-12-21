@@ -3,79 +3,166 @@ title: Content
 layout: page
 ---
 
-<p>
-<h2>Obsessive Observation & Perfect Preservation!</h2>
-</p>
-  
-<div class="intro">
-  <p style="padding-top: 10px;">
-    This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
+<style>
+  .content-hub {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 4px;
+  }
+
+  .content-intro {
+    max-width: 68ch;
+    margin: 0.75rem auto 1.5rem;
+    line-height: 1.6;
+  }
+
+  .content-rule {
+    border: 0;
+    border-top: 1px solid #888888;
+    opacity: 0.4;
+    margin: 1.5rem 0;
+  }
+
+  .content-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    margin: 1.5rem auto 0;
+  }
+
+  .content-card {
+    flex: 1 1 280px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 16px 18px;
+    border: 1px solid #888888;
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.03);
+    min-width: 0;
+  }
+
+  .content-card h3 {
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #888888;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--link-colour);
+  }
+
+  .content-card .digest-heading {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .digest-note {
+    display: block;
+    margin-top: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #888888;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-colour);
+    opacity: 0.75;
+  }
+
+  .content-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-colour);
+  }
+
+  .content-card li {
+    margin: 0.3rem 0;
+  }
+
+  .content-outro {
+    max-width: 68ch;
+    margin: 1.5rem auto 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .content-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+</style>
+
+<div class="content-hub">
+  <h2>Obsessive Observation &amp; Perfect Preservation!</h2>
+
+  <div class="content-intro">
+    <p>
+      This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
+    </p>
+  </div>
+
+  <hr class="content-rule">
+
+  <div class="content-grid">
+    <section id="articles" class="content-card">
+      <h3 class="digest-heading">
+        <span class="digest-title">(Not a) Digest</span>
+             <span class="digest-note"><!--I’m neither a writer nor a journalist!--></span>
+      </h3>
+      <ul>
+        <li><a href="https://martbetz.github.io/photography/computing/2022/10/27/exploring-jpegxl.html">Exploring the Potential of JXL</a></li>
+        <li><a href="https://martbetz.github.io/photography/computing/2022/10/02/03-08-exploring-apng.html">Exploring the Potential of APNG</a></li>
+      </ul>
+    </section>
+
+    <section id="research" class="content-card">
+      <h3>Research Projects</h3>
+      <ul>
+        <li><a href="https://github.com/martbetz/The-Promura-Project">The Promura Project</a></li>
+        <li><a href="https://github.com/martbetz/The-Presgrip-Project/tree/main">The Presgrip Project</a></li>
+        <li><a href="https://github.com/martbetz/The-Traffolyte-Project/blob/main/README.md">The Traffolyte Project</a></li>
+        <li>The Dymo Project</li>
+      </ul>
+    </section>
+
+    <section id="diy" class="content-card">
+      <h3>Practical Projects</h3>
+      <ul>
+        <li><a href="https://martbetz.github.io/photography/computing/2022/08/23/custom-lensfun-lcps.html">Custom Lensfun LCPs</a></li>
+        <li>Betzy’s Bash Scripts</li>
+        <li><a href="https://martbetz.github.io/betzys-custom-actions.html">Betzy’s Actions</a></li>
+        <li><a href="https://martbetz.github.io/photography/maintenance/2023/08/29/x-t10-thumb-grip-repair.html">Fuji X-T10 Thumb-Grip Repair</a></li>
+        <li>Dry-Boxes</li>
+        <li>Photography EDC Tin</li>
+        <li>Viewfinder Diopter</li>
+        <li>Actioncam Lens Cap</li>
+        <li>Actioncam Button Protectors</li>
+        <li>Secure Cyberdeck</li>
+      </ul>
+    </section>
+
+    <section id="genref" class="content-card">
+      <h3>Misc</h3>
+      <ul>
+        <li><a href="https://martbetz.github.io/favorite-apps.html">Favourite Apps &amp; Projects</a></li>
+        <li><a href="https://martbetz.github.io/favorite-sites.html">Favourite Websites</a></li>
+        <li><a href="https://martbetz.github.io/WIP/rawtherapist.html">RawTherapist</a></li>
+        <li><a href="https://martbetz.github.io/linux-trouble-shooting.html">Linux Troubleshooting</a></li>
+        <li><a href="https://martbetz.github.io/macos-trouble-shooting.html">macOS Troubleshooting</a></li>
+        <li><a href="https://martbetz.github.io/aur-safety.html">AUR Safety Guide</a></li>
+        <li><a href="https://martbetz.github.io/servicing-and-repair-resources.html">Servicing &amp; Repair Resources</a></li>
+        <li><a href="https://martbetz.github.io/hse-and-lse-polymers.html">HSE &amp; LSE Polymers</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <hr class="content-rule">
+
+  <p class="content-outro">
+    If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
   </p>
 </div>
-
-<hr style="background-color: #ccc;">
-
-<section id="articles">
-  <h3 class="digest-heading">
-  <span class="digest-title">(Not a) Digest&nbsp;—</span>
-  <span class="digest-note">I’m neither a writer nor a journalist!</span>
-</h3>
-  
-  </section>
-  
-  <ul>
-    <li><a href="https://martbetz.github.io/photography/computing/2022/10/27/exploring-jpegxl.html">Exploring the Potential of JXL</a></li>
-    <li><a href="https://martbetz.github.io/photography/computing/2022/10/02/03-08-exploring-apng.html">Exploring the Potential of APNG</a></li>
-  </ul>
-</section>
-
-<section id="research">
-  <h3>Research Projects</h3>
-  <ul>
-    <li><a href="https://github.com/martbetz/The-Promura-Project">The Promura Project</a></li>
-    <li><a href="https://github.com/martbetz/The-Presgrip-Project/tree/main">The Presgrip Project</a></li>
-    <li><a href="https://github.com/martbetz/The-Traffolyte-Project/blob/main/README.md">The Traffolyte Project</a></li>
-    <li>The Dymo Project</li>
-  </ul>
-</section>
-
-<section id="diy">
-  <h3>Practical Projects</h3>
-  <ul>
-    <li><a href="https://martbetz.github.io/photography/computing/2022/08/23/custom-lensfun-lcps.html">Custom Lensfun LCPs</a></li>
-    <br>
-    <li>Betzy’s Bash Scripts</li>
-    <li><a href="https://martbetz.github.io/betzys-custom-actions.html">Betzy’s Actions</a></li>
-<br>
-    <li><a href="https://martbetz.github.io/photography/maintenance/2023/08/29/x-t10-thumb-grip-repair.html">Fuji X-T10 Thumb-Grip Repair</a></li><br>
-    <li>Dry-Boxes</li>
-    <li>Photography EDC Tin</li>
-    <li>Viewfinder Diopter</li>
-    <li>Actioncam Lens Cap</li>
-    <li>Actioncam Button Protectors</li>
-    <li>Secure Cyberdeck</li>
-  </ul>
-</section>
-
-<section id="genref">
-  <h3>Misc</h3>
-  <ul>
-    <li><a href="https://martbetz.github.io/favorite-apps.html">Favourite Apps &amp; Projects</a></li>
-    <li><a href="https://martbetz.github.io/favorite-sites.html">Favourite Websites</a></li>
-<br>
-    <li><a href="https://martbetz.github.io/WIP/rawtherapist.html">RawTherapist</a></li>
-   <br>
-    <li><a href="https://martbetz.github.io/linux-trouble-shooting.html">Linux Troubleshooting</a></li>
-    <li><a href="https://martbetz.github.io/macos-trouble-shooting.html">macOS Troubleshooting</a></li>
-    <li><a href="https://martbetz.github.io/aur-safety.html">AUR Safety Guide</a></li>
-    <br>
-    <li><a href="https://martbetz.github.io/servicing-and-repair-resources.html">Servicing &amp; Repair Resources</a></li>
-    <li><a href="https://martbetz.github.io/hse-and-lse-polymers.html">HSE &amp; LSE Polymers</a></li>
-  </ul>
-</section>
-
-<hr>
-
-<p>
-  If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery&nbsp;— I’m neither a photographer nor an artist!&nbsp;— can likewise be found by hitting the play button.
-</p>
