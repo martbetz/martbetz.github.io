@@ -55,7 +55,7 @@
     }
 
     /* Multi-page turn transition (View Transitions API)
-       Controlled by body.page-turn-active (synced with the AF/MF focus switch) */
+       Controlled by body.page-turn-active (AF = On, MF = Off) */
     @view-transition {
       navigation: auto;
     }
@@ -99,7 +99,7 @@
       view-transition-name: none;
     }
 
-    /* When MF / focus mode is selected, suppress page-turn animations */
+    /* When MF / off mode is selected, suppress page-turn animations */
     body:not(.page-turn-active)::view-transition-old(root),
     body:not(.page-turn-active)::view-transition-new(root),
     body:not(.page-turn-active)::view-transition-group(site-header) {
@@ -156,10 +156,8 @@
 if (localStorage.getItem('theme') !== 'light') {
     document.body.classList.add('dark');
 }
-// AF = full chrome & page-turn active, MF = focus/low-distraction mode
-if (localStorage.getItem('imageMode') === 'mf') {
-    document.body.classList.add('focus-mode');
-} else {
+// AF = page-turn active, MF = page-turn off
+if ((localStorage.getItem('pageTurn') || 'on') === 'on') {
     document.body.classList.add('page-turn-active');
 }
 </script>
@@ -226,25 +224,6 @@ if (localStorage.getItem('imageMode') === 'mf') {
 
   font[size="4"] {
       font-size: 1.05em;
-  }
-
-  /* Focus / distraction-free mode (MF) */
-  body.focus-mode .site-header,
-  body.focus-mode .site-footer,
-  body.focus-mode .camera-controls,
-  body.focus-mode main hr,
-  body.focus-mode .post-meta {
-      opacity: 0.22;
-      transition: opacity 0.25s ease;
-  }
-
-  body.focus-mode .site-header:hover,
-  body.focus-mode .site-header:focus-within,
-  body.focus-mode .site-footer:hover,
-  body.focus-mode .site-footer:focus-within,
-  body.focus-mode .camera-controls:hover,
-  body.focus-mode .camera-controls:focus-within {
-      opacity: 1;
   }
 </style>
     
@@ -758,9 +737,9 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
         </div>
     </div>
 
-    <!-- AF / MF Switch (Focus Mode & Page Turn Toggle) -->
+    <!-- AF / MF Switch (Page Turn Toggle: AF = On, MF = Off) -->
     <div class="jxl-switch-container">
-        <div class="jxl-switch af" id="jxlSwitch" title="Focus Mode & Page Turn (AF = Full Chrome, MF = Focus Mode)">
+        <div class="jxl-switch af" id="jxlSwitch" title="Page Turn Transition (AF = On, MF = Off)">
             <div class="jxl-label manual">MF</div>
             <div class="jxl-label auto">AF</div>
             <div class="jxl-slider"></div>
@@ -833,38 +812,24 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function(){
+document.addEventListener('DOMContentLoaded', function () {
 
     const jxlSwitch = document.getElementById('jxlSwitch');
 
-    function updateFontSizesLineHeight() {
-        const fontTwos = document.querySelectorAll('font[size="2"]');
-        fontTwos.forEach(el => {
-            const p = el.closest('p');
-            if (p) {
-                p.style.setProperty('line-height', '1.05em', 'important');
-            }
-        });
-    }
-
-    function setMode(mode){
-        localStorage.setItem('imageMode', mode);
+    function setPageTurn(enabled) {
+        const mode = enabled ? 'af' : 'mf';
+        localStorage.setItem('pageTurn', enabled ? 'on' : 'off');
         jxlSwitch.classList.remove('af', 'mf');
         jxlSwitch.classList.add(mode);
-
-        const isFocus = mode === 'mf';
-        document.body.classList.toggle('focus-mode', isFocus);
-        document.body.classList.toggle('page-turn-active', !isFocus);
-        updateFontSizesLineHeight();
+        document.body.classList.toggle('page-turn-active', enabled);
     }
 
-    const savedMode = localStorage.getItem('imageMode') || 'af';
-    setMode(savedMode);
+    const isEnabled = (localStorage.getItem('pageTurn') || 'on') === 'on';
+    setPageTurn(isEnabled);
 
-    jxlSwitch.addEventListener('click', function(){
-        const current = localStorage.getItem('imageMode') || 'af';
-        const newMode = current === 'af' ? 'mf' : 'af';
-        setMode(newMode);
+    jxlSwitch.addEventListener('click', function () {
+        const current = (localStorage.getItem('pageTurn') || 'on') === 'on';
+        setPageTurn(!current);
     });
 
 });
