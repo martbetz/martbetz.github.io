@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  {%- include head.html -%}
   <script>
     (function () {
       var isDark = localStorage.getItem('theme') !== 'light';
@@ -11,6 +10,19 @@
       root.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
     })();
   </script>
+  <style>
+    html.dark,
+    html.dark body {
+      background-color: #404040;
+      color: #F2F2F2;
+    }
+    @media screen and (min-width: 1140px) {
+      html.dark {
+        background-color: #2b2b2b;
+      }
+    }
+  </style>
+  {%- include head.html -%}
   <script>
     window.addEventListener('pageshow', function (event) {
       if (event.persisted) {
@@ -18,7 +30,7 @@
         var root = document.documentElement;
         root.classList.toggle('dark', isDark);
         root.style.colorScheme = isDark ? 'dark' : 'light';
-        root.style.backgroundColor = isDark ? '#2b2b2b' : '#555555';
+        root.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
         if (document.body) {
           document.body.classList.toggle('dark', isDark);
         }
@@ -44,7 +56,8 @@
     }
 
     /* Keep View Transition backdrop dark without masking ::view-transition-new(root) */
-    html.dark::view-transition-group(root) {
+    html.dark::view-transition-group(root),
+    html.dark::view-transition-image-pair(root) {
       background-color: #2b2b2b;
     }
 
