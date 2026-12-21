@@ -1,63 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-    (function () {
-      var isDark = localStorage.getItem('theme') !== 'light';
-      var root = document.documentElement;
-      root.classList.toggle('dark', isDark);
-      root.style.colorScheme = isDark ? 'dark' : 'light';
-      root.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
-    })();
-  </script>
   {%- include head.html -%}
-  <script>
-    window.addEventListener('pageshow', function (event) {
-      if (event.persisted) {
-        var isDark = localStorage.getItem('theme') !== 'light';
-        var root = document.documentElement;
-        root.classList.toggle('dark', isDark);
-        root.style.colorScheme = isDark ? 'dark' : 'light';
-        root.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
-        if (document.body) {
-          document.body.classList.toggle('dark', isDark);
-        }
-      }
-    });
-  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
   <style>
-    html {
-      background-color: #E8E8D8;
-    }
-    html.dark {
-      background-color: #404040;
-    }
-    @media screen and (min-width: 1140px) {
-      html,
-      html.dark {
-        background-color: #555555;
-      }
-    }
-
     /* AF: responsive fluid scaling for headings & body text (line-height untouched) */
     body.af-scale .page-content {
-      font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem);
+      font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
     }
     body.af-scale .page-content h1,
     body.af-scale .post-title {
-      font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.85rem) !important;
+      font-size: clamp(1.75rem, 1.25rem + 2.1vw, 3.05rem) !important;
     }
     body.af-scale .page-content h2 {
-      font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem) !important;
+      font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
     }
     body.af-scale .page-content h3 {
-      font-size: clamp(1.2rem, 1.02rem + 0.65vw, 1.55rem) !important;
+      font-size: clamp(1.15rem, 0.98rem + 0.72vw, 1.62rem) !important;
+    }
+    body.af-scale .post-list h3,
+    body.af-scale .post-list h3 a,
+    body.af-scale .post-link {
+      font-size: clamp(1.08rem, 0.96rem + 0.5vw, 1.38rem) !important;
     }
     body.af-scale h4,
     body.af-scale font[size="4"] {
-      font-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.16rem);
     }
 
     /* MF: original fixed/unscaled baseline */
@@ -115,78 +83,96 @@ document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
 
 <style>
   /* Standardise space between paragraphs for font size 2 only */
-  p:has(font[size="2"]),
-  font[size="2"]:has(p) {
-      margin-top: 0 !important;
-      margin-bottom: 10px !important; 
-  }
+p:has(font[size="2"]),
+font[size="2"]:has(p) {
+    margin-top: 0 !important;
+    margin-bottom: 10 !important; 
+}
 
   /* Force all blockquote text, links, and citations to stay strictly identical in size */
-  blockquote p,
-  blockquote cite,
-  blockquote a {
-      font-size: 1em !important;
-  }
+blockquote p,
+blockquote cite,
+blockquote a {
+    font-size: 1em !important;
+}
 
   /* Forcefully indent all quote blocks and add a 15px right border */
-  blockquote,
-  .page-content blockquote {
-      margin: 0.5em 0 0.5em 15px !important; 
-      padding-left: 15px !important;       
-      padding-right: 15px !important;      
-  }
+blockquote,
+.page-content blockquote {
+    margin: 0.5em 0 0.5em 15px !important; 
+    padding-left: 15px !important;       
+    padding-right: 15px !important;      
+    }
+
+ </style>
+
+<style>
+
+  /* Subtle scale-up for Lato */
+h4 {
+    font-size: 1.05em; 
+}
+
+font[size="4"] {
+    font-size: 1.05em;
+}
+
 </style>
     
 <style>
-  /* Tables */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1em 0;
-    color: var(--text-colour);
-  }
+    
+/* Tables */
 
-  th,
-  td {
-    border: 1px solid var(--table-border-colour);
-    padding: 8px 12px;
-    text-align: left;
-    vertical-align: top;
-    color: var(--text-colour);
-  }   
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 1em 0;
+color: var(--text-colour);
+}
 
-  tbody tr:nth-child(odd),
-  tbody tr:nth-child(even) {
-    background: transparent !important;
-  }
+th,
+td {
+border: 1px solid var(--table-border-colour);
+padding: 8px 12px;
+text-align: left;
+vertical-align: top;
+color: var(--text-colour);
+}   
+
+tbody tr:nth-child(odd),
+tbody tr:nth-child(even) {
+background: transparent !important;
+}
+
 </style>
 
 <!-- Theme Toggle & Controls Styles -->
+
 <style>
 :root {
-  --bg-colour: #E8E8D8;
-  --text-colour: #333333;
-  --table-border-colour: #333333;
-  --table-header-bg: #D8D8C8;
-  --site-title-colour: #333333;
+--bg-colour: #E8E8D8;
+--text-colour: #333333;
+--table-border-colour: #333333;
+--table-header-bg: #D8D8C8;
+--site-title-colour: #333333;
 
-  /* Light theme links */
-  --link-colour: #B000B0;
-  --link-visited-colour: #008B8B;
-  --link-hover-colour: #937500;
-  --link-active-colour: #937500;
+/* Light theme links */
+--link-colour: #B000B0;
+--link-visited-colour: #008B8B;
+--link-hover-colour: #937500;
+--link-active-colour: #937500;
 
-  /* Blockquote text colour (Light mode) */
-  --blockquote-text-colour: #555555;
+/* Blockquote text colour (Light mode) */
+--blockquote-text-colour: #555555;
 }
 
 body {
-  margin: 0;
-  padding: 0px;
-  background: var(--bg-colour);
-  color: var(--text-colour);
-  font-family: 'Lato', sans-serif;
-  font-weight: 500; 
+margin: 0;
+padding: 0px;
+background: var(--bg-colour);
+color: var(--text-colour);
+font-family: 'Lato', sans-serif;
+font-weight: 500; 
 }
 
 .site-title,
@@ -195,84 +181,114 @@ body {
 .site-title:hover,
 .site-title:active,
 .site-title:focus {
-  font-weight: 300 !important;
-  color: var(--site-title-colour) !important;
+    font-weight: 300 !important;
+    color: var(--site-title-colour) !important;
 }
 
 @media screen and (min-width: 600px) {
-  body {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
+    body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
 }
 
 body.dark .post-meta,
 body.dark .post-meta *,
 body.dark time,
 body.dark .dt-published {
-  color: #D8D8D8 !important;
+    color: #D8D8D8 !important;
 }
 
 body.dark {
-  --bg-colour: #404040;
-  --text-colour: #F2F2F2;
+--bg-colour: #404040;
+--text-colour: #F2F2F2;
 
-  --table-border-colour: #F2F2F2;
-  --table-header-bg: #505050;
+--table-border-colour: #F2F2F2;
+--table-header-bg: #505050;
 
-  --site-title-colour: #F2F2F2;
+--site-title-colour: #F2F2F2;
 
-  --link-colour: #F55FFF;
-  --link-visited-colour: #00CCCC;
-  --link-hover-colour: #ECC33E;
-  --link-active-colour: #ECC33E;
+--link-colour: #F55FFF;
+--link-visited-colour: #00CCCC;
+--link-hover-colour: #ECC33E;
+--link-active-colour: #ECC33E;
 
-  --header-footer-bg: #404040;
-  --header-footer-border: #666666;
-  --nav-text-colour: #F2F2F2;
-  --meta-colour: #B0B0B0;
+--header-footer-bg: #404040;
+--header-footer-border: #666666;
+--nav-text-colour: #F2F2F2;
+--meta-colour: #B0B0B0;
 
-  --blockquote-border: #AAAAAA;
-  --blockquote-bg: #4A4A4A;
-  --blockquote-text-colour: #D8D8D8;
+--blockquote-border: #AAAAAA;
+--blockquote-bg: #4A4A4A;
+--blockquote-text-colour: #D8D8D8;
 
-  --code-bg: #2A2A2A;
-  --code-text: #333333;
+--code-bg: #2A2A2A;
+--code-text: #333333;
 
-  --pre-bg: #252525;
-  --pre-border: #666666;
+--pre-bg: #252525;
+--pre-border: #666666;
+}
+
+body {
+background: var(--bg-colour);
+color: var(--text-colour);
 }
 
 blockquote,
 blockquote p {
-  color: var(--blockquote-text-colour);
+    color: var(--blockquote-text-colour);
 }
 
 a:link {
-  color: var(--link-colour);
+color: var(--link-colour);
 }
 
 a:visited {
-  color: var(--link-visited-colour);
+color: var(--link-visited-colour);
 }
 
 a:hover {
-  color: var(--link-hover-colour);
+color: var(--link-hover-colour);
 }
 
 a:active {
-  color: var(--link-active-colour);
+color: var(--link-active-colour);
 }
 
 body.dark .site-header {
-  background: var(--header-footer-bg);
-  border-top-color: var(--header-footer-border);
-  border-bottom-color: var(--header-footer-border);
+background: var(--header-footer-bg);
+border-top-color: var(--header-footer-border);
+border-bottom-color: var(--header-footer-border);
 }
 
 body.dark .site-footer {
-  background: var(--header-footer-bg);
-  border-top-color: var(--header-footer-border);
+background: var(--header-footer-bg);
+border-top-color: var(--header-footer-border);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 1em 0;
+color: var(--text-colour);
+}
+
+th,
+td {
+border: 1px solid var(--table-border-colour);
+padding: 8px 12px;
+text-align: left;
+vertical-align: top;
+color: var(--text-colour);
+}
+
+tbody tr:nth-child(odd),
+tbody tr:nth-child(even) {
+background: transparent !important;
+}
+
+tr {
+color: var(--text-colour);
 }
 
 table,
@@ -282,13 +298,13 @@ tfoot,
 tr,
 th,
 td {
-  color: var(--text-colour);
+color: var(--text-colour);
 }
 
 body.dark code,
 body.dark pre,
 body.dark pre code {
-  color: #333333 !important;
+color: #333333 !important;
 }
 
 body.dark .site-nav .page-link,
@@ -297,7 +313,7 @@ body.dark .site-nav .page-link:visited,
 body.dark .site-nav .page-link:hover,
 body.dark .site-nav .page-link:active,
 body.dark .site-nav .page-link:focus {
-  color: #F2F2F2 !important;
+    color: #F2F2F2 !important;
 }
 
 body.dark .site-nav input:checked ~ .trigger .page-link,
@@ -306,106 +322,107 @@ body.dark .site-nav input:checked ~ .trigger .page-link:visited,
 body.dark .site-nav input:checked ~ .trigger .page-link:hover,
 body.dark .site-nav input:checked ~ .trigger .page-link:active,
 body.dark .site-nav input:checked ~ .trigger .page-link:focus {
-  color: #333333 !important;
+    color: #333333 !important;
 }
   
 @media screen and (max-width: 750px) {
-  body.dark .site-nav {
-    background-color: #F2F2F2 !important;
-  }
+    body.dark .site-nav {
+        background-color: #F2F2F2 !important;
+    }
 
-  body.dark .site-nav input:checked ~ .trigger {
-    background-color: #F2F2F2 !important;
-    border-radius: 0 0 10px 10px;
-  }
+    body.dark .site-nav input:checked ~ .trigger {
+        background-color: #F2F2F2 !important;
+        border-radius: 0 0 10px 10px;
+    }
 }
 </style>
 
 <!-- Camera Controls & Dials Styles -->
+
 <style>
 .camera-controls {
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: -40px;
-  padding-bottom: 50px;
-  text-align: center;
-  position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -40px;
+    padding-bottom: 50px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
 .dial-wrapper {
-  position: relative;
-  cursor: pointer;
-  user-select: none;
-  transform: scale(0.35);
-  transform-origin: center center;
-  margin: -40px;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transform: scale(0.35);
+    transform-origin: center center;
+    margin: -40px;
 }
 
 .index-marker {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 16px;
-  background: #cc0000;
-  border-radius: 2px;
-  z-index: 10;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 16px;
+    background: #cc0000;
+    border-radius: 2px;
+    z-index: 10;
 }
 
 .dial {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e4e4e4, #bdbdbd 60%, #8b8b8b);
-  border: 2px solid #666;
-  transition: transform .35s ease;
+    position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e4e4e4, #bdbdbd 60%, #8b8b8b);
+    border: 2px solid #666;
+    transition: transform .35s ease;
 }
 
 .dial::before {
-  content: "";
-  position: absolute;
-  inset: 25px;
-  border-radius: 50%;
-  border: 1px solid rgba(0,0,0,.2);
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.2);
 }
 
 .dial::after {
-  content: "EXP";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  color: #222;
+    content: "EXP";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    color: #222;
 }
 
 .mark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 100%;
-  height: 100%;
-  transform-origin: center center;
-  font-size: 13px;
-  font-weight: 600;
-  color: #222;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
 }
 
 .mark span {
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  white-space: nowrap;
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    white-space: nowrap;
 }
 
 .m1 { transform: translate(-50%,-50%) rotate(-90deg); }
@@ -425,137 +442,137 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
 .m7 span { transform: translateX(-50%) rotate(-90deg); }
 
 .jxl-switch-container {
-  display: flex;
-  justify-content: center;
-  margin: 0 -22px;
+    display: flex;
+    justify-content: center;
+    margin: 0 -22px;
 }
 
 .jxl-switch {
-  position: relative;
-  width: 100px;
-  height: 44px;
-  background: linear-gradient(to bottom, #ebebeb, #cccccc);
-  border: 2px solid #666;
-  border-radius: 24px;
-  cursor: pointer;
-  user-select: none;
-  overflow: hidden;
-  transform: scale(0.5);
-  transform-origin: center center;
+    position: relative;
+    width: 100px;
+    height: 44px;
+    background: linear-gradient(to bottom, #ebebeb, #cccccc);
+    border: 2px solid #666;
+    border-radius: 24px;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    transform: scale(0.5);
+    transform-origin: center center;
 }
 
 .jxl-label {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  color: #222;
-  pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: #222;
+    pointer-events: none;
 }
 
 .jxl-label.manual {
-  left: 11px;
+    left: 11px;
 }
 
 .jxl-label.auto {
-  right: 11px;
+    right: 11px;
 }
 
 .jxl-slider {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  width: 44px;
-  height: 34px;
-  border-radius: 17px;
-  background: linear-gradient(to bottom,#f5f5f5,#bcbcbc);
-  border: 1px solid #777;
-  transition: left .25s ease;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 44px;
+    height: 34px;
+    border-radius: 17px;
+    background: linear-gradient(to bottom,#f5f5f5,#bcbcbc);
+    border: 1px solid #777;
+    transition: left .25s ease;
 }
 
 .jxl-slider::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 16px;
-  height: 18px;
-  background: repeating-linear-gradient(
-    90deg,
-    #888 0,
-    #888 2px,
-    transparent 2px,
-    transparent 4px
-  );
-  opacity: .5;
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 18px;
+    background: repeating-linear-gradient(
+        90deg,
+        #888 0,
+        #888 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    opacity: .5;
 }
 
 .jxl-switch.af .jxl-slider {
-  left: 4px;
+    left: 4px;
 }
 
 .jxl-switch.mf .jxl-slider {
-  left: 48px;
+    left: 48px;
 }
 
 .camera-button-wrapper {
-  position: relative;
-  display: block;
-  text-decoration: none;
-  cursor: pointer;
-  user-select: none;
-  transform: scale(0.2625);
-  transform-origin: center center;
-  margin: -48px;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transform: scale(0.2625);
+    transform-origin: center center;
+    margin: -48px;
 }
 
 .camera-button {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e4e4e4, #bdbdbd 60%, #8b8b8b);
-  border: 2px solid #666;
-  transition: transform .2s ease, filter .2s ease;
+    position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e4e4e4, #bdbdbd 60%, #8b8b8b);
+    border: 2px solid #666;
+    transition: transform .2s ease, filter .2s ease;
 }
 
 .camera-button:hover {
-  filter: brightness(1.05);
+    filter: brightness(1.05);
 }
 
 .camera-button::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  border: 1px solid rgba(0,0,0,.2);
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.2);
 }
 
 .camera-icon {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
 }
 
 .camera-icon svg {
-  width: 56px;
-  height: 56px;
+    width: 56px;
+    height: 56px;
 }
 
 .camera-icon line {
-  stroke: #222;
-  stroke-width: 6;
-  stroke-linecap: round;
+    stroke: #222;
+    stroke-width: 6;
+    stroke-linecap: round;
 }
 
 .camera-icon polygon {
-  fill: #222;
+    fill: #222;
 }
 </style>
 
@@ -628,9 +645,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const dial = document.getElementById('dial');
 
     function updateDial(isDark) {
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-        document.documentElement.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
         if (isDark) {
             document.body.classList.add('dark');
             dial.style.transform = 'rotate(0deg)';
@@ -653,11 +667,11 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function(){
 
     const jxlSwitch = document.getElementById('jxlSwitch');
 
-    function setMode(mode) {
+    function setMode(mode){
         var isMf = mode === 'mf';
         localStorage.setItem('imageMode', mode);
         jxlSwitch.classList.remove('af', 'mf');
@@ -670,7 +684,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const savedMode = localStorage.getItem('imageMode') || 'af';
     setMode(savedMode);
 
-    jxlSwitch.addEventListener('click', function () {
+    jxlSwitch.addEventListener('click', function(){
         const current = localStorage.getItem('imageMode') || 'af';
         const newMode = current === 'af' ? 'mf' : 'af';
         setMode(newMode);
@@ -679,11 +693,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<style>
+    <style>
 .site-header {
   margin-left: 0;
   margin-right: 0;
-  border-top: 0 !important;
 }
 
 .site-footer {
@@ -692,81 +705,102 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 
 .site-header .wrapper {
-  padding-left: 10px;
+    padding-left: 10px;
 }
 
 .site-nav {
   margin-right: 2px;
 }
+</style>
 
-html {
-  background: transparent;
+    <style>
+.site-header {
+    border-top: 0 !important;
 }
+    </style>
 
+  <style>
+html {
+    background: transparent;
+}
+    
 body {
-  max-width: none;
-  margin: 0;
-  background: var(--bg-colour);
+    max-width: none;
+    margin: 0;
+    background: var(--bg-colour);
 }
 
 @media screen and (min-width: 1140px) {
-  html,
-  html.dark {
-    background: #555555;
-  }
+    html {
+        background: #555555;
+    }
 
-  body {
-    max-width: 1000px;
-    margin: 40px auto;
-    background: var(--bg-colour);
-  }
+    body {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: var(--bg-colour);
+    }
 
-  .site-header,
-  .page-content,
-  .site-footer {
-    background: var(--bg-colour);
-  }
+    .site-header,
+    .page-content,
+    .site-footer {
+        background: var(--bg-colour);
+    }
 }
-
+</style>
+    
+<style>
 @media screen and (min-width: 1000px) {
-  .wrapper {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-  .site-header {
-    margin-top: 20px;
-  }
-  .site-header .wrapper,
-  .page-content .wrapper,
-  .site-footer .wrapper {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
+    .wrapper {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .site-header {
+        margin-top: 20px;
+    }
 }
+</style>
 
+<style>
+@media screen and (min-width: 1000px) {
+    .site-header .wrapper,
+    .page-content .wrapper,
+    .site-footer .wrapper {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+}
+</style>
+
+    <style>
 @media screen and (max-width: 750px) {
-  .site-nav input:checked ~ .trigger {
-    padding-left: 5px !important;
-  }
+    .site-nav input:checked ~ .trigger {
+        padding-left: 5px !important;
+    }
 
-  .site-nav input:checked ~ .trigger .page-link,
-  .site-nav .trigger .page-link,
-  .site-nav .page-link {
-    padding-left: 4px !important;
-    margin-left: 0 !important;
-  }
+    .site-nav input:checked ~ .trigger .page-link,
+    .site-nav .trigger .page-link,
+    .site-nav .page-link {
+        padding-left: 4px !important;
+        margin-left: 0 !important;
+    }
 }
+</style>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
 .site-nav,
 .site-nav input:checked ~ .trigger,
 .site-nav input:checked ~ .trigger .page-link,
 .site-nav .trigger .page-link,
 .site-nav .page-link {
-  font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em;
+    font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
 }
 </style>
+
+
 
 </body>
 </html>
