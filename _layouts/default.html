@@ -32,27 +32,35 @@
     }
 
     /* === AF_HERO_SCALE_START (comment out to disable) === */
-    /* Mobile (< 600px): exact original MF hero baseline */
     body.af-scale .jpeg-title,
-    body.af-scale .page-content p[style*="line-height: 1.7em"],
+    body.af-scale .page-content p[style*="line-height: 1.7em"] {
+      font-size: 28px !important;
+      line-height: 1.7 !important;
+    }
+    body.af-scale .jpeg-title span,
+    body.af-scale .jpeg-title b,
     body.af-scale .page-content p[style*="line-height: 1.7em"] span,
     body.af-scale .page-content p[style*="line-height: 1.7em"] b {
       font-size: 28px !important;
-      line-height: 1.7em !important;
+      line-height: inherit !important;
     }
     body.af-scale .gif-container {
       width: 240px !important;
       height: 240px !important;
     }
 
-    /* Tablet/Desktop (>= 600px): scale title & avatar up while keeping 1.7em line-height */
     @media screen and (min-width: 600px) {
       body.af-scale .jpeg-title,
-      body.af-scale .page-content p[style*="line-height: 1.7em"],
+      body.af-scale .page-content p[style*="line-height: 1.7em"] {
+        font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
+        line-height: 1.7 !important;
+      }
+      body.af-scale .jpeg-title span,
+      body.af-scale .jpeg-title b,
       body.af-scale .page-content p[style*="line-height: 1.7em"] span,
       body.af-scale .page-content p[style*="line-height: 1.7em"] b {
         font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-        line-height: 1.7em !important;
+        line-height: inherit !important;
       }
       body.af-scale .gif-container {
         width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
