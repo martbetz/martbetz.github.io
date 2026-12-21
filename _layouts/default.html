@@ -32,7 +32,6 @@
     }
 
     /* === AF_HERO_SCALE_START (comment out to disable) === */
-    /* Mobile (<= 599px): match MF unscaled baseline for title text, spacing & image */
     body.af-scale .jpeg-title,
     body.af-scale .jpeg-title-scale,
     body.af-scale .jpeg-title-scale span,
@@ -40,50 +39,18 @@
     body.af-scale .page-content p[style*="font-weight: 900"],
     body.af-scale .page-content p[style*="font-weight: 900"] span,
     body.af-scale .page-content p[style*="font-weight: 900"] b {
-      font-size: 28px !important;
+      font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
     }
     body.af-scale .jpeg-title,
     body.af-scale .jpeg-title-scale,
     body.af-scale .page-content p[style*="font-weight: 900"] {
       line-height: 47.6px !important;
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
-    }
-    body.af-scale .page-content center,
-    body.af-scale .page-content p:has(.gif-container),
-    body.af-scale .page-content .page-wrapper {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
+      margin-top: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
+      margin-bottom: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
     }
     body.af-scale .gif-container {
-      width: 240px !important;
-      height: 240px !important;
-    }
-
-    /* Tablet/Desktop (>= 600px): progressively scale up from MF baseline to max */
-    @media screen and (min-width: 600px) {
-      body.af-scale .jpeg-title,
-      body.af-scale .jpeg-title-scale,
-      body.af-scale .jpeg-title-scale span,
-      body.af-scale .jpeg-title-scale b,
-      body.af-scale .page-content p[style*="font-weight: 900"],
-      body.af-scale .page-content p[style*="font-weight: 900"] span,
-      body.af-scale .page-content p[style*="font-weight: 900"] b {
-        font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-      }
-      body.af-scale .jpeg-title,
-      body.af-scale .jpeg-title-scale,
-      body.af-scale .page-content p[style*="font-weight: 900"] {
-        line-height: 47.6px !important;
-      }
-      body.af-scale .page-content center:nth-of-type(3) p[style*="font-weight: 900"],
-      body.af-scale .page-content center:nth-of-type(3) .jpeg-title-scale {
-        margin-bottom: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
-      }
-      body.af-scale .gif-container {
-        width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
-        height: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
-      }
+      width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
+      height: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
     }
     /* === AF_HERO_SCALE_END === */
 
