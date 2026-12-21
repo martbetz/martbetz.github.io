@@ -8,13 +8,40 @@ layout: page
     max-width: 960px;
     margin: 1.5rem auto 0 auto;
     padding: 0 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-colour);
+  }
+
+  .content-hub h2 {
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-colour);
   }
 
   .content-intro {
     max-width: 68ch;
     margin: 1.5rem auto 0 auto;
+    margin-top: -15px;
     padding-top: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
     line-height: 1.6;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-colour);
   }
 
   .content-rule {
@@ -32,6 +59,7 @@ layout: page
     gap: 16px;
     margin: 1.5rem auto 0 auto;
     margin-top: 50px;
+    max-width: 900px;
   }
 
   .content-card {
@@ -44,17 +72,28 @@ layout: page
     border: 1px solid #888888;
     border-radius: 8px;
     background: rgba(128, 128, 128, 0.03);
+    box-shadow: none;
     min-width: 0;
     color: var(--text-colour);
     font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .content-card h3 {
     margin: 0 0 8px;
     padding-bottom: 8px;
     border-bottom: 1px solid #888888;
+    font-family: 'Lato', sans-serif;
     font-size: 1.25rem;
+    font-weight: 700;
+    font-style: normal;
     line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--text-colour);
   }
 
@@ -68,8 +107,13 @@ layout: page
     margin-top: 4px;
     padding-bottom: 8px;
     border-bottom: 1px solid #888888;
+    font-family: 'Lato', sans-serif;
     font-size: 0.85rem;
     font-weight: 400;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--text-colour);
     opacity: 0.75;
   }
@@ -77,8 +121,13 @@ layout: page
   .content-card ul {
     margin: 0;
     padding-left: 1.15rem;
+    font-family: 'Lato', sans-serif;
     font-size: 0.92rem;
+    font-weight: 400;
+    font-style: normal;
     line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--text-colour);
   }
 
@@ -90,7 +139,14 @@ layout: page
     max-width: 68ch;
     margin: 1.5rem auto 0 auto;
     padding-top: 40px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
     line-height: 1.6;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-colour);
   }
 
   @media (max-width: 600px) {
@@ -99,6 +155,37 @@ layout: page
       max-width: 100%;
     }
   }
+
+  /* Keep hub, cards, and text immune to Merriweather font mode in the layout */
+  body.merriweather-font .content-hub,
+  body.merriweather-font .content-hub * {
+    font-family: 'Lato', sans-serif !important;
+  }
+  body.merriweather-font .content-card {
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    line-height: normal !important;
+  }
+  body.merriweather-font .content-hub h2 {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
+  body.merriweather-font .content-card h3 {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  body.merriweather-font .digest-note {
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+  }
+  body.merriweather-font .content-card ul {
+    font-size: 0.92rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+  }
 </style>
 
 <div class="content-hub">
@@ -106,7 +193,7 @@ layout: page
 
   <font size="4">
     <div class="content-intro" align="left">
-      <p>
+      <p style="margin-top: -15px;">
         This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
       </p>
     </div>
@@ -174,7 +261,7 @@ layout: page
   <hr class="content-rule">
 
   <font size="4">
-    <p class="content-outro">
+    <p class="content-outro" style="padding-top: 40px;">
       If you're looking for anything website-specific (i.e. legalities, test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery — I’m neither a photographer nor an artist! — can likewise be found by hitting the play button.
     </p>
   </font>
