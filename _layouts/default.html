@@ -10,33 +10,6 @@
       root.style.backgroundColor = isDark ? '#404040' : '#E8E8D8';
     })();
   </script>
-  <style>
-    /* Immediate dark-first paint guard to prevent dark text / light bg flash */
-    html.dark,
-    html.dark body {
-      background-color: #404040 !important;
-      color: #F2F2F2 !important;
-    }
-    html.dark h1,
-    html.dark h2,
-    html.dark h3,
-    html.dark h4,
-    html.dark h5,
-    html.dark h6,
-    html.dark p,
-    html.dark li,
-    html.dark span,
-    html.dark .post-title,
-    html.dark .page-heading,
-    html.dark .site-title {
-      color: #F2F2F2 !important;
-    }
-    @media screen and (min-width: 1140px) {
-      html.dark {
-        background-color: #2b2b2b !important;
-      }
-    }
-  </style>
   {%- include head.html -%}
   <script>
     window.addEventListener('pageshow', function (event) {
@@ -126,7 +99,7 @@
       view-transition-name: none;
     }
 
-    /* When MF / off mode is selected, suppress page-turn animations */
+    /* When MF / focus mode is selected, suppress page-turn animations */
     body:not(.page-turn-active)::view-transition-old(root),
     body:not(.page-turn-active)::view-transition-new(root),
     body:not(.page-turn-active)::view-transition-group(site-header) {
@@ -183,11 +156,10 @@
 if (localStorage.getItem('theme') !== 'light') {
     document.body.classList.add('dark');
 }
+// AF = full chrome & page-turn active, MF = focus/low-distraction mode
 if (localStorage.getItem('imageMode') === 'mf') {
-    document.body.classList.add('merriweather-font');
-}
-// AF = page-turn active, MF = page-turn off
-if ((localStorage.getItem('imageMode') || 'af') === 'af') {
+    document.body.classList.add('focus-mode');
+} else {
     document.body.classList.add('page-turn-active');
 }
 </script>
@@ -225,13 +197,6 @@ if ((localStorage.getItem('imageMode') || 'af') === 'af') {
 
 
 <style>
-  /* Decrease specific smaller font sizes (like size="1", size="2") for Merriweather mode only */
-  body.merriweather-font font[size="1"],
-  body.merriweather-font font[size="2"],
-  body.merriweather-font small {
-      font-size: 0.7em !important; 
-  }
-
   /* Standardise space between paragraphs for font size 2 only */
   p:has(font[size="2"]),
   font[size="2"]:has(p) {
@@ -244,12 +209,6 @@ if ((localStorage.getItem('imageMode') || 'af') === 'af') {
   blockquote cite,
   blockquote a {
       font-size: 1em !important;
-  }
-
-  /* Smaller quote text size for Merriweather font mode only */
-  body.merriweather-font blockquote,
-  body.merriweather-font blockquote p {
-      font-size: 1.10em; 
   }
 
   /* Forcefully indent all quote blocks and add a 15px right border */
@@ -269,10 +228,23 @@ if ((localStorage.getItem('imageMode') || 'af') === 'af') {
       font-size: 1.05em;
   }
 
-  /* Prevent dark text on <font> tags in dark mode */
-  html.dark font[color],
-  body.dark font[color] {
-      color: #F2F2F2 !important;
+  /* Focus / distraction-free mode (MF) */
+  body.focus-mode .site-header,
+  body.focus-mode .site-footer,
+  body.focus-mode .camera-controls,
+  body.focus-mode main hr,
+  body.focus-mode .post-meta {
+      opacity: 0.22;
+      transition: opacity 0.25s ease;
+  }
+
+  body.focus-mode .site-header:hover,
+  body.focus-mode .site-header:focus-within,
+  body.focus-mode .site-footer:hover,
+  body.focus-mode .site-footer:focus-within,
+  body.focus-mode .camera-controls:hover,
+  body.focus-mode .camera-controls:focus-within {
+      opacity: 1;
   }
 </style>
     
@@ -365,38 +337,6 @@ body {
 .site-title:focus {
   font-weight: 300 !important;
   color: var(--site-title-colour) !important;
-}
-
-body.merriweather-font .page-content {
-  font-family: 'Merriweather', serif;
-  font-size: 0.90em; 
-  line-height: 1.45; 
-  font-weight: 400; 
-}
-
-body.merriweather-font h1,
-body.merriweather-font .page-content h1 {
-  font-family: 'Merriweather', serif !important;
-  font-size: 2.60em !important; 
-}
-
-body.merriweather-font h2,
-body.merriweather-font .page-content h2 {
-  font-family: 'Merriweather', serif !important;
-  font-size: 1.785em !important; 
-}
-
-body.merriweather-font h3,
-body.merriweather-font .page-content h3 {
-  font-family: 'Merriweather', serif !important;
-  font-size: 1.415em !important; 
-}
-
-body.merriweather-font .post-list h3,
-body.merriweather-font .post-list h3 a,
-body.merriweather-font .post-link {
-  font-family: 'Merriweather', serif !important;
-  font-size: 1.245em !important; 
 }
 
 body.dark .post-meta,
@@ -818,9 +758,9 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
         </div>
     </div>
 
-    <!-- AF / MF Switch (Font Mode + Page Turn Toggle) -->
+    <!-- AF / MF Switch (Focus Mode & Page Turn Toggle) -->
     <div class="jxl-switch-container">
-        <div class="jxl-switch af" id="jxlSwitch" title="Font Mode & Page Turn (AF = On, MF = Off)">
+        <div class="jxl-switch af" id="jxlSwitch" title="Focus Mode & Page Turn (AF = Full Chrome, MF = Focus Mode)">
             <div class="jxl-label manual">MF</div>
             <div class="jxl-label auto">AF</div>
             <div class="jxl-slider"></div>
@@ -898,13 +838,11 @@ document.addEventListener('DOMContentLoaded', function(){
     const jxlSwitch = document.getElementById('jxlSwitch');
 
     function updateFontSizesLineHeight() {
-        const isMerriweather = document.body.classList.contains('merriweather-font');
         const fontTwos = document.querySelectorAll('font[size="2"]');
         fontTwos.forEach(el => {
             const p = el.closest('p');
             if (p) {
-                // Dynamically apply line-height, overriding any inline style from markdown
-                p.style.setProperty('line-height', isMerriweather ? '1.15em' : '1.05em', 'important');
+                p.style.setProperty('line-height', '1.05em', 'important');
             }
         });
     }
@@ -914,13 +852,9 @@ document.addEventListener('DOMContentLoaded', function(){
         jxlSwitch.classList.remove('af', 'mf');
         jxlSwitch.classList.add(mode);
 
-        if(mode === 'mf'){
-            document.body.classList.add('merriweather-font');
-            document.body.classList.remove('page-turn-active');
-        } else {
-            document.body.classList.remove('merriweather-font');
-            document.body.classList.add('page-turn-active');
-        }
+        const isFocus = mode === 'mf';
+        document.body.classList.toggle('focus-mode', isFocus);
+        document.body.classList.toggle('page-turn-active', !isFocus);
         updateFontSizesLineHeight();
     }
 
