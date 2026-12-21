@@ -31,36 +31,28 @@
       font-size: clamp(1.02rem, 0.94rem + 0.45vw, 1.35rem) !important;
     }
 
-    /* === AF_HERO_SCALE_START (comment out to disable) === */
+        /* === AF_HERO_SCALE_START (comment out to disable) === */
+    /* Mobile (< 600px): exact original values */
     body.af-scale .jpeg-title,
-    body.af-scale .page-content p[style*="line-height: 1.7em"] {
+    body.af-scale .page-content p[style*="line-height: 1.7em"],
+    body.af-scale .page-content p[style*="line-height: 1.7em"] > span,
+    body.af-scale .page-content p[style*="line-height: 1.7em"] > span > b {
       font-size: 28px !important;
-      line-height: 1.7 !important;
-    }
-    body.af-scale .jpeg-title span,
-    body.af-scale .jpeg-title b,
-    body.af-scale .page-content p[style*="line-height: 1.7em"] span,
-    body.af-scale .page-content p[style*="line-height: 1.7em"] b {
-      font-size: 28px !important;
-      line-height: inherit !important;
+      line-height: 1.7em !important;
     }
     body.af-scale .gif-container {
       width: 240px !important;
       height: 240px !important;
     }
 
+    /* Desktop/tablet (>= 600px): scale up from those same minimums */
     @media screen and (min-width: 600px) {
       body.af-scale .jpeg-title,
-      body.af-scale .page-content p[style*="line-height: 1.7em"] {
+      body.af-scale .page-content p[style*="line-height: 1.7em"],
+      body.af-scale .page-content p[style*="line-height: 1.7em"] > span,
+      body.af-scale .page-content p[style*="line-height: 1.7em"] > span > b {
         font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-        line-height: 1.7 !important;
-      }
-      body.af-scale .jpeg-title span,
-      body.af-scale .jpeg-title b,
-      body.af-scale .page-content p[style*="line-height: 1.7em"] span,
-      body.af-scale .page-content p[style*="line-height: 1.7em"] b {
-        font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-        line-height: inherit !important;
+        line-height: 1.7em !important;
       }
       body.af-scale .gif-container {
         width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
@@ -68,6 +60,7 @@
       }
     }
     /* === AF_HERO_SCALE_END === */
+
 
     /* MF: original fixed/unscaled baseline */
     body.mf-original .page-content {
