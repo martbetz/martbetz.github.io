@@ -32,53 +32,27 @@
     }
 
     /* === AF_HERO_SCALE_START (comment out to disable) === */
-    /* Mobile (< 600px): inherit MF unscaled title & image sizes */
-    @media screen and (max-width: 599px) {
-      body.af-scale .page-content {
-        font-size: 1em;
-      }
-      body.af-scale h4,
-      body.af-scale font[size="4"] {
-        font-size: 1.05em !important;
-      }
-      body.af-scale font[size="3"] {
-        font-size: 1em !important;
-      }
-      body.af-scale .jpeg-title,
-      body.af-scale .jpeg-title-scale,
-      body.af-scale .jpeg-title-scale span,
-      body.af-scale .jpeg-title-scale b,
-      body.af-scale .page-content p[style*="font-weight: 900"],
-      body.af-scale .page-content p[style*="font-weight: 900"] span,
-      body.af-scale .page-content p[style*="font-weight: 900"] b {
-        font-size: inherit !important;
-        line-height: inherit !important;
-        margin-top: inherit !important;
-        margin-bottom: inherit !important;
-      }
-      body.af-scale .gif-container {
-        width: auto !important;
-        height: auto !important;
-      }
+    /* Mobile (< 600px): exact original MF hero baseline */
+    body.af-scale .jpeg-title,
+    body.af-scale .page-content p[style*="line-height: 1.7em"],
+    body.af-scale .page-content p[style*="line-height: 1.7em"] span,
+    body.af-scale .page-content p[style*="line-height: 1.7em"] b {
+      font-size: 28px !important;
+      line-height: 1.7em !important;
+    }
+    body.af-scale .gif-container {
+      width: 240px !important;
+      height: 240px !important;
     }
 
-    /* Tablet/Desktop (>= 600px): scale up to max */
+    /* Tablet/Desktop (>= 600px): scale title & avatar up while keeping 1.7em line-height */
     @media screen and (min-width: 600px) {
       body.af-scale .jpeg-title,
-      body.af-scale .jpeg-title-scale,
-      body.af-scale .jpeg-title-scale span,
-      body.af-scale .jpeg-title-scale b,
-      body.af-scale .page-content p[style*="font-weight: 900"],
-      body.af-scale .page-content p[style*="font-weight: 900"] span,
-      body.af-scale .page-content p[style*="font-weight: 900"] b {
+      body.af-scale .page-content p[style*="line-height: 1.7em"],
+      body.af-scale .page-content p[style*="line-height: 1.7em"] span,
+      body.af-scale .page-content p[style*="line-height: 1.7em"] b {
         font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-      }
-      body.af-scale .jpeg-title,
-      body.af-scale .jpeg-title-scale,
-      body.af-scale .page-content p[style*="font-weight: 900"] {
-        line-height: 47.6px !important;
-        margin-top: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
-        margin-bottom: clamp(0px, calc((100vw - 600px) * 0.045), 36px) !important;
+        line-height: 1.7em !important;
       }
       body.af-scale .gif-container {
         width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
@@ -133,17 +107,11 @@ document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
 <script>addBackToTop({
   innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>',
   diameter: 36,
-  // backgroundColor: 'rgb(255, 0, 255)',
-  // backgroundColor: '#111111',
   backgroundColor: '#FFCC40',
-  //backgroundColor: '#DB1A9B',
-  //textColor: '#fff',
-  //textColor: '#eeeee4',
   textColor: '#484848',
   showWhenScrollTopIs: 3000, // px
   cornerOffset: 20, // px
 })</script>
-
 
 <style>
   /* Standardise space between paragraphs for font size 2 only */
@@ -167,11 +135,9 @@ blockquote,
     padding-left: 15px !important;       
     padding-right: 15px !important;      
     }
-
- </style>
+</style>
 
 <style>
-
   /* Subtle scale-up for Lato */
 h4 {
     font-size: 1.05em; 
@@ -180,13 +146,10 @@ h4 {
 font[size="4"] {
     font-size: 1.05em;
 }
-
 </style>
     
 <style>
-    
 /* Tables */
-
 table {
 width: 100%;
 border-collapse: collapse;
@@ -207,11 +170,9 @@ tbody tr:nth-child(odd),
 tbody tr:nth-child(even) {
 background: transparent !important;
 }
-
 </style>
 
 <!-- Theme Toggle & Controls Styles -->
-
 <style>
 :root {
 --bg-colour: #E8E8D8;
@@ -266,29 +227,22 @@ body.dark .dt-published {
 body.dark {
 --bg-colour: #404040;
 --text-colour: #F2F2F2;
-
 --table-border-colour: #F2F2F2;
 --table-header-bg: #505050;
-
 --site-title-colour: #F2F2F2;
-
 --link-colour: #F55FFF;
 --link-visited-colour: #00CCCC;
 --link-hover-colour: #ECC33E;
 --link-active-colour: #ECC33E;
-
 --header-footer-bg: #404040;
 --header-footer-border: #666666;
 --nav-text-colour: #F2F2F2;
 --meta-colour: #B0B0B0;
-
 --blockquote-border: #AAAAAA;
 --blockquote-bg: #4A4A4A;
 --blockquote-text-colour: #D8D8D8;
-
 --code-bg: #2A2A2A;
 --code-text: #333333;
-
 --pre-bg: #252525;
 --pre-border: #666666;
 }
@@ -303,21 +257,10 @@ blockquote p {
     color: var(--blockquote-text-colour);
 }
 
-a:link {
-color: var(--link-colour);
-}
-
-a:visited {
-color: var(--link-visited-colour);
-}
-
-a:hover {
-color: var(--link-hover-colour);
-}
-
-a:active {
-color: var(--link-active-colour);
-}
+a:link { color: var(--link-colour); }
+a:visited { color: var(--link-visited-colour); }
+a:hover { color: var(--link-hover-colour); }
+a:active { color: var(--link-active-colour); }
 
 body.dark .site-header {
 background: var(--header-footer-bg);
@@ -351,17 +294,7 @@ tbody tr:nth-child(even) {
 background: transparent !important;
 }
 
-tr {
-color: var(--text-colour);
-}
-
-table,
-thead,
-tbody,
-tfoot,
-tr,
-th,
-td {
+tr, table, thead, tbody, tfoot, th, td {
 color: var(--text-colour);
 }
 
@@ -402,7 +335,6 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
 </style>
 
 <!-- Camera Controls & Dials Styles -->
-
 <style>
 .camera-controls {
     margin-left: auto;
@@ -536,13 +468,8 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
     pointer-events: none;
 }
 
-.jxl-label.manual {
-    left: 11px;
-}
-
-.jxl-label.auto {
-    right: 11px;
-}
+.jxl-label.manual { left: 11px; }
+.jxl-label.auto { right: 11px; }
 
 .jxl-slider {
     position: absolute;
@@ -574,13 +501,8 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
     opacity: .5;
 }
 
-.jxl-switch.af .jxl-slider {
-    left: 4px;
-}
-
-.jxl-switch.mf .jxl-slider {
-    left: 48px;
-}
+.jxl-switch.af .jxl-slider { left: 4px; }
+.jxl-switch.mf .jxl-slider { left: 48px; }
 
 .camera-button-wrapper {
     position: relative;
@@ -603,9 +525,7 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
     transition: transform .2s ease, filter .2s ease;
 }
 
-.camera-button:hover {
-    filter: brightness(1.05);
-}
+.camera-button:hover { filter: brightness(1.05); }
 
 .camera-button::before {
     content: "";
@@ -624,30 +544,15 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
     pointer-events: none;
 }
 
-.camera-icon svg {
-    width: 56px;
-    height: 56px;
-}
-
-.camera-icon line {
-    stroke: #222;
-    stroke-width: 6;
-    stroke-linecap: round;
-}
-
-.camera-icon polygon {
-    fill: #222;
-}
+.camera-icon svg { width: 56px; height: 56px; }
+.camera-icon line { stroke: #222; stroke-width: 6; stroke-linecap: round; }
+.camera-icon polygon { fill: #222; }
 </style>
 
 <!-- Controls Group Markup -->
-
 <div class="camera-controls">
-
-    <!-- Exposure Dial / Theme Toggle -->
     <div class="dial-wrapper" id="themeToggle" title="Theme Toggle">
         <div class="index-marker"></div>
-
         <div class="dial" id="dial">
             <div class="mark m1"><span>-3</span></div>
             <div class="mark m2"><span>-2</span></div>
@@ -659,7 +564,6 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
         </div>
     </div>
 
-    <!-- AF / MF Switch -->
     <div class="jxl-switch-container">
         <div class="jxl-switch af" id="jxlSwitch" title="Heading Text Scale (AF = Responsive, MF = Original)">
             <div class="jxl-label manual">MF</div>
@@ -668,11 +572,9 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
         </div>
     </div>
 
-    <!-- Menu Button -->
     <a class="camera-button-wrapper"
        href="https://martbetz.github.io/camera-menu-3"
        title="Camera Menu">
-
         <div class="camera-button">
             <div class="camera-icon">
                 <svg viewBox="0 0 100 100">
@@ -684,11 +586,9 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
         </div>
     </a>
 
-    <!-- Playback Button -->
     <a class="camera-button-wrapper"
        href="https://martbetz.github.io/camera_menu"
        title="Playback">
-
         <div class="camera-button">
             <div class="camera-icon">
                 <svg viewBox="0 0 100 100">
@@ -697,14 +597,11 @@ body.dark .site-nav input:checked ~ .trigger .page-link:focus {
             </div>
         </div>
     </a>
-
 </div>
 
 <!-- Scripts -->
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     const toggle = document.getElementById('themeToggle');
     const dial = document.getElementById('dial');
 
@@ -726,13 +623,11 @@ document.addEventListener('DOMContentLoaded', function () {
         updateDial(isDark);
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
-
 });
 </script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function(){
-
     const jxlSwitch = document.getElementById('jxlSwitch');
 
     function setMode(mode){
@@ -753,105 +648,45 @@ document.addEventListener('DOMContentLoaded', function(){
         const newMode = current === 'af' ? 'mf' : 'af';
         setMode(newMode);
     });
-
 });
 </script>
 
-    <style>
-.site-header {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.site-footer {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.site-header .wrapper {
-    padding-left: 10px;
-}
-
-.site-nav {
-  margin-right: 2px;
-}
+<style>
+.site-header { margin-left: 0; margin-right: 0; border-top: 0 !important; }
+.site-footer { margin-left: 0; margin-right: 0; }
+.site-header .wrapper { padding-left: 10px; }
+.site-nav { margin-right: 2px; }
 </style>
 
-    <style>
-.site-header {
-    border-top: 0 !important;
-}
-    </style>
-
-  <style>
-html {
-    background: transparent;
-}
-    
-body {
-    max-width: none;
-    margin: 0;
-    background: var(--bg-colour);
-}
+<style>
+html { background: transparent; }
+body { max-width: none; margin: 0; background: var(--bg-colour); }
 
 @media screen and (min-width: 1140px) {
-    html {
-        background: #555555;
-    }
-
-    body {
-        max-width: 1000px;
-        margin: 40px auto;
-        background: var(--bg-colour);
-    }
-
-    .site-header,
-    .page-content,
-    .site-footer {
-        background: var(--bg-colour);
-    }
+    html { background: #555555; }
+    body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
+    .site-header, .page-content, .site-footer { background: var(--bg-colour); }
 }
 </style>
     
 <style>
 @media screen and (min-width: 1000px) {
-    .wrapper {
-        padding-left: 40px;
-        padding-right: 40px;
-    }
-    .site-header {
-        margin-top: 20px;
-    }
+    .wrapper { padding-left: 40px; padding-right: 40px; }
+    .site-header { margin-top: 20px; }
+    .site-header .wrapper, .page-content .wrapper, .site-footer .wrapper { padding-left: 40px; padding-right: 40px; }
 }
 </style>
 
 <style>
-@media screen and (min-width: 1000px) {
-    .site-header .wrapper,
-    .page-content .wrapper,
-    .site-footer .wrapper {
-        padding-left: 40px;
-        padding-right: 40px;
-    }
-}
-</style>
-
-    <style>
 @media screen and (max-width: 750px) {
-    .site-nav input:checked ~ .trigger {
-        padding-left: 5px !important;
-    }
-
+    .site-nav input:checked ~ .trigger { padding-left: 5px !important; }
     .site-nav input:checked ~ .trigger .page-link,
     .site-nav .trigger .page-link,
-    .site-nav .page-link {
-        padding-left: 4px !important;
-        margin-left: 0 !important;
-    }
+    .site-nav .page-link { padding-left: 4px !important; margin-left: 0 !important; }
 }
 </style>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
 .site-nav,
 .site-nav input:checked ~ .trigger,
@@ -865,27 +700,11 @@ body {
 </style>
 
 <style>
-  /* Final cascade override: show #555555 surround and top/bottom gaps only at >= 1140px */
-  html {
-    background: transparent;
-  }
-
-  body {
-    max-width: none;
-    margin: 0;
-    background: var(--bg-colour);
-  }
-
+  html { background: transparent; }
+  body { max-width: none; margin: 0; background: var(--bg-colour); }
   @media screen and (min-width: 1140px) {
-    html {
-      background: #555555;
-    }
-
-    body {
-      max-width: 1000px;
-      margin: 40px auto;
-      background: var(--bg-colour);
-    }
+    html { background: #555555; }
+    body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
   }
 </style>
 
