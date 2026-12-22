@@ -4,22 +4,6 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
-
-
-
-body.af-scale .page-content .gif-container {
-  display: block;
-  margin-bottom: -10 !important;
-}
-
-body.af-scale .page-content .gif-container img {
-  display: block;
-  vertical-align: bottom;
-}
-
-
-
-    
     /* AF: responsive fluid scaling for headings & body text (line-height untouched) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
@@ -750,12 +734,34 @@ body { max-width: none; margin: 0; background: var(--bg-colour); }
 </style>
 
 <style>
-  html { background: transparent; }
-  body { max-width: none; margin: 0; background: var(--bg-colour); }
-  @media screen and (min-width: 1140px) {
-    html { background: #555555; }
-    body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
+/* AF hero bottom-gap lock: keep space between image and "to Obsessive Observation" flat */
+body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container),
+body.af-scale .page-content .wrapper .gif-container {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
+body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+@media screen and (min-width: 600px) {
+  body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) .jpeg-title,
+  body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) p[style*="line-height: 1.7em"],
+  body.af-scale .page-content .wrapper .gif-container + p[style*="line-height: 1.7em"] {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
   }
+}
+
+html { background: transparent; }
+body { max-width: none; margin: 0; background: var(--bg-colour); }
+@media screen and (min-width: 1140px) {
+  html { background: #555555; }
+  body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
+}
 </style>
 
 </body>
