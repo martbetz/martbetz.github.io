@@ -34,12 +34,18 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     max-width: 8.5rem;
     text-decoration: none;
     padding: 0.35rem 0.4rem;
-    border: 1px solid var(--text-colour);
+    border: 1px solid #888888;
     border-radius: 4px;
     white-space: nowrap;
     text-align: center;
     font-size: clamp(0.75rem, 3.2vw, 1rem);
     box-sizing: border-box;
+  }
+
+  .context-links-nav a:hover,
+  .context-links-nav a:focus,
+  .context-links-nav a:active {
+    border-color: #999;
   }
 </style>
 
@@ -104,15 +110,7 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   <a href="now.html">Now</a>
 </nav>
 
-<script>
-  (function () {
-    var bodyColor = getComputedStyle(document.body).color;
-    var links = document.querySelectorAll('.context-links-nav a');
-    for (var i = 0; i < links.length; i++) {
-      links[i].style.borderColor = bodyColor;
-    }
-  })();
-</script>
+<br>
 
 <!-- <p style="padding-top:10px; line-height:1.1">
   <font size="2">
