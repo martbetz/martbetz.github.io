@@ -12,10 +12,6 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     font-size: 26px !important;
   }
 
-  .context-page {
-    color: inherit;
-  }
-
   .context-links-nav {
     display: flex;
     flex-direction: row;
@@ -29,10 +25,7 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     box-sizing: border-box;
   }
 
-  .context-page .context-links-nav a,
-  .context-page .context-links-nav a:visited,
-  .context-page .context-links-nav a:hover,
-  .context-page .context-links-nav a:active {
+  .context-links-nav a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -40,7 +33,7 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     min-width: 0;
     max-width: 8.5rem;
     text-decoration: none;
-    color: inherit !important;
+    color: inherit;
     padding: 0.35rem 0.4rem;
     border: 1px solid currentColor;
     border-radius: 4px;
@@ -51,71 +44,69 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   }
 </style>
 
-<div class="context-page">
-  <p>
-    <font size="4">
-      <div align="left">
-        Nothing I could write here would be of any real interest to anyone (for the most part, ‘about’ pages are as pointless as they are irritating). As far as the website goes, I’m sure you can work it out for yourself; as for its author, you’ll learn as much therein as I’ll ever care to relate.¹
-      </div>
-    </font>
-  </p>
-
-  <div style="
-    margin: 1.5rem 5%;
-    padding-left: 1.25rem;
-    border-left: 0px solid rgba(128,128,128,0.5);
-    opacity: 0.65;
-  ">
-    <i>
-      I'm
-      <span style="font-weight:800;">NOT</span>
-      a photographer, there's
-      <span style="font-weight:800;">NO SUCH THING</span>
-      as a decent camera bag, and
-      <span style="font-weight:800;">EVERYONE'S</span>
-      photos are better than mine.
-    </i>
-  </div>
-
-  <p>
-    <font size="4">
-      <div align="left">
-        I’ve no intention of wasting your time or insulting your intelligence; this website is nothing more than a shameless portrayal of self-indulgence (but for that, I blatantly refuse to apologise; some day, these silly little words and funny little pictures will be all that’s left of me).
-      </div>
-    </font>
-  </p>
-
-  <center>
-    <div style="margin-top: -10px; margin-bottom: -10px;">
-      <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
-        <b>
-          <br>
-          <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-            <p>
-              To a father who died<br>of a broken mind.
-            </p>
-            <p style="padding-top:10px;">
-              To a mother who died<br>of a broken heart.
-            </p>
-          </div>
-        </b>
-      </h2>
+<p>
+  <font size="4">
+    <div align="left">
+      Nothing I could write here would be of any real interest to anyone (for the most part, ‘about’ pages are as pointless as they are irritating). As far as the website goes, I’m sure you can work it out for yourself; as for its author, you’ll learn as much therein as I’ll ever care to relate.¹
     </div>
-  </center>
+  </font>
+</p>
 
-  <br>
-
-  <hr>
-
-  <nav class="context-links-nav" aria-label="Context links">
-    <a href="legal.html">Legalities</a>
-    <a href="faq.html">FAQs</a>
-    <a href="now.html">Now</a>
-  </nav>
-
-  <!-- <p style="padding-top:10px; line-height:1.1">
-    <font size="2">
-      ¹ If you’re still unhealthily curious, you may want to visit the <a href="faq.html">FAQ page</a> and/or my <a href="now.html">Now</a> page.
-    </font>
-  </p> -->
+<div style="
+  margin: 1.5rem 5%;
+  padding-left: 1.25rem;
+  border-left: 0px solid rgba(128,128,128,0.5);
+  opacity: 0.65;
+">
+  <i>
+    I'm
+    <span style="font-weight:800;">NOT</span>
+    a photographer, there's
+    <span style="font-weight:800;">NO SUCH THING</span>
+    as a decent camera bag, and
+    <span style="font-weight:800;">EVERYONE'S</span>
+    photos are better than mine.
+  </i>
 </div>
+
+<p>
+  <font size="4">
+    <div align="left">
+      I’ve no intention of wasting your time or insulting your intelligence; this website is nothing more than a shameless portrayal of self-indulgence (but for that, I blatantly refuse to apologise; some day, these silly little words and funny little pictures will be all that’s left of me).
+    </div>
+  </font>
+</p>
+
+<center>
+  <div style="margin-top: -10px; margin-bottom: -10px;">
+    <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
+      <b>
+        <br>
+        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
+          <p>
+            To a father who died<br>of a broken mind.
+          </p>
+          <p style="padding-top:10px;">
+            To a mother who died<br>of a broken heart.
+          </p>
+        </div>
+      </b>
+    </h2>
+  </div>
+</center>
+
+<br>
+
+<hr style="padding-top:20px;">
+
+<nav class="context-links-nav" aria-label="Context links">
+  <a href="legal.html">Legalities</a>
+  <a href="faq.html">FAQs</a>
+  <a href="now.html">Now</a>
+</nav>
+
+<!-- <p style="padding-top:10px; line-height:1.1">
+  <font size="2">
+    ¹ If you’re still unhealthily curious, you may want to visit the <a href="faq.html">FAQ page</a> and/or my <a href="now.html">Now</a> page.
+  </font>
+</p> -->
