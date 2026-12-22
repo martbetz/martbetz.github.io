@@ -11,7 +11,7 @@ layout: page
 
 <hr style="background-color: #ccc">
 
-## pacman/pamac ##
+## pacman ##
 
 ### Issue: ###
 
@@ -153,13 +153,9 @@ layout: page
 
 ### Solution: ###
 
-- `pamac install python2-gimp`
+- `yay -S python2-gimp`
   
     (install the Python support modules from the AUR)
-    
-### Comments: ###
-    
-- pamac AUR support _must_ be enabled
 
 ----
 
