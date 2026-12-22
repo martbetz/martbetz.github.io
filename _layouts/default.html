@@ -62,26 +62,38 @@
     /* === AF_HERO_SCALE_END === */
 
     /* Prevent gap between hero image and "to Obsessive Observation" from expanding when scaling */
-    body.af-scale .gif-container {
+    body.af-scale .page-content .wrapper > center:first-of-type,
+    body.af-scale .page-content .wrapper .home > center:first-of-type,
+    body.af-scale .page-content .wrapper > center:first-of-type > p,
+    body.af-scale .page-content .wrapper .home > center:first-of-type > p {
+      margin-bottom: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    body.af-scale .gif-container,
+    body.af-scale .page-content .wrapper > center:first-of-type img,
+    body.af-scale .page-content .wrapper .home > center:first-of-type img {
+      display: block;
+      margin-left: auto !important;
+      margin-right: auto !important;
       margin-bottom: 0 !important;
     }
-    body.af-scale .gif-container + br,
-    body.af-scale .gif-container + p,
-    body.af-scale .gif-container + .jpeg-title,
     body.af-scale .page-content .wrapper > center:first-of-type + center,
-    body.af-scale .page-content .wrapper .home > center:first-of-type + center {
+    body.af-scale .page-content .wrapper .home > center:first-of-type + center,
+    body.af-scale .page-content .wrapper > center:first-of-type + center > p,
+    body.af-scale .page-content .wrapper .home > center:first-of-type + center > p,
+    body.af-scale .page-content .wrapper > center:nth-of-type(2),
+    body.af-scale .page-content .wrapper .home > center:nth-of-type(2) {
       margin-top: 0 !important;
       padding-top: 0 !important;
     }
-    body.af-scale .page-content .wrapper > center:first-of-type br,
-    body.af-scale .page-content .wrapper .home > center:first-of-type br {
-      line-height: 0.4em;
-      font-size: 14px;
-    }
     @media screen and (min-width: 600px) {
-      body.af-scale .gif-container + .jpeg-title,
-      body.af-scale .gif-container + p[style*="line-height: 1.7em"] {
-        margin-top: calc(-1 * clamp(0px, (100vw - 600px) * 0.025, 14px)) !important;
+      body.af-scale .page-content .wrapper > center:first-of-type + center,
+      body.af-scale .page-content .wrapper .home > center:first-of-type + center,
+      body.af-scale .page-content .wrapper > center:nth-of-type(2),
+      body.af-scale .page-content .wrapper .home > center:nth-of-type(2),
+      body.af-scale .gif-container + p,
+      body.af-scale .gif-container + .jpeg-title {
+        margin-top: calc(-1 * clamp(12px, calc((100vw - 600px) * 0.06), 36px)) !important;
       }
     }
 
