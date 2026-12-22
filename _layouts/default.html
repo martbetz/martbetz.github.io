@@ -31,7 +31,7 @@
       font-size: clamp(1.02rem, 0.94rem + 0.45vw, 1.35rem) !important;
     }
 
-    /* Hero scaling code (kept unchanged in AF mode) */
+    /* Hero scaling code (kept unchanged in AF mode, with floor lock on .gif-container) */
     body.af-scale {
       /* Scale factor: 1 at <= 480px (identical to current), up to 1.85 at 1440px */
       --hero-scale: clamp(1, 0.57 + 0.09vw, 1.85);
@@ -75,8 +75,12 @@
     }
 
     body.af-scale .gif-container {
-      width: calc(240px * var(--hero-scale));
-      height: calc(240px * var(--hero-scale));
+      width: calc(240px * var(--hero-scale)) !important;
+      height: calc(240px * var(--hero-scale)) !important;
+      min-width: 240px !important;
+      min-height: 240px !important;
+      max-width: 444px;
+      max-height: 444px;
       border-radius: 50%;
       overflow: hidden;
       outline: 1px solid transparent;
@@ -123,8 +127,10 @@
       margin-top: -5px;
     }
     body.mf-original .gif-container {
-      width: 240px;
-      height: 240px;
+      width: 240px !important;
+      height: 240px !important;
+      min-width: 240px !important;
+      min-height: 240px !important;
     }
   </style>
 </head>
