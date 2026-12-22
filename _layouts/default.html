@@ -38,21 +38,21 @@
     body.af-scale .page-content p[style*="line-height: 1.7em"] > span,
     body.af-scale .page-content p[style*="line-height: 1.7em"] > span > b {
       font-size: 28px !important;
-      line-height: 1.7em !important;
+      line-height: 47.6px !important;
     }
     body.af-scale .gif-container {
       width: 240px !important;
       height: 240px !important;
     }
 
-    /* Desktop/tablet (>= 600px): scale up from those same minimums */
+    /* Desktop/tablet (>= 600px): scale up from those same minimums, line-height fixed */
     @media screen and (min-width: 600px) {
       body.af-scale .jpeg-title,
       body.af-scale .page-content p[style*="line-height: 1.7em"],
       body.af-scale .page-content p[style*="line-height: 1.7em"] > span,
       body.af-scale .page-content p[style*="line-height: 1.7em"] > span > b {
         font-size: clamp(28px, calc(28px + (44 - 28) * (100vw - 600px) / 540), 44px) !important;
-        line-height: 1.7em !important;
+        line-height: 47.6px !important;
       }
       body.af-scale .gif-container {
         width: clamp(240px, calc(240px + (280 - 240) * (100vw - 600px) / 540), 280px) !important;
