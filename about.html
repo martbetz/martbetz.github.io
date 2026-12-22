@@ -33,7 +33,6 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     min-width: 0;
     max-width: 8.5rem;
     text-decoration: none;
-    color: inherit;
     padding: 0.35rem 0.4rem;
     border: 1px solid currentColor;
     border-radius: 4px;
@@ -95,15 +94,25 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   </div>
 </center>
 
-<br>
+<br><br>
 
-<hr style="padding-top:20px;">
+<hr>
 
 <nav class="context-links-nav" aria-label="Context links">
   <a href="legal.html">Legalities</a>
   <a href="faq.html">FAQs</a>
   <a href="now.html">Now</a>
 </nav>
+
+<script>
+  (function () {
+    var bodyColor = getComputedStyle(document.body).color;
+    var links = document.querySelectorAll('.context-links-nav a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].style.borderColor = bodyColor;
+    }
+  })();
+</script>
 
 <!-- <p style="padding-top:10px; line-height:1.1">
   <font size="2">
