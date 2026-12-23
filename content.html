@@ -5,7 +5,7 @@ layout: page
 
 <style>
   .content-hub {
-    max-width: 960px;
+    max-width: 1032px;
     margin: 0 auto;
     padding: 0 4px;
   }
@@ -18,8 +18,8 @@ layout: page
   }
 
   .content-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 500px));
     justify-content: center;
     align-items: stretch;
     gap: 16px;
@@ -27,8 +27,9 @@ layout: page
   }
 
   .content-card {
-    flex: 1 1 280px;
-    max-width: 440px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -76,10 +77,9 @@ layout: page
     margin: 0.3rem 0;
   }
 
-  @media (max-width: 600px) {
-    .content-card {
-      flex: 1 1 100%;
-      max-width: 100%;
+  @media (max-width: 680px) {
+    .content-grid {
+      grid-template-columns: minmax(0, 500px);
     }
   }
 </style>
@@ -90,7 +90,7 @@ layout: page
   <div class="content-intro" style="padding-top: 10px">
     <p><font size="4">
       This webpage is currently under construction (and until I get out of my rocking chair and do something useful, it’s likely to remain so 😴). When it’s finished (in other words, when I’ve added enough bumf to justify its existence), you’ll at least have some hope of finding your way around.
-    </p></font>
+    </font></p>
   </div>
 
   <hr>
@@ -164,7 +164,6 @@ layout: page
 
 <br>
   <hr>
-  
 
   <p class="content-outro">
     If you're looking for anything website-specific (i.e. test pages, RSS feeds, bookmarks, or browser apps), these can be found by clicking on the menu button in the footer. My (Not a) Gallery can likewise be found by hitting the play button.
