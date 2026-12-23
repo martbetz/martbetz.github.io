@@ -79,13 +79,13 @@ layout: page
   }
 </style>
 
+<br>
+
   <div class="faq-grid" style="margin-top: -5px;">
     <section class="faq-card">
       <h3>Why is the code all messy?!</h3>
       <p>Welcome to my playground!</p>
     </section>
-
-<br>
 
     <section class="faq-card">
       <h3>When was this website launched?</h3>
