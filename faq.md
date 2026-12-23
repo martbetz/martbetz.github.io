@@ -85,6 +85,8 @@ layout: page
       <p>Welcome to my playground!</p>
     </section>
 
+<br>
+
     <section class="faq-card">
       <h3>When was this website launched?</h3>
       <p>It's been online since Wednesday, December 21, 2022.</p>
@@ -167,5 +169,5 @@ layout: page
     </section>
   </div>
 
-  <br>
+  <br><br>
   
