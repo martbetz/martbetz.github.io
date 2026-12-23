@@ -167,5 +167,5 @@ layout: page
     </section>
   </div>
 
-  <br><br>
+  <br>
   
