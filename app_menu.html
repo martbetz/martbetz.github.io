@@ -87,16 +87,23 @@ layout: page
   .app-card:active .app-title > span:first-child font {
     color: var(--link-active-colour);
   }
-  .badge-new {
+  .badge-new,
+  .badge-soon {
     flex: 0 0 auto;
     align-self: flex-start;
     margin-top: 2px;
-    width: 42px;
     height: 20px;
     display: inline-block;
     overflow: visible;
   }
-  .badge-new text {
+  .badge-new {
+    width: 42px;
+  }
+  .badge-soon {
+    width: 88px;
+  }
+  .badge-new text,
+  .badge-soon text {
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 10.5px;
     font-weight: 700;
@@ -146,7 +153,7 @@ layout: page
     color: var(--text-colour);
   }
 
-  /* Keep cards and NEW badge immune to Merriweather font mode in the layout */
+  /* Keep cards and badges immune to Merriweather font mode in the layout */
   body.merriweather-font .app-card,
   body.merriweather-font .app-card * {
     font-family: 'Lato', sans-serif !important;
@@ -179,7 +186,12 @@ layout: page
     width: 42px !important;
     height: 20px !important;
   }
-  body.merriweather-font .app-card .badge-new text {
+  body.merriweather-font .app-card .badge-soon {
+    width: 88px !important;
+    height: 20px !important;
+  }
+  body.merriweather-font .app-card .badge-new text,
+  body.merriweather-font .app-card .badge-soon text {
     font-family: system-ui, -apple-system, sans-serif !important;
     font-size: 10.5px !important;
     font-weight: 700 !important;
@@ -281,9 +293,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#yahguide">
     <div class="app-title">
       <span><font size="5">YAHGuide</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Yet Another Hyperfocal Guide</font></div>
@@ -293,9 +311,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#lensdb">
     <div class="app-title">
       <span><font size="5">YALensDB</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Yet Another Lens Database</font></div>
@@ -305,9 +329,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#batchlog">
     <div class="app-title">
       <span><font size="5">BatChLog</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Battery-Check Log</font></div>
@@ -317,9 +347,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#yaplman">
     <div class="app-title">
       <span><font size="5">YAPLMan</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Yet Another Packing-List Manager</font></div>
@@ -329,9 +365,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#trexlog">
     <div class="app-title">
       <span><font size="5">TrExLog</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Travel-Expense Log</font></div>
@@ -355,9 +397,15 @@ THIS PAGE IS CURRENTLY A WORK IN PROGRESS (AS IN NOTHING ACTUALLY WORKS JUST YET
   <a class="app-card" href="#jmarkgen">
     <div class="app-title">
       <span><font size="5">JMarkGen</font></span>
+      <!--
       <svg class="badge-new" viewBox="0 0 42 20" role="img" aria-label="NEW">
         <rect x="0" y="0" width="42" height="20" rx="10" fill="red" />
         <text x="21" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW</text>
+      </svg>
+      -->
+      <svg class="badge-soon" viewBox="0 0 88 20" role="img" aria-label="COMING SOON">
+        <rect x="0" y="0" width="88" height="20" rx="10" fill="#1d6fd6" />
+        <text x="44" y="13.5" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">COMING SOON</text>
       </svg>
     </div>
     <div class="app-desc"><font size="3">Jekyll Markdown Generator</font></div>
