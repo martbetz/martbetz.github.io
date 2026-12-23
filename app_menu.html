@@ -5,17 +5,17 @@ layout: page
 
 <style>
   .app-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 500px));
     justify-content: center;
     gap: 16px;
-    margin: 1.5rem auto 0 auto;
-    margin-top: 50px;
-    max-width: 900px;
+    margin: 50px auto 0 auto;
+    max-width: 1016px;
   }
   .app-card {
-    flex: 1 1 240px;
-    max-width: 280px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -32,6 +32,12 @@ layout: page
     text-transform: none;
     background: rgba(128, 128, 128, 0.03);
     box-shadow: none;
+    min-width: 0;
+  }
+  @media (max-width: 680px) {
+    .app-grid {
+      grid-template-columns: minmax(0, 500px);
+    }
   }
   .app-card:link,
   .app-card:visited,
