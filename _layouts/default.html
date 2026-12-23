@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var isLight = false;
+      try {
+        isLight = localStorage.getItem('theme') === 'light';
+      } catch (e) {}
+      var root = document.documentElement;
+      root.classList.toggle('light', isLight);
+      root.style.backgroundColor = isLight ? '#E8E8D8' : '#404040';
+    })();
+  </script>
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
@@ -114,20 +126,30 @@
   <body>
 
   <script>
-if (localStorage.getItem('theme') !== 'light') {
-    document.body.classList.add('dark');
-}
-var savedMode = localStorage.getItem('imageMode') || 'af';
-document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
-</script>
-    
+    (function () {
+      var isLight = false;
+      try {
+        isLight = localStorage.getItem('theme') === 'light';
+      } catch (e) {}
+      document.documentElement.classList.toggle('light', isLight);
+      document.body.classList.toggle('light', isLight);
+      document.body.classList.toggle('dark', !isLight);
+
+      var savedMode = 'af';
+      try {
+        savedMode = localStorage.getItem('imageMode') || 'af';
+      } catch (e) {}
+      document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
+    })();
+  </script>
+
     {%- include header.html -%}
 
     <main class="page-content" aria-label="Content">
       <div class="wrapper">
      <hr style="margin-top: -30px; background-color: #ccc">
      <!-- <hr style="margin-top: -30px;"> -->
-        {{ content }}     
+        {{ content }}
           &nbsp;
      <hr style="margin-top: -20px; background-color: #ccc">
      <!-- <hr style="margin-top: -20px;"> -->
@@ -165,23 +187,23 @@ blockquote a {
   /* Forcefully indent all quote blocks and add a 15px right border */
 blockquote,
 .page-content blockquote {
-    margin: 0.5em 0 0.5em 15px !important; 
-    padding-left: 15px !important;       
-    padding-right: 15px !important;      
+    margin: 0.5em 0 0.5em 15px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
     }
 </style>
 
 <style>
   /* Subtle scale-up for Lato */
 h4 {
-    font-size: 1.05em; 
+    font-size: 1.05em;
 }
 
 font[size="4"] {
     font-size: 1.05em;
 }
 </style>
-    
+
 <style>
 /* Tables */
 table {
@@ -198,7 +220,7 @@ padding: 8px 12px;
 text-align: left;
 vertical-align: top;
 color: var(--text-colour);
-}   
+}
 
 tbody tr:nth-child(odd),
 tbody tr:nth-child(even) {
@@ -208,8 +230,43 @@ background: transparent !important;
 
 <!-- Theme Toggle & Controls Styles -->
 <style>
+/* Dark is now the :root default */
 :root {
+--bg-colour: #404040;
+--outer-bg-colour: #404040;
+--outer-bg-desktop: #555555;
+--text-colour: #F2F2F2;
+--table-border-colour: #F2F2F2;
+--table-header-bg: #505050;
+--site-title-colour: #F2F2F2;
+
+/* Dark theme links */
+--link-colour: #F55FFF;
+--link-visited-colour: #00CCCC;
+--link-hover-colour: #ECC33E;
+--link-active-colour: #ECC33E;
+
+/* Header / footer / meta / blockquote (Dark mode) */
+--header-footer-bg: #404040;
+--header-footer-border: #666666;
+--nav-text-colour: #F2F2F2;
+--meta-colour: #B0B0B0;
+--blockquote-border: #AAAAAA;
+--blockquote-bg: #4A4A4A;
+--blockquote-text-colour: #D8D8D8;
+--code-bg: #2A2A2A;
+--code-text: #333333;
+--pre-bg: #252525;
+--pre-border: #666666;
+color-scheme: dark;
+}
+
+/* Light theme override when opted in */
+html.light,
+body.light {
 --bg-colour: #E8E8D8;
+--outer-bg-colour: #E8E8D8;
+--outer-bg-desktop: #C8C8B8;
 --text-colour: #333333;
 --table-border-colour: #333333;
 --table-header-bg: #D8D8C8;
@@ -221,8 +278,19 @@ background: transparent !important;
 --link-hover-colour: #937500;
 --link-active-colour: #937500;
 
-/* Blockquote text colour (Light mode) */
+/* Header / footer / meta / blockquote (Light mode) */
+--header-footer-bg: #E8E8D8;
+--header-footer-border: #CCCCCC;
+--nav-text-colour: #333333;
+--meta-colour: #555555;
+--blockquote-border: #888888;
+--blockquote-bg: #DCDCCC;
 --blockquote-text-colour: #555555;
+--code-bg: #DCDCCC;
+--code-text: #222222;
+--pre-bg: #D4D4C4;
+--pre-border: #AAAAAA;
+color-scheme: light;
 }
 
 body {
@@ -231,7 +299,7 @@ padding: 0px;
 background: var(--bg-colour);
 color: var(--text-colour);
 font-family: 'Lato', sans-serif;
-font-weight: 500; 
+font-weight: 500;
 }
 
 .site-title,
@@ -251,39 +319,11 @@ font-weight: 500;
     }
 }
 
-body.dark .post-meta,
-body.dark .post-meta *,
-body.dark time,
-body.dark .dt-published {
+body:not(.light) .post-meta,
+body:not(.light) .post-meta *,
+body:not(.light) time,
+body:not(.light) .dt-published {
     color: #D8D8D8 !important;
-}
-
-body.dark {
---bg-colour: #404040;
---text-colour: #F2F2F2;
---table-border-colour: #F2F2F2;
---table-header-bg: #505050;
---site-title-colour: #F2F2F2;
---link-colour: #F55FFF;
---link-visited-colour: #00CCCC;
---link-hover-colour: #ECC33E;
---link-active-colour: #ECC33E;
---header-footer-bg: #404040;
---header-footer-border: #666666;
---nav-text-colour: #F2F2F2;
---meta-colour: #B0B0B0;
---blockquote-border: #AAAAAA;
---blockquote-bg: #4A4A4A;
---blockquote-text-colour: #D8D8D8;
---code-bg: #2A2A2A;
---code-text: #333333;
---pre-bg: #252525;
---pre-border: #666666;
-}
-
-body {
-background: var(--bg-colour);
-color: var(--text-colour);
 }
 
 blockquote,
@@ -296,13 +336,13 @@ a:visited { color: var(--link-visited-colour); }
 a:hover { color: var(--link-hover-colour); }
 a:active { color: var(--link-active-colour); }
 
-body.dark .site-header {
+body:not(.light) .site-header {
 background: var(--header-footer-bg);
 border-top-color: var(--header-footer-border);
 border-bottom-color: var(--header-footer-border);
 }
 
-body.dark .site-footer {
+body:not(.light) .site-footer {
 background: var(--header-footer-bg);
 border-top-color: var(--header-footer-border);
 }
@@ -332,43 +372,43 @@ tr, table, thead, tbody, tfoot, th, td {
 color: var(--text-colour);
 }
 
-body.dark code,
-body.dark pre,
-body.dark pre code {
+body:not(.light) code,
+body:not(.light) pre,
+body:not(.light) pre code {
 color: #333333 !important;
 }
 
-body.dark .site-nav .page-link,
-body.dark .site-nav .page-link:link,
-body.dark .site-nav .page-link:visited,
-body.dark .site-nav .page-link:hover,
-body.dark .site-nav .page-link:active,
-body.dark .site-nav .page-link:focus {
+body:not(.light) .site-nav .page-link,
+body:not(.light) .site-nav .page-link:link,
+body:not(.light) .site-nav .page-link:visited,
+body:not(.light) .site-nav .page-link:hover,
+body:not(.light) .site-nav .page-link:active,
+body:not(.light) .site-nav .page-link:focus {
     color: #F2F2F2 !important;
 }
 
-body.dark .site-nav input:checked ~ .trigger .page-link,
-body.dark .site-nav input:checked ~ .trigger .page-link:link,
-body.dark .site-nav input:checked ~ .trigger .page-link:visited,
-body.dark .site-nav input:checked ~ .trigger .page-link:hover,
-body.dark .site-nav input:checked ~ .trigger .page-link:active,
-body.dark .site-nav input:checked ~ .trigger .page-link:focus {
+body:not(.light) .site-nav input:checked ~ .trigger .page-link,
+body:not(.light) .site-nav input:checked ~ .trigger .page-link:link,
+body:not(.light) .site-nav input:checked ~ .trigger .page-link:visited,
+body:not(.light) .site-nav input:checked ~ .trigger .page-link:hover,
+body:not(.light) .site-nav input:checked ~ .trigger .page-link:active,
+body:not(.light) .site-nav input:checked ~ .trigger .page-link:focus {
     color: #333333 !important;
 }
-  
+
 @media screen and (max-width: 750px) {
-    body.dark .site-nav {
+    body:not(.light) .site-nav {
         background-color: #F2F2F2 !important;
     }
 
-    body.dark .site-nav input:checked ~ .trigger {
+    body:not(.light) .site-nav input:checked ~ .trigger {
         background-color: #F2F2F2 !important;
         border-radius: 0 0 10px 10px;
     }
 }
 </style>
 
-<!-- Camera Controls & Dials Styles -->
+<!-- Camera Controls & Dials Styles (untouched) -->
 <style>
 .camera-controls {
     margin-left: auto;
@@ -641,9 +681,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateDial(isDark) {
         if (isDark) {
+            document.documentElement.classList.remove('light');
+            document.body.classList.remove('light');
             document.body.classList.add('dark');
             dial.style.transform = 'rotate(0deg)';
         } else {
+            document.documentElement.classList.add('light');
+            document.body.classList.add('light');
             document.body.classList.remove('dark');
             dial.style.transform = 'rotate(-60deg)';
         }
@@ -653,7 +697,7 @@ document.addEventListener('DOMContentLoaded', function () {
     updateDial(darkMode);
 
     toggle.addEventListener('click', function () {
-        const isDark = !document.body.classList.contains('dark');
+        const isDark = document.documentElement.classList.contains('light');
         updateDial(isDark);
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
@@ -693,16 +737,16 @@ document.addEventListener('DOMContentLoaded', function(){
 </style>
 
 <style>
-html { background: transparent; }
+html { background: var(--outer-bg-colour); }
 body { max-width: none; margin: 0; background: var(--bg-colour); }
 
 @media screen and (min-width: 1140px) {
-    html { background: #555555; }
+    html { background: var(--outer-bg-desktop); }
     body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
     .site-header, .page-content, .site-footer { background: var(--bg-colour); }
 }
 </style>
-    
+
 <style>
 @media screen and (min-width: 1000px) {
     .wrapper { padding-left: 40px; padding-right: 40px; }
@@ -756,10 +800,10 @@ body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) 
   }
 }
 
-html { background: transparent; }
+html { background: var(--outer-bg-colour); }
 body { max-width: none; margin: 0; background: var(--bg-colour); }
 @media screen and (min-width: 1140px) {
-  html { background: #555555; }
+  html { background: var(--outer-bg-desktop); }
   body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
 }
 </style>
