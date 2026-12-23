@@ -79,7 +79,7 @@ layout: page
   }
 </style>
 
-  <div class="faq-grid" style="margin-top: 20px;">
+  <div class="faq-grid" style="margin-top: 40px;">
     <section class="faq-card">
       <h3>Why is the code all messy?!</h3>
       <p>Welcome to my playground!</p>
