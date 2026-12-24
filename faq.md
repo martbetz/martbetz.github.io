@@ -127,7 +127,7 @@ layout: page
 
     <section class="faq-card">
       <h3>Are you on Facebook, Instagram, or X?</h3>
-      <p>No, absolutely not, and perish the thought.</p>
+      <p>No, absolutely not, and perish the thought. With the exception of PIXLS.US, I'm not even a member of any clubs or forms&nbsp;— they're all just too much of a faff for my liking.</p>
     </section>
 
     <section class="faq-card">
