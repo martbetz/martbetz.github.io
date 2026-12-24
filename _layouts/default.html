@@ -30,10 +30,6 @@
     body.af-scale font[size="4"] {
       font-size: clamp(1.02rem, 0.94rem + 0.45vw, 1.35rem) !important;
     }
-
-    body.af-scale .page-content h2:not(#dedication-heading) {
-      font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
-    }
     
     /* === AF_HERO_SCALE_START (comment out to disable) === */
     /* Mobile (< 600px): exact original values */
@@ -48,6 +44,24 @@
       width: 240px !important;
       height: 240px !important;
     }
+
+    /* 1. Keep AF/MF layout rule from touching the dedication heading */
+body.af-scale .page-content h2:not(#dedication-heading) {
+  font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
+}
+
+/* 2. Force exact size in BOTH AF and MF modes (beats inline styles & parent scaling) */
+body.af-scale .page-content h2#dedication-heading,
+body.mf-original .page-content h2#dedication-heading,
+body.af-scale .page-content #dedication-heading p,
+body.mf-original .page-content #dedication-heading p,
+body.af-scale .page-content .dedication-slide-box,
+body.mf-original .page-content .dedication-slide-box,
+body.af-scale .page-content .dedication-slide-box p,
+body.mf-original .page-content .dedication-slide-box p {
+  font-size: 24px !important;
+}
+
 
     /* Desktop/tablet (>= 600px): scale font-size & image only, line-height matched to MF */
     @media screen and (min-width: 600px) {
