@@ -398,13 +398,14 @@ document.getElementById("backBtn").addEventListener("click", (event) => {
 
 function updateScale() {
     const availableWidth = window.innerWidth - 32;
-    const availableHeight = window.innerHeight - 32;
-    const widthScale = availableWidth < 400 ? availableWidth / 400 : 1;
-    const heightScale = availableHeight < 286 ? availableHeight / 286 : 1;
-    const scale = Math.min(widthScale, heightScale);
-
-    wrapper.style.transform = `scale(${scale})`;
-    wrapper.style.margin = "0";
+    if (availableWidth < 400) {
+        const scale = availableWidth / 400;
+        wrapper.style.transform = `scale(${scale})`;
+        wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
+    } else {
+        wrapper.style.transform = "scale(1)";
+        wrapper.style.margin = "0";
+    }
 }
 
 window.addEventListener("resize", updateScale);
