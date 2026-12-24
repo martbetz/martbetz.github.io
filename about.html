@@ -8,6 +8,10 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
 ---
 
 <style>
+  .page-content {
+    --context-gap: 1.5rem;
+  }
+
   .context-links-nav {
     display: flex;
     flex-direction: row;
@@ -15,8 +19,8 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     justify-content: center;
     align-items: stretch;
     gap: 0.5rem;
-    margin: 1.25rem auto;
-    padding: 0.5rem 10px;
+    margin: var(--context-gap) auto;
+    padding: 0 10px;
     max-width: 100%;
     box-sizing: border-box;
   }
@@ -55,7 +59,7 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   }
 
   .context-rule {
-    margin: 1.75rem 0 1.5rem;
+    margin: var(--context-gap) 0;
   }
 
   .dedications {
@@ -63,7 +67,8 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    margin-top: 0.5rem;
+    margin-top: var(--context-gap);
+    margin-bottom: var(--context-gap);
   }
 
   .dedication-card {
@@ -102,7 +107,7 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   }
 
   .context-footnote {
-    margin-top: 1.5rem;
+    margin-top: var(--context-gap);
     line-height: 1.1;
     font-size: 0.85rem;
   }
