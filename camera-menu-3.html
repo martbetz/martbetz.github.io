@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>Fujifilm X-T10 Custom Menu Simulation</title>
 
 <style>
@@ -14,15 +14,16 @@ html,
 body {
     margin: 0;
     width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px 0;
+    padding: 0;
 
     background: #404040;
     font-family: Arial, Helvetica, sans-serif;
@@ -397,18 +398,18 @@ document.getElementById("backBtn").addEventListener("click", (event) => {
 
 function updateScale() {
     const availableWidth = window.innerWidth - 32;
-    if (availableWidth < 400) {
-        const scale = availableWidth / 400;
-        wrapper.style.transform = `scale(${scale})`;
-        wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
-    } else {
-        wrapper.style.transform = "scale(1)";
-        wrapper.style.margin = "0";
-    }
+    const availableHeight = window.innerHeight - 32;
+    const widthScale = availableWidth < 400 ? availableWidth / 400 : 1;
+    const heightScale = availableHeight < 286 ? availableHeight / 286 : 1;
+    const scale = Math.min(widthScale, heightScale);
+
+    wrapper.style.transform = `scale(${scale})`;
+    wrapper.style.margin = "0";
 }
 
 window.addEventListener("resize", updateScale);
 window.addEventListener("DOMContentLoaded", updateScale);
+updateScale();
 </script>
 
 </body>
