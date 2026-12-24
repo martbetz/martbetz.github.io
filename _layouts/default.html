@@ -24,11 +24,39 @@
       font-size: clamp(1.08rem, 0.96rem + 0.5vw, 1.38rem) !important;
     }
     body.af-scale h4,
-    body.af-scale font[size="3"] {
+    body.af-scale font[size="3"]:not(.visitor-counter font[size="3"]) {
       font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.15rem) !important;
     }
     body.af-scale font[size="4"] {
       font-size: clamp(1.02rem, 0.94rem + 0.45vw, 1.35rem) !important;
+    }
+
+    /* Lock Visitor Count font across both AF and MF modes */
+    body.af-scale .visitor-counter,
+    body.mf-original .visitor-counter,
+    body.af-scale .visitor-counter-label,
+    body.mf-original .visitor-counter-label,
+    body.af-scale .visitor-counter font[size="3"],
+    body.mf-original .visitor-counter font[size="3"] {
+      font-family: 'Lato', sans-serif !important;
+      font-size: 16px !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Lock Paginator font across both AF and MF modes */
+    body.af-scale .pager-locked,
+    body.mf-original .pager-locked,
+    body.af-scale .pager-locked .pagination,
+    body.mf-original .pager-locked .pagination,
+    body.af-scale .pager-locked .pagination li,
+    body.mf-original .pager-locked .pagination li,
+    body.af-scale .pager-locked .pagination a,
+    body.mf-original .pager-locked .pagination a,
+    body.af-scale .pager-locked .pagination div,
+    body.mf-original .pager-locked .pagination div {
+      font-family: 'Lato', sans-serif !important;
+      font-size: 16px !important;
+      line-height: 1.4 !important;
     }
     
     /* === AF_HERO_SCALE_START (comment out to disable) === */
@@ -46,22 +74,21 @@
     }
 
     /* 1. Keep AF/MF layout rule from touching the dedication heading */
-body.af-scale .page-content h2:not(#dedication-heading) {
-  font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
-}
+    body.af-scale .page-content h2:not(#dedication-heading) {
+      font-size: clamp(1.38rem, 1.08rem + 1.25vw, 2.15rem) !important;
+    }
 
-/* 2. Force exact size in BOTH AF and MF modes (beats inline styles & parent scaling) */
-body.af-scale .page-content h2#dedication-heading,
-body.mf-original .page-content h2#dedication-heading,
-body.af-scale .page-content #dedication-heading p,
-body.mf-original .page-content #dedication-heading p,
-body.af-scale .page-content .dedication-slide-box,
-body.mf-original .page-content .dedication-slide-box,
-body.af-scale .page-content .dedication-slide-box p,
-body.mf-original .page-content .dedication-slide-box p {
-  font-size: 24px !important;
-}
-
+    /* 2. Force exact size in BOTH AF and MF modes (beats inline styles & parent scaling) */
+    body.af-scale .page-content h2#dedication-heading,
+    body.mf-original .page-content h2#dedication-heading,
+    body.af-scale .page-content #dedication-heading p,
+    body.mf-original .page-content #dedication-heading p,
+    body.af-scale .page-content .dedication-slide-box,
+    body.mf-original .page-content .dedication-slide-box,
+    body.af-scale .page-content .dedication-slide-box p,
+    body.mf-original .page-content .dedication-slide-box p {
+      font-size: 24px !important;
+    }
 
     /* Desktop/tablet (>= 600px): scale font-size & image only, line-height matched to MF */
     @media screen and (min-width: 600px) {
@@ -113,7 +140,7 @@ body.mf-original .page-content .dedication-slide-box p {
     body.mf-original h4 {
       font-size: 1.05em;
     }
-    body.mf-original font[size="3"] {
+    body.mf-original font[size="3"]:not(.visitor-counter font[size="3"]) {
       font-size: 1em;
     }
     body.mf-original font[size="4"] {
