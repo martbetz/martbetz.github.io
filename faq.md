@@ -122,7 +122,7 @@ layout: page
 
     <section class="faq-card">
       <h3>Do you have a YouTube channel?</h3>
-      <p>Yes, <a href="https://martbetz.github.io/social404.html">but no</a>. I considered it at one point, but all the pointless politics and other such general nonsense completely put me off it.</p>
+      <p>Yes, <a href="https://martbetz.github.io/social404.html">but no</a>. I considered it at one point, but all the pointless politics and other such general nonsense completely put me off.</p>
     </section>
 
     <section class="faq-card">
