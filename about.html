@@ -60,6 +60,84 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
   .dedication-friend-text {
     line-height: 1.27;
   }
+
+  /* CSS-only automatic dedication slideshow */
+  .dedication-slideshow {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    min-height: 156px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .dedication-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: dedication-cycle 15s infinite;
+    box-sizing: border-box;
+  }
+
+  .dedication-slide:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .dedication-slide:nth-child(2) {
+    animation-delay: -10s;
+  }
+
+  .dedication-slide:nth-child(3) {
+    animation-delay: -5s;
+  }
+
+  .dedication-slide-box {
+    width: 300px;
+    max-width: 100%;
+    height: 156px;
+    background-color: #F3F3FE;
+    border: solid #272603 10px;
+    padding: 15px 10px 15px 6px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dedication-slide-box p {
+    margin: 0;
+    padding: 0;
+  }
+
+  @keyframes dedication-cycle {
+    0% {
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    29% {
+      opacity: 1;
+    }
+    33.33% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dedication-slide {
+      animation: none;
+      opacity: 0;
+    }
+    .dedication-slide:first-child {
+      position: static;
+      opacity: 1;
+    }
+  }
 </style>
 
 <p>
@@ -106,94 +184,41 @@ image: https://assets1.ello.co/uploads/asset/attachment/11946334/ello-xhdpi-2ed3
 <hr>
 </p>
 
-<!--<br>
-
-<center>
-  <div style="margin-top: -50px; margin-bottom: -10px;">
-    <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
-      <b>
-        <br>
-        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-          <p>
-            To a father who died<br>of a broken mind.
-          </p>
-          <p style="padding-top:10px;">
-            To a mother who died<br>of a broken heart.
-          </p>
-        </div>
-      </b>
-    </h2>
-  </div>
-</center> -->
-
-<br>
-
-<center>
-<div style="margin-top: -50px; margin-bottom: -10px;">
-    <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
-      <b>
-        <br>
-        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-          <p>
-            To a father who died<br>of a broken mind.
-          </p>
-        </div>
-      </b>
-    </h2>
-  </div>
-</center>
-
-<br>
-
-<center>
-<div style="margin-top: -50px; margin-bottom: -10px;">
-    <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
-      <b>
-        <br>
-        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-          <p>
-            To a mother who died<br>of a broken heart.
-          </p>
-        </div>
-      </b>
-    </h2>
-  </div>
-</center>
-
-<!-- <br>
-
-<center>
-  <div style="margin-top: -50px; margin-bottom: -10px;">
-    <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
-      <b>
-        <br>
-        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-          <p>
-            To a beutiful little<br>diggie dog.
-          </p>               
-        </div>
-      </b>
-    </h2>
-  </div>
-</center> -->
-
 <br>
 
 <center>
   <div style="margin-top: -50px; margin-bottom: 10px;">
     <h2 id="dedication-heading" style="font-size: 26px; color:#333333; margin-bottom: 0;">
       <b>
-        <br>
-        <div style="width: 280px; background-color: #F3F3FE; padding-top: 15px; padding-left: 6px; padding-right: 10px; border: solid #272603 10px;">
-          <p class="dedication-friend-text">
-            To a very dear friend<br>so very far away.<img src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/1798025544518.png" alt="Donkey" class="dedication-donkey">
-          </p>               
+        <div class="dedication-slideshow" aria-live="off">
+          <div class="dedication-slide">
+            <div class="dedication-slide-box">
+              <p>
+                To a father who died<br>of a broken mind.
+              </p>
+            </div>
+          </div>
+
+          <div class="dedication-slide">
+            <div class="dedication-slide-box">
+              <p>
+                To a mother who died<br>of a broken heart.
+              </p>
+            </div>
+          </div>
+
+          <div class="dedication-slide">
+            <div class="dedication-slide-box">
+              <p class="dedication-friend-text">
+                To a very dear friend<br>so very far away.<img src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/1798025544518.png" alt="Donkey" class="dedication-donkey">
+              </p>
+            </div>
+          </div>
         </div>
       </b>
     </h2>
   </div>
 </center>
-
 
 <br>
 
