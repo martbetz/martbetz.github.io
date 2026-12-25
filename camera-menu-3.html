@@ -6,6 +6,14 @@
 <title>Fujifilm X-T10 Custom Menu Simulation</title>
 
 <style>
+:root {
+    --bg-colour: #404040;
+}
+
+html.light-theme {
+    --bg-colour: #E8E8D8;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -23,7 +31,7 @@ body {
     align-items: center;
     padding: 0;
 
-    background: #404040;
+    background: var(--bg-colour, #404040);
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -239,6 +247,9 @@ html.no-js .menu-item:focus-visible {
 </style>
 <script>
 document.documentElement.classList.remove("no-js");
+if (localStorage.getItem("theme") === "light") {
+    document.documentElement.classList.add("light-theme");
+}
 </script>
 </head>
 <body class="no-js">
@@ -381,6 +392,12 @@ document.getElementById("backBtn").addEventListener("click", (event) => {
         window.history.back();
     } else {
         window.location.href = "/";
+    }
+});
+
+window.addEventListener("storage", (e) => {
+    if (e.key === "theme") {
+        document.documentElement.classList.toggle("light-theme", e.newValue === "light");
     }
 });
 
