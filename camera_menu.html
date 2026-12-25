@@ -1,120 +1,547 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fujifilm X-T10 Thumbnail Index Simulation</title>
 
-<style type="text/css" media="screen">
-  .wip-container {
-    max-width: 650px;
-    margin: 50px auto;
-    padding: 20px 30px;
-    text-align: center;
-    background: transparent;
-    border: none;
-  }
+<style>
+:root {
+    --bg-colour: #404040;
+    --text-colour: #F2F2F2;
+    --link-colour: #F55FFF;
+    --link-hover-colour: #ECC33E;
+    --btn-bg: #2a2a2a;
+    --btn-border: #666;
+}
 
-  .wip-container h1 {
-    margin: 0 0 15px 0;
-    font-size: 52px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    line-height: 1;
-  }
+html.light-theme {
+    --bg-colour: #E8E8D8;
+    --text-colour: #333333;
+    --link-colour: #B000B0;
+    --link-hover-colour: #937500;
+    --btn-bg: #d8d8c8;
+    --btn-border: #666;
+}
 
-  .wip-lead {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-  }
+* {
+    box-sizing: border-box;
+}
 
-  .wip-sub {
-    font-size: 1rem;
-    margin-bottom: 30px;
-  }
-
-  /* Linux Terminal Box Styles */
-  .linux-terminal {
-    text-align: left;
-    background: #1e1e1e;
-    border-radius: 6px;
-    border: 1px solid #333333;
-    margin-top: 20px;
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
     overflow: hidden;
-  }
 
-  .terminal-header {
-    background: #2d2d2d;
-    padding: 10px 14px;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    border-bottom: 1px solid #333333;
-  }
+    padding: 0;
 
-  .terminal-dots {
+    background: var(--bg-colour, #404040);
+    color: var(--text-colour, #F2F2F2);
+    font-family: "Courier New", Courier, monospace, Arial, sans-serif;
+}
+
+/* =========================
+   VIEWFINDER WRAPPER & SCALING
+   ========================= */
+
+.viewfinder-wrapper {
+    width: 400px;
+    height: 266px;
     display: flex;
-    gap: 6px;
-  }
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transform-origin: center center;
+    padding-right: 2px;
+}
 
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
+.viewfinder {
+    position: relative;
+    width: 400px;
+    height: 266px;
+    flex-shrink: 0;
 
-  .dot-red { background: #ff5f56; }
-  .dot-yellow { background: #ffbd2e; }
-  .dot-green { background: #27c93f; }
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000000;
+    cursor: pointer;
 
-  .terminal-title {
-    margin-left: 12px;
-    font-family: monospace;
-    font-size: 12px;
-    color: #888888;
-  }
+    box-shadow:
+        0 0 0 2px #444,
+        0 0 0 10px #111;
+}
 
-  .terminal-body {
-    padding: 20px 24px;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #5af78e; /* Classic terminal green for all inner text */
-  }
+/* =========================
+   FOOTER: COMING SOON & BACK BUTTON
+   ========================= */
 
-  .terminal-body p {
-    margin: 0 0 16px 0;
-    color: #5af78e; /* Terminal green */
-  }
+.coming-soon-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: calc(50% + 150px);
+    text-align: center;
+    line-height: 1.5;
+    z-index: 20;
+    pointer-events: none;
+}
 
-  .terminal-body p:last-child {
-    margin-bottom: 0;
-  }
+.coming-soon-text {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
 
-  .terminal-prompt {
-    color: #ff5555; /* Distinct color kept for the '$' prompt */
+.back-button {
+    pointer-events: auto;
+    display: inline-block;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-colour);
+    background: var(--btn-bg);
+    border: 1.5px solid var(--btn-border);
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    color: var(--link-hover-colour);
+    border-color: var(--link-hover-colour);
+}
+
+/* =========================
+   THUMBNAIL INDEX (EVF Display)
+   ========================= */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    background: #090909;
+    padding: 34px 16px 32px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    transition: opacity 0.14s ease-out;
+    z-index: 2;
+}
+
+.scene.shutter-blackout {
+    opacity: 0;
+}
+
+.thumb-tile {
+    position: relative;
+    overflow: hidden;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-sizing: border-box;
+}
+
+.thumb-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.82) contrast(1.08) saturate(1.08);
+}
+
+/* Keep border width constant; draw selection ring with inset shadow/outline */
+.thumb-tile.selected {
+    box-shadow:
+        inset 0 0 0 1.5px #00ffcc,
+        0 0 8px rgba(0, 255, 204, 0.55);
+    z-index: 2;
+}
+
+.thumb-tile.selected img {
+    filter: brightness(1.0) contrast(1.12) saturate(1.15);
+}
+
+.thumb-label {
+    position: absolute;
+    left: 3px;
+    bottom: 2px;
+    font-size: 8px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 1px 3px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Initial Loading Indicator */
+.loading-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #050505;
+    color: #00ffcc;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
     font-weight: bold;
-  }
+    letter-spacing: 2px;
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+    transition: opacity 0.08s ease-out;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OLED subtle vignette */
+.scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 82%,
+            rgba(0, 0, 0, 0.18) 95%,
+            rgba(0, 0, 0, 0.35) 100%
+        );
+    pointer-events: none;
+}
+
+/* =========================
+   FUJIFILM X-T10 HUD OVERLAY
+   ========================= */
+
+.fuji-hud {
+    position: absolute;
+    inset: 0;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 1);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 5;
+}
+
+.hud-top,
+.hud-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.hud-top-left,
+.hud-top-right,
+.hud-bottom-left,
+.hud-bottom-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.hud-bottom-left {
+    min-width: 13ch;
+}
+
+.hud-bottom-right {
+    min-width: 17ch;
+    justify-content: flex-end;
+}
+
+.battery-icon {
+    display: inline-block;
+    width: 18px;
+    height: 9px;
+    border: 1.5px solid #fff;
+    position: relative;
+    border-radius: 1px;
+    box-sizing: border-box;
+    padding: 1px;
+    vertical-align: middle;
+}
+
+.battery-icon::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 2px;
+    width: 2px;
+    height: 3px;
+    background: #fff;
+    border-radius: 0 1px 1px 0;
+}
+
+.battery-level {
+    width: 75%;
+    height: 100%;
+    background: #fff;
+}
+
+.highlight-val {
+    color: #00ffcc;
+}
 </style>
+<script>
+document.documentElement.classList.remove("no-js");
+if (localStorage.getItem("theme") === "light") {
+    document.documentElement.classList.add("light-theme");
+}
+</script>
+</head>
 
-<div class="wip-container">
-  <h1>WIP</h1>
-  
-  <p class="wip-lead"><strong>Alas! This page is not yet ready!&nbsp;😟</strong></p>
-  <p class="wip-sub">Truth be told, I'm not quite sure what to put here.</p>
+<body class="no-js">
+<script>
+document.body.classList.remove("no-js");
+document.documentElement.classList.add("js");
+</script>
 
-  <div class="linux-terminal">
-    <div class="terminal-header">
-      <div class="terminal-dots">
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
-      </div>
-      <span class="terminal-title">bash — wip-notice</span>
+<div class="viewfinder-wrapper" id="finderWrapper">
+    <div class="viewfinder" id="camera">
+
+        <div class="loading-screen" id="loadingScreen">INDEXING...</div>
+
+        <div class="scene" id="sceneContainer"></div>
+
+        <div class="fuji-hud">
+            <div class="hud-top">
+                <div class="hud-top-left">
+                    <span class="highlight-val">9-FRAME</span>
+                    <span id="pageCounter">[PAGE 1/2]</span>
+                </div>
+                <div class="hud-top-right">
+                    <span class="highlight-val" id="imageFormat">JPEG</span>
+                    <div class="battery-icon"><div class="battery-level"></div></div>
+                </div>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="hud-bottom-left">
+                    <span id="imageName">DSCF4054.jpg</span>
+                </div>
+                <div class="hud-bottom-right">
+                    <span id="imageDate" class="highlight-val">2026-06-12 14:32</span>
+                </div>
+            </div>
+        </div>
+
     </div>
-    <div class="terminal-body">
-      <p><span class="terminal-prompt">$</span> cat brainwave.txt</p>
-      <p>
-        Actually, I've just had a brainwave! This will be where my (not a) Gallery will go&nbsp;— <i>a place to show off my best attempts at taking some half-decent photos!</i>&nbsp;😎
-        </p>
-        For the time being, though... <a href="https://martbetz.github.io/086d154f76bf49d3ae51db55a1a3a58d97a55159/"><i><b>VAMOOSH!</b></i></a>
-      </p>
-    </div>
-  </div>
 </div>
+
+<div class="coming-soon-footer" id="comingSoonFooter">
+    <p class="coming-soon-text">Comming soon!</p>
+    <button type="button" class="back-button" id="backButton">← Back</button>
+</div>
+
+<script>
+const camera = document.getElementById("camera");
+const wrapper = document.getElementById("finderWrapper");
+const footer = document.getElementById("comingSoonFooter");
+const backButton = document.getElementById("backButton");
+const sceneContainer = document.getElementById("sceneContainer");
+const loadingScreen = document.getElementById("loadingScreen");
+const pageCounter = document.getElementById("pageCounter");
+const imageFormat = document.getElementById("imageFormat");
+const imageName = document.getElementById("imageName");
+const imageDate = document.getElementById("imageDate");
+
+const PAGE_SIZE = 9;
+const SHUTTER_MS = 140;
+const STEP_MS = 900;
+
+const mockCatalog = [
+    { name: "DSCF4054.jpg", format: "JPEG", date: "2026-06-12 14:32", sky: "#294861", hill: "#182722", sun: "#f4b860", mode: "landscape" },
+    { name: "DSCF4088.jpg", format: "JPEG", date: "2026-06-14 07:50", sky: "#3b2d4a", hill: "#1b1824", sun: "#e07a5f", mode: "horizon" },
+    { name: "DSCF4112.jpg", format: "RAW+J", date: "2026-06-19 16:11", sky: "#566873", hill: "#2c3336", sun: "#d8e2dc", mode: "peaks" },
+    { name: "DSCF4190.jpg", format: "JPEG", date: "2026-06-25 11:04", sky: "#23395d", hill: "#12263a", sun: "#90e0ef", mode: "waves" },
+    { name: "DSCF4231.jpg", format: "JPEG", date: "2026-07-03 19:22", sky: "#4a3525", hill: "#211915", sun: "#ffb703", mode: "landscape" },
+    { name: "DSCF4289.jpg", format: "JPEG", date: "2026-07-11 08:41", sky: "#383838", hill: "#141414", sun: "#cfcfcf", mode: "peaks" },
+    { name: "DSCF4340.jpg", format: "JPEG", date: "2026-07-18 15:09", sky: "#2a4d3e", hill: "#14261e", sun: "#e9c46a", mode: "waves" },
+    { name: "DSCF4402.jpg", format: "JPEG", date: "2026-07-24 13:55", sky: "#4f5d75", hill: "#2d3142", sun: "#ef8354", mode: "horizon" },
+    { name: "DSCF4477.jpg", format: "JPEG", date: "2026-07-29 17:38", sky: "#1f363d", hill: "#0f1c20", sun: "#a3c4bc", mode: "landscape" },
+    { name: "DSCF6709.jpg", format: "JPEG", date: "2026-08-01 09:15", sky: "#355070", hill: "#1d2d44", sun: "#f2cc8f", mode: "peaks" },
+    { name: "DSCF6741.jpg", format: "JPEG", date: "2026-08-14 12:18", sky: "#5c4742", hill: "#241b19", sun: "#f4a261", mode: "waves" },
+    { name: "DSCF6778.jpg", format: "RAW+J", date: "2026-09-02 18:47", sky: "#2b2d42", hill: "#141522", sun: "#edf2f4", mode: "horizon" },
+    { name: "DSCF6804.jpg", format: "JPEG", date: "2026-10-20 18:05", sky: "#6d3b47", hill: "#26161b", sun: "#ffbe0b", mode: "landscape" },
+    { name: "DSCF6822.jpg", format: "JPEG", date: "2026-10-29 10:27", sky: "#46494c", hill: "#191c1e", sun: "#dcdcdd", mode: "peaks" },
+    { name: "DSCF6855.jpg", format: "JPEG", date: "2026-11-08 15:44", sky: "#264653", hill: "#122228", sun: "#e76f51", mode: "waves" },
+    { name: "DSCF6890.jpg", format: "JPEG", date: "2026-11-19 08:12", sky: "#3d405b", hill: "#1b1c29", sun: "#f4f1de", mode: "horizon" },
+    { name: "DSCF6914.jpg", format: "JPEG", date: "2026-12-04 16:02", sky: "#2b3a42", hill: "#131a1e", sun: "#9ad1d4", mode: "landscape" },
+    { name: "DSCF6948.jpg", format: "JPEG", date: "2026-12-16 14:29", sky: "#4a2c40", hill: "#1d1119", sun: "#f7b267", mode: "peaks" }
+].sort((a, b) => a.name.localeCompare(b.name));
+
+function makeMockDataUrl(item) {
+    const shapes = {
+        landscape: `<polygon points="0,56 38,34 74,48 120,30 120,80 0,80" fill="${item.hill}"/>`,
+        horizon: `<rect x="0" y="46" width="120" height="34" fill="${item.hill}"/><line x1="0" y1="46" x2="120" y2="46" stroke="${item.sun}" stroke-width="1.5" opacity="0.7"/>`,
+        peaks: `<polygon points="0,80 28,32 54,60 84,24 120,80" fill="${item.hill}"/>`,
+        waves: `<path d="M0,48 Q30,40 60,48 T120,48 L120,80 L0,80 Z" fill="${item.hill}"/>`
+    };
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${item.sky}"/>
+            <stop offset="100%" stop-color="${item.hill}"/>
+        </linearGradient></defs>
+        <rect width="120" height="80" fill="url(#g)"/>
+        <circle cx="88" cy="24" r="9" fill="${item.sun}" opacity="0.85"/>
+        ${shapes[item.mode] || shapes.landscape}
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const totalPages = Math.ceil(mockCatalog.length / PAGE_SIZE);
+let currentPage = 0;
+let selectedSlot = 0;
+let tileEls = [];
+
+function buildTiles() {
+    sceneContainer.innerHTML = "";
+    tileEls = [];
+    for (let i = 0; i < PAGE_SIZE; i++) {
+        const tile = document.createElement("div");
+        tile.className = "thumb-tile";
+        const img = document.createElement("img");
+        const label = document.createElement("span");
+        label.className = "thumb-label";
+        tile.appendChild(img);
+        tile.appendChild(label);
+        sceneContainer.appendChild(tile);
+        tileEls.push({ tile, img, label });
+    }
+}
+
+function renderPage(pageIdx, activeSlot) {
+    const start = pageIdx * PAGE_SIZE;
+    const slice = mockCatalog.slice(start, start + PAGE_SIZE);
+
+    tileEls.forEach(({ tile, img, label }, i) => {
+        const item = slice[i];
+        if (!item) {
+            tile.style.visibility = "hidden";
+            return;
+        }
+        tile.style.visibility = "visible";
+        img.src = makeMockDataUrl(item);
+        img.alt = item.name;
+        label.textContent = item.name.replace(".jpg", "");
+        tile.classList.toggle("selected", i === activeSlot);
+    });
+
+    const currentItem = slice[activeSlot] || slice[0];
+    pageCounter.textContent = `[PAGE ${pageIdx + 1}/${totalPages}]`;
+    imageFormat.textContent = currentItem.format;
+    imageName.textContent = currentItem.name;
+    imageDate.textContent = currentItem.date;
+}
+
+function cycleThumbnails() {
+    const start = currentPage * PAGE_SIZE;
+    const pageCount = Math.min(PAGE_SIZE, mockCatalog.length - start);
+    const nextSlot = selectedSlot + 1;
+
+    if (nextSlot < pageCount) {
+        selectedSlot = nextSlot;
+        renderPage(currentPage, selectedSlot);
+        return;
+    }
+
+    sceneContainer.classList.add("shutter-blackout");
+    setTimeout(() => {
+        currentPage = (currentPage + 1) % totalPages;
+        selectedSlot = 0;
+        renderPage(currentPage, selectedSlot);
+        sceneContainer.classList.remove("shutter-blackout");
+    }, SHUTTER_MS);
+}
+
+buildTiles();
+renderPage(currentPage, selectedSlot);
+
+setTimeout(() => {
+    loadingScreen.classList.add("hidden");
+    setTimeout(() => loadingScreen.remove(), 150);
+    setInterval(cycleThumbnails, STEP_MS);
+}, 700);
+
+function goToWebsite(event) {
+    if (event.type === "keydown" && event.code !== "Space") return;
+    if (event.target && event.target.closest("button, a")) return;
+    if (event.type === "keydown") event.preventDefault();
+    window.location.href = "https://martbetz.github.io";
+}
+
+camera.addEventListener("click", goToWebsite);
+document.addEventListener("keydown", goToWebsite);
+
+backButton.addEventListener("click", () => {
+    if (window.history.length > 1) {
+        const ref = document.referrer;
+        if (!ref || ref.startsWith(window.location.origin)) {
+            window.history.back();
+            return;
+        }
+    }
+    window.location.href = "https://martbetz.github.io";
+});
+
+window.addEventListener("storage", (e) => {
+    if (e.key === "theme") {
+        document.documentElement.classList.toggle("light-theme", e.newValue === "light");
+    }
+});
+
+function updateScale() {
+    const pad = 40; // 20px on each side
+    const shadowBleed = 20; // 10px outer box-shadow ring on each side
+    const vpWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const vpHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+    const availW = Math.max(120, vpWidth - pad);
+    const availH = Math.max(120, vpHeight - pad);
+
+    const scale = Math.min(1, availW / (400 + shadowBleed), availH / (266 + shadowBleed));
+
+    wrapper.style.transform = `scale(${scale})`;
+    wrapper.style.margin = "0";
+
+    if (footer) {
+        const halfScaledHeight = (266 * scale) / 2 + 16;
+        footer.style.top = `calc(50% + ${halfScaledHeight}px)`;
+    }
+}
+
+window.addEventListener("resize", updateScale);
+window.addEventListener("DOMContentLoaded", updateScale);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateScale);
+}
+updateScale();
+</script>
+
+</body>
+</html>
