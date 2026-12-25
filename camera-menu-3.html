@@ -310,24 +310,12 @@ document.documentElement.classList.add("js");
                         </span>
                         <span class="arrow">►</span>
                     </a>
-
-                    <!-- BLUETOOTH (RSS feed)
-                    <a class="menu-item" href="https://martbetz.github.io/feed" data-url="https://martbetz.github.io/feed">
-                        <span class="menu-label">
-                            <svg class="menu-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 5l6 6-3 3V2l3 3-6 6" />
-                            </svg>
-                            <span>BLUETOOTH</span>
-                        </span>
-                        <span class="arrow">►</span>
-                    </a> -->
                 </div>
 
                 <div class="menu-footer">
                     <span>PAGE 1 / 1</span>
                     <span class="menu-actions">
                         <a class="menu-back" id="backBtn" href="/">BACK</a>
-                        <!-- <span class="menu-ok ready" id="okBtn">OK</span> -->
                     </span>
                 </div>
             </div>
@@ -397,10 +385,15 @@ document.getElementById("backBtn").addEventListener("click", (event) => {
 });
 
 function updateScale() {
-    const pad = 32;
-    const scaleX = (window.innerWidth - pad) / 400;
-    const scaleY = (window.innerHeight - pad) / 266;
-    const scale = Math.min(1, scaleX, scaleY);
+    const pad = 40; // 20px on each side
+    const shadowBleed = 20; // 10px outer box-shadow ring on each side
+    const vpWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const vpHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+    const availW = Math.max(120, vpWidth - pad);
+    const availH = Math.max(120, vpHeight - pad);
+
+    const scale = Math.min(1, availW / (400 + shadowBleed), availH / (266 + shadowBleed));
 
     wrapper.style.transform = `scale(${scale})`;
     wrapper.style.margin = "0";
@@ -408,6 +401,9 @@ function updateScale() {
 
 window.addEventListener("resize", updateScale);
 window.addEventListener("DOMContentLoaded", updateScale);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateScale);
+}
 updateScale();
 </script>
 
