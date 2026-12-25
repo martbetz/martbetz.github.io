@@ -85,7 +85,7 @@ body {
     position: fixed;
     left: 0;
     right: 0;
-    top: calc(50% + 150px);
+    top: calc(50% + 168px);
     text-align: center;
     line-height: 1.5;
     z-index: 20;
@@ -101,11 +101,15 @@ body {
 
 .back-button {
     pointer-events: auto;
-    display: inline-block;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 96px;
     padding: 6px 14px;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
+    text-align: center;
     color: var(--text-colour);
     background: var(--btn-bg);
     border: 1.5px solid var(--btn-border);
@@ -530,7 +534,7 @@ function updateScale() {
     wrapper.style.margin = "0";
 
     if (footer) {
-        const halfScaledHeight = (266 * scale) / 2 + 16;
+        const halfScaledHeight = (266 * scale) / 2 + 34;
         footer.style.top = `calc(50% + ${halfScaledHeight}px)`;
     }
 }
