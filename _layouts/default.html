@@ -97,19 +97,6 @@ body.af-scale .page-content .dedication-slide-box p,
 body.mf-original .page-content .dedication-slide-box p {
   font-size: 24px !important;
 }
-
-
-
-/* Change ONLY the top gap above "to Obsessive Observation" across all screen sizes */
-:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) > :is(p, span),
-:is(body.af-scale, body.mf-original) .page-content .wrapper .gif-container + :is(center, div, p, span) {
-  margin-top: 60px !important;   /* change to your desired gap (can be negative, e.g. -6px) */
-  padding-top: 0 !important;
-}
-
-
-
-
     
     /* Desktop/tablet (>= 600px): scale font-size & image only, line-height matched to MF */
     @media screen and (min-width: 600px) {
@@ -805,13 +792,27 @@ body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container),
 body.af-scale .page-content .wrapper .gif-container {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
-}
 
 body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
 body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+
+
+/* Override bottom hero lock for "to Obsessive Observation" only */
+:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
+:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) > :is(p, span),
+:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) :is(.jpeg-title, p[style*="line-height: 1.7em"]),
+:is(body.af-scale, body.mf-original) .page-content .wrapper .gif-container + :is(center, div, p, span) {
+  margin-top: 60px !important;
+  padding-top: 0 !important;
+}
+
+
+
+  
 
 @media screen and (min-width: 600px) {
   body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) .jpeg-title,
