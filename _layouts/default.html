@@ -800,20 +800,6 @@ body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) 
 }
 
 
-
-/* Override bottom hero lock for "to Obsessive Observation" only */
-:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
-:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) > :is(p, span),
-:is(body.af-scale, body.mf-original) .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) :is(.jpeg-title, p[style*="line-height: 1.7em"]),
-:is(body.af-scale, body.mf-original) .page-content .wrapper .gif-container + :is(center, div, p, span) {
-  margin-top: 60px !important;
-  padding-top: 0 !important;
-}
-
-
-
-  
-
 @media screen and (min-width: 600px) {
   body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) .jpeg-title,
   body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) p[style*="line-height: 1.7em"],
