@@ -16,10 +16,6 @@
       font-size: 1.05em;
       line-height: 1.25; /* or 1.2 / 1.3 */
     }
-    /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
-    .post-content > p {
-      margin-bottom: 1.45em;
-    }
     /* Optional: keep AF mode slightly airier while leaving MF at theme default */
     body.af-scale .post-content > p {
       margin-bottom: 1.5em;
@@ -716,5 +712,13 @@
       body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
     }
   </style>
+  
+  <style>
+  /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
+    .post-content > p {
+      margin-bottom: 1.45em !important;
+    }
+   </style>
+  
 </body>
 </html>
