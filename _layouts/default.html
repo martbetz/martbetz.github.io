@@ -12,6 +12,14 @@
     body.af-scale .page-content :is(h1, h2, h3, h4, h5, h6, .post-title, .post-link) {
       line-height: 1.25;
     }
+    font[size="4"] {
+      font-size: 1.05em;
+      line-height: 1.25; /* or 1.2 / 1.3 */
+    }
+    /* Optional: keep AF mode slightly airier while leaving MF at theme default */
+    body.af-scale .post-content > p {
+      margin-bottom: 1.5em;
+    }
     /* Preserve existing exclusions */
     .post-content > p:has(font[size="2"]),
     .post-content > p[style*="line-height: 1.7em"],
@@ -189,6 +197,30 @@
     h4 {
       font-size: 1.05em;
     }
+    font[size="4"] {
+      font-size: 1.05em;
+    }
+  </style>
+  <style>
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+      color: var(--text-colour);
+    }
+    th,
+    td {
+      border: 1px solid var(--table-border-colour);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-colour);
+    }
+    tbody tr:nth-child(odd),
+    tbody tr:nth-child(even) {
+      background: transparent !important;
+    }
   </style>
   <!-- Theme Toggle & Controls Styles -->
   <style>
@@ -256,6 +288,10 @@
       --code-text: #333333;
       --pre-bg: #252525;
       --pre-border: #666666;
+    }
+    body {
+      background: var(--bg-colour);
+      color: var(--text-colour);
     }
     blockquote,
     blockquote p {
@@ -614,6 +650,15 @@
     .site-nav { margin-right: 2px; }
   </style>
   <style>
+    html { background: transparent; }
+    body { max-width: none; margin: 0; background: var(--bg-colour); }
+    @media screen and (min-width: 1140px) {
+      html { background: #555555; }
+      body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
+      .site-header, .page-content, .site-footer { background: var(--bg-colour); }
+    }
+  </style>
+  <style>
     @media screen and (min-width: 1000px) {
       .wrapper { padding-left: 40px; padding-right: 40px; }
       .site-header { margin-top: 20px; }
@@ -665,14 +710,15 @@
     @media screen and (min-width: 1140px) {
       html { background: #555555; }
       body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
-      .site-header, .page-content, .site-footer { background: var(--bg-colour); }
     }
   </style>
+  
   <style>
-    /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
+  /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
     .post-content > p {
-      margin-bottom: 1.60em !important;
+      margin-bottom: 1.65em !important;
     }
-  </style>
+   </style>
+  
 </body>
 </html>
