@@ -9,7 +9,7 @@
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
     }
     /* AF: slightly looser paragraph spacing for body text only */
-    body.af-scale .page-content p:not(.jpeg-title):not([style*="line-height: 1.7em"]):not(#dedication-heading p):not(.dedication-slide-box p) {
+     body.af-scale .page-content p:not(.jpeg-title):not([style*="line-height: 1.7em"]):not(#dedication-heading p):not(.dedication-slide-box p):not(:has(font[size="2"])) {
       margin-bottom: 1.25em;
     }
     body.af-scale .page-content blockquote p {
