@@ -4,9 +4,10 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
-    /* AF: responsive fluid scaling for headings & body text (line-height untouched) */
+    /* AF: responsive fluid scaling for headings & body text (slightly looser line-height) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
+      line-height: 1.58;
     }
     body.af-scale .page-content h1,
     body.af-scale .post-title {
