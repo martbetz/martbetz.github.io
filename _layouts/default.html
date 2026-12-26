@@ -21,6 +21,29 @@
 }
 
 
+
+/* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
+.post-content > p {
+  margin-bottom: 1.35em;
+}
+
+/* Optional: keep AF mode slightly airier while leaving MF at theme default */
+body.af-scale .post-content > p {
+  margin-bottom: 1.5em;
+}
+
+/* Preserve existing exclusions */
+.post-content > p:has(font[size="2"]),
+.post-content > p[style*="line-height: 1.7em"],
+.post-content > p.jpeg-title,
+#dedication-heading p,
+.dedication-slide-box p {
+  margin-bottom: 10px;
+}
+
+
+    
+
     body.af-scale .page-content h1,
     body.af-scale .post-title {
       font-size: clamp(1.75rem, 1.25rem + 2.1vw, 3.05rem) !important;
