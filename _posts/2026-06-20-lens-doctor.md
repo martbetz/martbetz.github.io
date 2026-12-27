@@ -20,7 +20,7 @@ If you’ve recently tried to visit thelensdoctor.co.uk and found it down or lis
 </p>
 
 
-<p style="padding-top: 10px;">
+<p style="padding-top: 5px;">
 
 ​According to UK Companies House, The Lens Doctor Ltd was officially dissolved via voluntary strike-off on 7th December 2021; both the website and Eddie's eBay store were subsiquently closed down at a later date, marking the end of an era for vintage glass enthusiasts.  
 
