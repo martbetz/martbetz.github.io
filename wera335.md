@@ -22,7 +22,7 @@ categories: maintenance
 
 - **Blade Length:** `60 mm` (`2 3/8"`), round chrome-plated steel shank.
 
-- **Handle:** Multi-component Kraftform (`~70 mm` grip) with hexagonal anti-roll flats and Take it easy colour/size coding.
+- **Handle:** Multi-component Kraftform (`~70 mm` grip) with hexagonal anti-roll flats and colour/size coding.
 
 - **Overall Dimensions:** `130 x 22 x 22 mm` (`~5.12"`).
 
