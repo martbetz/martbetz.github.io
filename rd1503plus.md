@@ -13,37 +13,37 @@ title: "Quarta Radex RD1503+ Dosimeter Guide"
 
 ## 1. Quick Overview & Specs
 
-- **Detector:** Gas-discharge Geiger-Müller tube (SBM 20-1 class)
+- **Detector:** Gas-discharge Geiger-Müller tube (SBM 20-1 class).
 
-- **Radiation Detected:** Beta, gamma, and X-rays
+- **Radiation Detected:** Beta, gamma, and X-rays.
 
-- **Dose Rate Range:** ~0.05 to 999 µSv/h (and µrem/h equivalents depending on firmware/region)
+- **Dose Rate Range:** ~0.05 to 999 µSv/h (and µrem/h equivalents depending on firmware/region).
 
-- **Display:** Backlit LCD with status icons, threshold markers, and cycle indicators
+- **Display:** Backlit LCD with status icons, threshold markers, and cycle indicators.
 
-- **Observation Cycles:** Initial short updates (~10 s) with full averaging cycles (~40 s)
+- **Observation Cycles:** Initial short updates (~10 s) with full averaging cycles (~40 s).
 
-- **Alerts:** Audible clicks/alarms, configurable thresholds, and vibration support on RD1503+ variants
+- **Alerts:** Audible clicks/alarms, configurable thresholds, and vibration support on RD1503+ variants.
 
-- **Power:** 1x or 2x 1.5 V AAA batteries (500+ hours typical runtime)
+- **Power:** 1x or 2x 1.5 V AAA batteries (500+ hours typical runtime).
 
-- **Operating Conditions:** Roughly -20 °C to +50 °C, up to 80% RH
+- **Operating Conditions:** Roughly -20 °C to +50 °C, up to 80% RH.
 
-- **Size / Weight:** ~105 x 60 x 26 mm, ~90 g (without batteries)
+- **Size / Weight:** ~105 x 60 x 26 mm, ~90 g (without batteries).
 
 ## 2. What's Included
 
-- **Meter unit:** Quarta Radex RD1503+ handheld radiation monitor
+- **Meter unit:** Quarta Radex RD1503+ handheld radiation monitor.
 
-- **Documentation:** Printed quick-start / operating manual
+- **Documentation:** Printed quick-start / operating manual.
 
-- **Batteries:** 2x 1.5 V AAA cells (varies by seller/bundle and shipping rules)
+- **Batteries:** 2x 1.5 V AAA cells (varies by seller/bundle and shipping rules).
 
 - **Often NOT included (or optional):**
 
-  - Soft pouch, belt clip, or hard storage case
+  - Soft pouch, belt clip, or hard storage case.
 
-  - Calibration certificate (beyond factory/batch conformity notes)
+  - Calibration certificate (beyond factory/batch conformity notes).
 
 ## 3. Controls & Indicators
 
