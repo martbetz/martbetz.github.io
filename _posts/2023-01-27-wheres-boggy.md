@@ -22,7 +22,7 @@ When a website like this one goes bye-bye, it's never good news; mountains of ir
   </p>
 </div> -->
 
-<figure style="text-align: center; margin: 1.5rem 0;">
+<figure style="text-align: center; margin: 1.6rem 0;">
   <img src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/kironklub.png" alt="The KironKlub Website" class="align-center" style="max-width: 500px; width: 100%; height: auto; display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0.5rem;"><font size="2">© KironKlub@groups.io (screenshot 27.01.2023)</font></figcaption>
 </figure>
