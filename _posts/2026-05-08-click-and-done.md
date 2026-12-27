@@ -16,6 +16,7 @@ categories: computing photography
   Firstly, I created the custom action file as follows:
 </p>
 
+<p>
 <style>
   pre, code {
     white-space: pre-wrap !important;
@@ -25,7 +26,7 @@ categories: computing photography
 
 <pre><code>mkdir -p ~/.local/share/file-manager/actions &amp;&amp; \
 cat &lt;&lt; 'EOF' &gt; ~/.local/share/file-manager/actions/conv-to-jxl.desktop</code></pre>
-
+</p>
 <p>
   Then I added <a href="https://raw.githubusercontent.com/martbetz/Custom-Actions/refs/heads/main/conv_to_jxl.desktop">the code</a> to convert both still images (including .tiff) and animations (including .apng).
 </p>
