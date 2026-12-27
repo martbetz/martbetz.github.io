@@ -5,43 +5,58 @@ categories: photography
 tags: gear
 ---
 
-The day has finally come to put my dear old X-T10 out to pasture; in "tech years," my happy little snapper's now turned 55. It's time, then, to plan it's retirement and employ a new replacement.
-
-<center>
-<img style="padding-top: 5px; max-width: 500px; width: 100%; height: auto;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/xt10retire.jpg" class="align-center" alt="Happy Retitement!">
-</center>
-
-<p style="text-align:center; padding-top: 5px;">
-  <font size="2">
-Created using Google Gemini (copyright free)
-  </font>
+<p>
+  The day has finally come to put my dear old X-T10 out to pasture; in "tech years," my happy little snapper's now turned 55. It's time, then, to plan it's retirement and employ a new replacement.
 </p>
 
-<p style="padding-top: -5px;">
-Despite it's advancing age, my camera really is in good nick; almost like new, in fact, both cosmetically <i>and</i> functionally. So why not continue to use it? Well, here's the thing; ideally, I'd really like it to remain that way.</p>
+<div style="text-align: center; padding-top: 10px;">
+  <img
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/xt10retire.jpg"
+    alt="Happy Retitement!"
+    class="align-center"
+    style="display: block; max-width: 500px; width: 100%; height: auto; margin: 0 auto;"
+  >
+  <div style="padding-top: 5px; font-size: 13px;">
+    Created using Google Gemini (copyright free)
+  </div>
+</div>
 
-The passage of time, though, has steadily been stacking the odds:
+<p>
+  Despite it's advancing age, my camera really is in good nick; almost like new, in fact, both cosmetically <em>and</em> functionally. So why not continue to use it? Well, here's the thing; ideally, I'd really like it to remain that way.
+</p>
 
-1. **health issues** – recent health problems have left me with significant neurological challenges that make standing and walking very difficult&nbsp;— I'm notably prone to tripping and falling, and there's a significant risk of me dropping stuff 
+<p>
+  The passage of time, though, has steadily been stacking the odds:
+</p>
 
-2. **after-market support** – Fujifilm no longer offers a repair service for what is now considered vintage models, third-party solutions are getting scarcer, and parts are getting harder and more expensive to source in general
+<ol>
+  <li><strong>health issues</strong> – recent health problems have left me with significant neurological challenges that make standing and walking very difficult&nbsp;— I'm notably prone to tripping and falling, and there's a significant risk of me dropping stuff</li>
+  <li><strong>after-market support</strong> – Fujifilm no longer offers a repair service for what is now considered vintage models, third-party solutions are getting scarcer, and parts are getting harder and more expensive to source in general</li>
+  <li><strong>demand</strong> – used X-T10s seem to be going for a rather pretty penny these days, with many examples fetching in excess of £450 in decent condition</li>
+</ol>
 
-3. **demand** – used X-T10s seem to be going for a rather pretty penny these days, with many examples fetching in excess of £450 in decent condition
+<p>
+  My solution, then? Drum roll, please... My solution is... an X-T1. 😎
+</p>
 
-My solution, then? Drum roll, please... My solution is... an X-T1. 😎 
+<p>
+  Wait! What?! An X-T1?! Yep. Well, when you look at it logically, it all makes perfect sense:
+</p>
 
-Wait! What?! An X-T1?! Yep. Well, when you look at it logically, it all makes perfect sense:
+<ol>
+  <li><strong>practicality</strong> – it's far more robust than my X-T10, and weather sealed to boot; as it'll certainly stand up to a bit of punishment, it's ideal as a daily beater</li>
+  <li><strong>cost</strong> – XT-1s are notably lower on the price scale than X-T10s; an X-T1 complete with all (or most) of the original accessories and in excellent condition can be snagged for around £350 or less</li>
+  <li><strong>convenience</strong> – I can pair it with my full existing collection of interchagable lenses and, because it uses exactly the same sensor as my X-T10, nothing needs to be tweaked as far as my workflow is concerned</li>
+</ol>
 
-1. **practicality** – it's far more robust than my X-T10, and weather sealed to boot; as it'll certainly stand up to a bit of punishment, it's ideal as a daily beater
-
-2. **cost** – XT-1s are notably lower on the price scale than X-T10s; an X-T1 complete with all (or most) of the original accessories and in excellent condition can be snagged for around £350 or less
-
-3. **convenience** – I can pair it with my full existing collection of interchagable lenses and, because it uses exactly the same sensor as my X-T10, nothing needs to be tweaked as far as my workflow is concerned
-
-So, I'm off to the second-hand market. I'll let you know how I get on.
+<p>
+  So, I'm off to the second-hand market. I'll let you know how I get on.
+</p>
 
 <hr>
 
-QUICK UPDATE:
-
-<i>Mmmm... But now I'm thinking... X-T2?</i> 🤔 <i>What do you reckon, Bob?</i>
+<p>
+  QUICK UPDATE:
+</p>
+  <em>Mmmm... But now I'm thinking... X-T2?</em> 🤔 <em>What do you reckon, Bob?</em>
+</p>
