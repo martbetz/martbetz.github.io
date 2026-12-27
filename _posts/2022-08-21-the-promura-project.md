@@ -22,13 +22,13 @@ actions:
 <font size="4">The objective of The Promura Project is to collate as much information as possible about two very obscure and rare camera lenses: the Auto-Promura 28mm C.P. Hi-Lux MC and the Auto-Promura 20mm C.P. Hi-Lux MC.¹ </font>
 </p>
 
-<p style="padding-top:10px; line-height: 1.1">
+<p style="padding-top:0px; line-height: 1.1">
 <font size="2">
 ¹ If you'd like to contribute to this project, please get in touch; in particular, I'd greatly appreciate some help with the following:
 </font>
 </p>
 
-<p style="margin-top:-5px; line-height: 1.25">
+<p style="margin-top:0px; line-height: 1.25">
 <font size="2">
 <ol> 
 <li>further information about Nissin Koki Co. Ltd.</li>
@@ -38,7 +38,7 @@ actions:
 </font>
 </p>
 
-<p style="margin-top:-5px; line-height: 1.1">
+<p style="margin-top:0px; line-height: 1.1">
 <font size="2">
 Please provide links to references that support any contributed information. If you'd like to submit details of identified lenses, please include links to photos that clearly show the mount type and serial number.
 </font>
@@ -46,6 +46,6 @@ Please provide links to references that support any contributed information. If 
 
 
 <!-- Place this tag where you want the button to render. -->
-<p style="padding-top: 10px;">
+<p style="padding-top: 0px;">
 <a class="github-button" href="https://github.com/martbetz/The-Promura-Project   " data-size="large" aria-label="View Repo">View Repo</a>
 </p>
