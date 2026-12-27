@@ -25,17 +25,14 @@ When a website like this one goes bye-bye, it's never good news; mountains of ir
 </div> -->
 
 <p>
-<center>
-<img style="padding-top: 0px; max-width: 500px; width: 100%; height: auto;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/kironklub.png" class="align-center" alt="The KironKlub Website">
-</center>
-
-<style="text-align:center; padding-top: 5px;">
-  <font size="2">
-© KironKlub@groups.io (screenshot 27.01.2023)
-  </font>
-</style>
-</p>
-
-<p>
-Fortunately&nbsp;— <b>and with great relief!</b>&nbsp;— I tracked boggy down to <a href="https://groups.io/g/KironKlub">The Kiron Club></a> where all the amazing work is still in high gear (and while you'll now need to register to access all the goodies, membership is both free and open to everyone).&nbsp;🍻
+<div style="text-align: center;">
+  <img
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/kironklub.png"
+    alt="The KironKlub Website"
+    style="display: block; max-width: 500px; width: 100%; height: auto; margin: 0 auto;"
+  >
+  <div style="padding-top: 5px; font-size: 13px;">
+    © KironKlub@groups.io (screenshot 27.01.2023)
+  </div>
+</div>
 </p>
