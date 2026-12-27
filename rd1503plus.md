@@ -31,7 +31,7 @@ title: "Quarta Radex RD1503+ Dosimeter Guide"
 
 - **Size / Weight:** ~105 x 60 x 26 mm, ~90 g (without batteries)
 
-## 2. What's Included (Typical Retail Box)
+## 2. What's Included
 
 - **Meter unit:** Quarta Radex RD1503+ handheld radiation monitor
 
