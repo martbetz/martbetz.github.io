@@ -6,7 +6,7 @@ title: "Quarta Radex RD1503+ Dosimeter Guide"
 <div>
   <p>
   <center>
-    <img style="padding-top: 25px; padding-bottom: 10px; width:100px;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/rd1503plus.png" alt="menu">
+    <img style="padding-top: 25px; padding-bottom: 10px; width:200px;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/rd1503plus.png" alt="menu">
   </center>
   </p>
 </div>
