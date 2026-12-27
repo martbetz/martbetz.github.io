@@ -6,16 +6,19 @@ categories: photography maintenance
 
 If you’ve recently tried to visit thelensdoctor.co.uk and found it down or listed for sale, it’s because Eddie Houston has officially retired from the commercial lens repair and modification business.
 
-<center>
-<img style="padding-top: 15px; max-width: 500px; width: 100%; height: auto;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/lensdoc(1).jpg" class="align-center" alt="The Lens Doctor Website">
-</center>
-
-
-<p style="text-align:center; padding-top: 5px;">
-  <font size="2">
-© thelensdoctor.co.uk (screenshot 04.12.2023)
-  </font>
+<p>
+<div style="text-align: center; padding-top: 10px;">
+  <img
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/lensdoc(1).jpg"
+    alt="The Lens Doctor Website"
+    style="display: block; max-width: 500px; width: 100%; height: auto; margin: 0 auto;"
+  >
+  <div style="padding-top: 5px; font-size: 13px;">
+    © thelensdoctor.co.uk (screenshot 04.12.2023)
+  </div>
+</div>
 </p>
+
 
 <p style="padding-top: 10px;">
 
