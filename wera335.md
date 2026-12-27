@@ -1,6 +1,6 @@
 ---
 layout: "page"
-title: "Wera 335 Slotted Screwdriver (05110000001) Spec Sheet"
+title: "Wera 2.5mm Slotted Screwdriver Spec Sheet"
 categories: maintenance
 ---
 
