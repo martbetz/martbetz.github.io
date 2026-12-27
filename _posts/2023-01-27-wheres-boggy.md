@@ -24,7 +24,7 @@ When a website like this one goes bye-bye, it's never good news; mountains of ir
 
 <figure style="text-align: center; margin: 1.5rem 0;">
   <img src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/kironklub.png" alt="The KironKlub Website" class="align-center" style="max-width: 500px; width: 100%; height: auto; display: block; margin: 0 auto;">
-  <figcaption style="font-size: 0.875rem; margin-top: 0.5rem;">© KironKlub@groups.io (screenshot 27.01.2023)</figcaption>
+  <figcaption style="font-size: 2; margin-top: 0.5rem;">© KironKlub@groups.io (screenshot 27.01.2023)</figcaption>
 </figure>
 
 Fortunately&nbsp;— *and with great relief!*&nbsp;— I tracked boggy down to [KironKlub](https://groups.io/g/KironKlub) where all the amazing work is still in high gear (and while you'll now need to register to access all the goodies, membership is both free and open to everyone).&nbsp;🍻
