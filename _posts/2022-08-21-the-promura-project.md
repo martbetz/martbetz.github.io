@@ -11,14 +11,13 @@ actions:
     icon: email
     url: "mailto:martbetz@yopmail.com?subject=The%Promura%Project"
 ---
-
+<p>
 <div>
   <center>
     <img style="padding-top: 10px; max-width:500px; width:100%;" src="https://user-images.githubusercontent.com/110672536/183131595-afeb1dec-1c84-436c-9a50-90468f9ec3ec.png" alt="ProjectLogo">
   </center>
 </div>
-
-<br>
+</p>
 
 <font size="4">The objective of The Promura Project is to collate as much information as possible about two very obscure and rare camera lenses: the Auto-Promura 28mm C.P. Hi-Lux MC and the Auto-Promura 20mm C.P. Hi-Lux MC.¹ </font>
 
