@@ -1,6 +1,7 @@
 ---
 layout: "page"
 title: "Quarta Radex RD1503+ Dosimeter Guide"
+categories: maintenance
 ---
 
 <div>
