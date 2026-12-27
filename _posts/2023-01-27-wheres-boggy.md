@@ -36,3 +36,12 @@ When a website like this one goes bye-bye, it's never good news; mountains of ir
   </div>
 </div>
 </p>
+
+<p>
+  Fortunately&nbsp;&mdash; <em>and with great relief!</em>&nbsp;&mdash;
+  I tracked boggy down to
+  <a href="https://groups.io/g/KironKlub">KironKlub</a>
+  where all the amazing work is still in high gear
+  (and while you'll now need to register to access all the goodies,
+  membership is both free and open to everyone).&nbsp;🍻
+</p>
