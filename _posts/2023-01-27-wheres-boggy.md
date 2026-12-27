@@ -25,7 +25,7 @@ When a website like this one goes bye-bye, it's never good news; mountains of ir
 </div> -->
 
 <p>
-<div style="text-align: center; margin-top: 20px;">
+<div style="text-align: center; padding-top: 20px;">
   <img
     src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/main/_includes/custom/kironklub.png"
     alt="The KironKlub Website"
