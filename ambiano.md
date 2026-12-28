@@ -14,7 +14,7 @@ categories: maintenance
 
 ## 1. Quick Overview & Specs
 
-- **Model / Brand:** Ambiano Ultrasonic Cleaner — Model `UC21_06732a`.
+- **Model / Brand:** Ambiano Ultrasonic Cleaner&nbsp;— Model `UC21_06732a`.
 
 - **Product Code / IAN:** `838974`.
 
