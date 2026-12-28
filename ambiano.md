@@ -16,7 +16,7 @@ categories: maintenance
 
 - **Model / Brand:** Ambiano Ultrasonic Cleaner — Model `UC21_06732a`.
 
-- **Product Code / IAN:** `838974` (printed on the manual; verify if any additional IAN/batch code is on the underside rating label).
+- **Product Code / IAN:** `838974`.
 
 - **Tank Material:** Rectangular stainless-steel inner tank with dark grey/charcoal ABS housing; Protection Class II (double insulated).
 
