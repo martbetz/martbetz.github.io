@@ -7,7 +7,7 @@ categories: maintenance
 <div>
   <p>
   <center>
-    <img style="padding-top: 25px; padding-bottom: 10px; width:150px;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/05110000001.png" alt="menu">
+    <img style="padding-top: 25px; padding-bottom: 10px; width:150px;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/wera335.png" alt="menu">
   </center>
   </p>
 </div>
