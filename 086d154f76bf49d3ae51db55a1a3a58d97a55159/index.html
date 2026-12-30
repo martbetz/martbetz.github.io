@@ -146,7 +146,7 @@ paginate: true
     background-color: #f5d14d;
     border-radius: 6px;
     /* 0.5s delay + 2.9s hunt (3.4s) + shutter/hold + 0.5s post-photo delay = 4.4s */
-    animation: chimp-stage-to-circle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 4.4s forwards;
+    animation: chimp-stage-to-circle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 4.4s forwards;
     will-change: border-radius, transform;
   }
 
@@ -283,13 +283,25 @@ paginate: true
   }
 
   @keyframes chimp-stage-to-circle {
-    from {
+    0% {
       border-radius: 6px;
       transform: scale(1);
     }
-    to {
+    52% {
       border-radius: 50%;
-      transform: scale(0.92);
+      transform: scale(0.5);
+    }
+    78% {
+      border-radius: 50%;
+      transform: scale(1.04);
+    }
+    90% {
+      border-radius: 50%;
+      transform: scale(0.985);
+    }
+    100% {
+      border-radius: 50%;
+      transform: scale(1);
     }
   }
 
