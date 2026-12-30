@@ -523,15 +523,13 @@ paginate: true
 
     function updateScale() {
       if (!wrapper) return;
+      const SIZE_FACTOR = 0.85;
       const availableWidth = window.innerWidth - 32;
-      if (availableWidth < 400) {
-        const scale = availableWidth / 400;
-        wrapper.style.transform = `scale(${scale})`;
-        wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
-      } else {
-        wrapper.style.transform = "scale(1)";
-        wrapper.style.margin = "0";
-      }
+      const scale = availableWidth < 400
+        ? (availableWidth / 400) * SIZE_FACTOR
+        : SIZE_FACTOR;
+      wrapper.style.transform = `scale(${scale})`;
+      wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
     }
 
     window.addEventListener("resize", updateScale);
