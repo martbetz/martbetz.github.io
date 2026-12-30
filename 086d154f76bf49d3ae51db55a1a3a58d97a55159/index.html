@@ -127,9 +127,21 @@ paginate: true
 </p>
 
 <style>
+  .page-wrapper {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 16px 0;
+    box-sizing: border-box;
+  }
+
   .viewfinder-wrapper {
-    width: 400px;
-    height: 266px;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 400 / 266;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -137,11 +149,12 @@ paginate: true
     font-family: "Courier New", Courier, monospace, Arial, sans-serif;
   }
 
-  /* Default resting state: borderless 266x266 circular image */
+  /* Default resting state: borderless circular image */
   .viewfinder.chimp-stage {
     position: relative;
-    width: 266px;
-    height: 266px;
+    width: 66.5%;
+    aspect-ratio: 1 / 1;
+    height: auto;
     flex-shrink: 0;
     overflow: hidden;
     border-radius: 50%;
@@ -265,10 +278,11 @@ paginate: true
     animation: none;
   }
 
-  /* Active playback state: 400x266 viewfinder -> morphs to borderless 266x266 circle at 5.49s */
+  /* Active playback state: viewfinder -> morphs to borderless circle at 5.49s */
   .viewfinder.chimp-stage.is-playing {
-    width: 400px;
-    height: 266px;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
     background-color: #d6be6b;
     border-radius: 10px;
     box-shadow:
@@ -391,27 +405,27 @@ paginate: true
 
   @keyframes chimp-stage-to-circle {
     0% {
-      width: 400px;
+      width: 100%;
       border-radius: 10px;
       transform: scale(1);
     }
     52% {
-      width: 266px;
+      width: 66.5%;
       border-radius: 50%;
       transform: scale(0.5);
     }
     78% {
-      width: 266px;
+      width: 66.5%;
       border-radius: 50%;
       transform: scale(1.04);
     }
     90% {
-      width: 266px;
+      width: 66.5%;
       border-radius: 50%;
       transform: scale(0.985);
     }
     100% {
-      width: 266px;
+      width: 66.5%;
       border-radius: 50%;
       transform: scale(1);
     }
@@ -458,8 +472,9 @@ paginate: true
     .viewfinder.chimp-stage,
     .viewfinder.chimp-stage.is-playing {
       animation: none;
-      width: 266px;
-      height: 266px;
+      width: 66.5%;
+      aspect-ratio: 1 / 1;
+      height: auto;
       border-radius: 50%;
       box-shadow: none;
       transform: none;
@@ -524,15 +539,25 @@ paginate: true
     function updateScale() {
       if (!wrapper) return;
       const SIZE_FACTOR = 0.85;
-      const availableWidth = window.innerWidth - 32;
-      const scale = availableWidth < 400
-        ? (availableWidth / 400) * SIZE_FACTOR
+      const container = wrapper.parentElement;
+      const containerWidth = container ? container.clientWidth : wrapper.clientWidth;
+      const availableWidth = Math.max(0, containerWidth - 32);
+      const baseWidth = wrapper.clientWidth || 400;
+      const scale = availableWidth < baseWidth
+        ? (availableWidth / baseWidth) * SIZE_FACTOR
         : SIZE_FACTOR;
       wrapper.style.transform = `scale(${scale})`;
-      wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
+      const baseHeight = wrapper.clientHeight || 266;
+      const bezelPad = stage.classList.contains("is-playing") ? 12 : 0;
+      wrapper.style.margin = `${(baseHeight * (scale - 1)) / 2 + bezelPad}px 0`;
     }
 
-    window.addEventListener("resize", updateScale);
+    if (typeof ResizeObserver !== "undefined" && wrapper && wrapper.parentElement) {
+      const observer = new ResizeObserver(updateScale);
+      observer.observe(wrapper.parentElement);
+    } else {
+      window.addEventListener("resize", updateScale);
+    }
     updateScale();
   });
 </script>
