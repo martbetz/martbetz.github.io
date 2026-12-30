@@ -62,7 +62,7 @@ paginate: true
   </p>
 </center> 
 
-<p style="margin-top: -3px;">
+<!-- <p style="margin-top: -3px;">
   <center>
     <div class="page-wrapper">
       <div class="gif-container">
@@ -70,7 +70,56 @@ paginate: true
       </div>
     </div>	
   </center>
+</p> -->
+
+<p style="margin-top: -3px;">
+  <center>
+    <div class="page-wrapper">
+      <div class="gif-container chimp-stage">
+        <img
+          src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/avitar-square.png"
+          alt="Animated circular graphic"
+          class="chimp-slide-in"
+        >
+      </div>
+    </div>
+  </center>
 </p>
+
+<style>
+  .gif-container.chimp-stage {
+    position: relative;
+    overflow: hidden; /* clips the chimp until it slides up from the bottom */
+    background-color: #f5d14d; /* swap to transparent if the image has an alpha channel */
+  }
+
+  .gif-container .chimp-slide-in {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateY(100%);
+    animation: chimp-slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
+  }
+
+  @keyframes chimp-slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gif-container .chimp-slide-in {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>
+
    
 <center>
   <p style="line-height: 1.7em; font-family: 'Lato', sans-serif !important; font-weight: 900; margin-top: -5px !important;">
