@@ -149,7 +149,7 @@ paginate: true
     /* Out of frame + zoomed in before the 0.5s delay finishes */
     transform: translate3d(-120%, 50%, 0) scale(1.55);
     filter: blur(9px);
-    animation: chimp-camera-hunt 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s forwards;
+    animation: chimp-camera-hunt 2.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s forwards;
     will-change: transform, filter;
   }
 
@@ -158,25 +158,20 @@ paginate: true
       transform: translate3d(-120%, 50%, 0) scale(1.55);
       filter: blur(9px);
     }
-    18% {
+    20% {
       /* Wide zoom pan across right */
       transform: translate3d(28%, -18%, 0) scale(1.58);
       filter: blur(4px);
     }
-    32% {
+    38% {
       /* Pull left, hunting softer */
       transform: translate3d(-20%, 14%, 0) scale(1.44);
       filter: blur(8px);
     }
-    46% {
-      /* Snap past focus, still zoomed */
-      transform: translate3d(11%, -8%, 0) scale(1.36);
+    54% {
+      /* Single overshoot past focus, still zoomed */
+      transform: translate3d(11%, -8%, 0) scale(1.28);
       filter: blur(2.5px);
-    }
-    58% {
-      /* Second hunt back */
-      transform: translate3d(-6%, 4%, 0) scale(1.24);
-      filter: blur(6.5px);
     }
     70% {
       /* Arrives in position & pulls back to natural scale */
@@ -203,6 +198,7 @@ paginate: true
     }
   }
 </style>
+
 
 
 
