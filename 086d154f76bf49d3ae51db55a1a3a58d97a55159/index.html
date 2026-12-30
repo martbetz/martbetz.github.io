@@ -72,7 +72,7 @@ paginate: true
   </center>
 </p> -->
 
-<p style="margin-top: -3px;">
+<!-- <p style="margin-top: -3px;">
   <center>
     <div class="page-wrapper">
       <div class="gif-container chimp-stage">
@@ -118,7 +118,83 @@ paginate: true
       transform: none;
     }
   }
+</style> -->
+
+<p style="margin-top: -3px;">
+  <center>
+    <div class="page-wrapper">
+      <div class="gif-container chimp-stage">
+        <img
+          src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/avitar-square.png"
+          alt="Animated circular graphic"
+          class="chimp-slide-in"
+        >
+      </div>
+    </div>
+  </center>
+</p>
+
+<style>
+  .gif-container.chimp-stage {
+    position: relative;
+    overflow: hidden;
+    background-color: #f5d14d;
+  }
+
+  .gif-container .chimp-slide-in {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Out of frame + zoomed in before the 0.5s delay finishes */
+    transform: translate3d(-120%, 50%, 0) scale(1.55);
+    filter: blur(9px);
+    animation: chimp-camera-hunt 2.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s forwards;
+    will-change: transform, filter;
+  }
+
+  @keyframes chimp-camera-hunt {
+    0% {
+      transform: translate3d(-120%, 50%, 0) scale(1.55);
+      filter: blur(9px);
+    }
+    20% {
+      /* Wide zoom pan across right */
+      transform: translate3d(28%, -18%, 0) scale(1.58);
+      filter: blur(4px);
+    }
+    36% {
+      /* Pull left, hunting softer */
+      transform: translate3d(-20%, 14%, 0) scale(1.44);
+      filter: blur(8px);
+    }
+    51% {
+      /* Snap past focus, still zoomed */
+      transform: translate3d(11%, -8%, 0) scale(1.36);
+      filter: blur(2.5px);
+    }
+    63% {
+      /* Second hunt back */
+      transform: translate3d(-6%, 4%, 0) scale(1.24);
+      filter: blur(6.5px);
+    }
+    74%,
+    100% {
+      /* Arrives in position, pulls back to natural scale, and stays locked sharp */
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gif-container .chimp-slide-in {
+      animation: none;
+      transform: none;
+      filter: none;
+    }
+  }
 </style>
+
 
    
 <center>
