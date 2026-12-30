@@ -75,84 +75,84 @@ paginate: true
 <p style="margin-top: -3px;">
   <center>
     <div class="page-wrapper">
-      <div
-        class="gif-container chimp-stage"
-        role="button"
-        tabindex="0"
-        aria-label="Replay Brownie camera animation"
-      >
-        <img
-          src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/avitar-square.png"
-          alt="Animated circular graphic"
-          class="chimp-slide-in"
+      <div class="viewfinder-wrapper" id="finderWrapper">
+        <div
+          class="viewfinder chimp-stage"
+          id="camera"
+          role="button"
+          tabindex="0"
+          aria-label="Replay Fujifilm X-T10 camera animation"
         >
-        <div class="brownie-viewfinder" aria-hidden="true">
-          <span class="brownie-crosshair-h"></span>
-          <span class="brownie-crosshair-v"></span>
+          <img
+            src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/avitar-square.png"
+            alt="Animated graphic"
+            class="chimp-slide-in"
+          >
+
+          <!-- Center Focus Frame -->
+          <div class="center-reticle" aria-hidden="true"></div>
+
+          <!-- Fujifilm X-T10 HUD Overlay (no scanlines, vignette, or horizon level) -->
+          <div class="fuji-hud" aria-hidden="true">
+            <div class="hud-top">
+              <div class="hud-top-left">
+                <span>STD</span>
+                <span>AF-S</span>
+                <span>[118]</span>
+              </div>
+              <div class="hud-top-right">
+                <span>RAW</span>
+                <span class="highlight-val">DR100</span>
+                <div class="battery-icon"><div class="battery-level"></div></div>
+              </div>
+            </div>
+
+            <div class="hud-bottom">
+              <div class="hud-bottom-left">
+                <span>F8</span>
+                <span>1/500</span>
+                <span class="highlight-val">±0.0</span>
+              </div>
+              <div class="hud-bottom-right">
+                <span>ISO 200</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="brownie-shutter-flash" aria-hidden="true"></div>
         </div>
-        <div class="brownie-shutter-flash" aria-hidden="true"></div>
       </div>
     </div>
   </center>
 </p>
 
 <style>
-  /* Default resting state: final circular, vibrant image */
-  .gif-container.chimp-stage {
+  .viewfinder-wrapper {
+    width: 400px;
+    height: 266px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-family: "Courier New", Courier, monospace, Arial, sans-serif;
+  }
+
+  /* Default resting state: borderless 266x266 circular image */
+  .viewfinder.chimp-stage {
     position: relative;
+    width: 266px;
+    height: 266px;
+    flex-shrink: 0;
     overflow: hidden;
-    background-color: #f5d14d;
     border-radius: 50%;
-    transform: scale(1);
+    background-color: #f5d14d;
+    box-shadow: none;
     cursor: pointer;
     animation: none;
-    will-change: border-radius, transform, background-color;
+    will-change: width, border-radius, transform, background-color, box-shadow;
   }
 
-  .gif-container.chimp-stage .brownie-viewfinder {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    border: 2px solid rgba(29, 26, 22, 0.78);
-    box-shadow: inset 0 0 14px rgba(15, 12, 8, 0.25);
-    opacity: 0;
-    animation: none;
-  }
-
-  .gif-container.chimp-stage .brownie-shutter-flash {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background: radial-gradient(circle, rgba(20, 17, 14, 0.96) 0%, rgba(28, 24, 20, 0.78) 65%, rgba(15, 12, 8, 0.45) 100%);
-    opacity: 0;
-    animation: none;
-  }
-
-  .gif-container.chimp-stage .brownie-crosshair-h,
-  .gif-container.chimp-stage .brownie-crosshair-v {
-    position: absolute;
-    background: rgba(24, 21, 17, 0.38);
-  }
-
-  .gif-container.chimp-stage .brownie-crosshair-h {
-    left: 10%;
-    right: 10%;
-    top: 50%;
-    height: 1px;
-    transform: translateY(-0.5px);
-  }
-
-  .gif-container.chimp-stage .brownie-crosshair-v {
-    top: 10%;
-    bottom: 10%;
-    left: 50%;
-    width: 1px;
-    transform: translateX(-0.5px);
-  }
-
-  .gif-container .chimp-slide-in {
+  .viewfinder.chimp-stage .chimp-slide-in {
     display: block;
     width: 100%;
     height: 100%;
@@ -164,27 +164,139 @@ paginate: true
     will-change: transform, filter;
   }
 
-  /* Active playback state: runs once on first visit or when re-triggered */
-  .gif-container.chimp-stage.is-playing {
-    background-color: #d6be6b;
-    border-radius: 6px;
-    animation:
-      chimp-stage-to-circle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 5.49s forwards,
-      chimp-stage-color 1.05s ease-in-out 5.49s forwards;
+  .viewfinder.chimp-stage .center-reticle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ffffff;
+    box-sizing: border-box;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 5;
+    animation: none;
   }
 
-  .gif-container.chimp-stage.is-playing .brownie-viewfinder {
+  .viewfinder.chimp-stage .fuji-hud {
+    position: absolute;
+    inset: 0;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    color: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 1);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    z-index: 5;
+    animation: none;
+  }
+
+  .viewfinder.chimp-stage .hud-top,
+  .viewfinder.chimp-stage .hud-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .viewfinder.chimp-stage .hud-top-left,
+  .viewfinder.chimp-stage .hud-bottom-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .viewfinder.chimp-stage .hud-top-right,
+  .viewfinder.chimp-stage .hud-bottom-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .viewfinder.chimp-stage .battery-icon {
+    display: inline-block;
+    width: 18px;
+    height: 9px;
+    border: 1.5px solid #fff;
+    position: relative;
+    border-radius: 1px;
+    box-sizing: border-box;
+    padding: 1px;
+    vertical-align: middle;
+  }
+
+  .viewfinder.chimp-stage .battery-icon::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 2px;
+    width: 2px;
+    height: 3px;
+    background: #fff;
+    border-radius: 0 1px 1px 0;
+  }
+
+  .viewfinder.chimp-stage .battery-level {
+    width: 75%;
+    height: 100%;
+    background: #fff;
+  }
+
+  .viewfinder.chimp-stage .highlight-val {
+    color: #00ffcc;
+  }
+
+  .viewfinder.chimp-stage .brownie-shutter-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle, rgba(20, 17, 14, 0.96) 0%, rgba(28, 24, 20, 0.78) 65%, rgba(15, 12, 8, 0.45) 100%);
+    opacity: 0;
+    z-index: 6;
+    animation: none;
+  }
+
+  /* Active playback state: 400x266 viewfinder -> morphs to borderless 266x266 circle at 5.49s */
+  .viewfinder.chimp-stage.is-playing {
+    width: 400px;
+    height: 266px;
+    background-color: #d6be6b;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 2px #444,
+      0 0 0 10px #111;
+    animation:
+      chimp-stage-to-circle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 5.49s forwards,
+      chimp-stage-color 1.05s ease-in-out 5.49s forwards,
+      fuji-bezel-fade 1.05s ease-out 5.49s forwards;
+  }
+
+  .viewfinder.chimp-stage.is-playing .fuji-hud {
+    opacity: 1;
+    animation: brownie-finder-fade 0.3s ease-out 5.49s forwards;
+  }
+
+  .viewfinder.chimp-stage.is-playing .center-reticle {
     opacity: 1;
     animation:
-      brownie-finder-snap 0.14s ease-out 4.15s forwards,
+      fuji-reticle-snap 0.14s ease-out 4.15s forwards,
       brownie-finder-fade 0.3s ease-out 5.49s forwards;
   }
 
-  .gif-container.chimp-stage.is-playing .brownie-shutter-flash {
+  .viewfinder.chimp-stage.is-playing .brownie-shutter-flash {
     animation: brownie-shutter-pop 0.34s cubic-bezier(0.16, 1, 0.3, 1) 4.15s forwards;
   }
 
-  .gif-container.chimp-stage.is-playing .chimp-slide-in {
+  .viewfinder.chimp-stage.is-playing .chimp-slide-in {
     transform: translate3d(-120%, 50%, 0) scale(1.55);
     filter: blur(9px) saturate(0.68) contrast(0.92) brightness(0.97);
     animation:
@@ -260,36 +372,46 @@ paginate: true
     }
   }
 
-  @keyframes brownie-finder-snap {
+  @keyframes fuji-reticle-snap {
     0% {
-      border-width: 2px;
+      transform: translate(-50%, -50%) scale(1);
+      border-width: 1px;
     }
     50% {
-      border-width: 5px;
+      transform: translate(-50%, -50%) scale(1.12);
+      border-width: 3px;
+      border-color: #00ffcc;
     }
     100% {
-      border-width: 2px;
+      transform: translate(-50%, -50%) scale(1);
+      border-width: 1px;
+      border-color: #ffffff;
     }
   }
 
   @keyframes chimp-stage-to-circle {
     0% {
-      border-radius: 6px;
+      width: 400px;
+      border-radius: 10px;
       transform: scale(1);
     }
     52% {
+      width: 266px;
       border-radius: 50%;
       transform: scale(0.5);
     }
     78% {
+      width: 266px;
       border-radius: 50%;
       transform: scale(1.04);
     }
     90% {
+      width: 266px;
       border-radius: 50%;
       transform: scale(0.985);
     }
     100% {
+      width: 266px;
       border-radius: 50%;
       transform: scale(1);
     }
@@ -307,6 +429,22 @@ paginate: true
     }
   }
 
+  @keyframes fuji-bezel-fade {
+    0% {
+      box-shadow:
+        0 0 0 2px #444,
+        0 0 0 10px #111;
+    }
+    65% {
+      box-shadow:
+        0 0 0 0 rgba(68, 68, 68, 0),
+        0 0 0 0 rgba(17, 17, 17, 0);
+    }
+    100% {
+      box-shadow: none;
+    }
+  }
+
   @keyframes brownie-finder-fade {
     from {
       opacity: 1;
@@ -317,21 +455,25 @@ paginate: true
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gif-container.chimp-stage,
-    .gif-container.chimp-stage.is-playing {
+    .viewfinder.chimp-stage,
+    .viewfinder.chimp-stage.is-playing {
       animation: none;
+      width: 266px;
+      height: 266px;
       border-radius: 50%;
+      box-shadow: none;
       transform: none;
       background-color: #f5d14d;
     }
 
-    .gif-container.chimp-stage .brownie-viewfinder,
-    .gif-container.chimp-stage .brownie-shutter-flash {
+    .viewfinder.chimp-stage .fuji-hud,
+    .viewfinder.chimp-stage .center-reticle,
+    .viewfinder.chimp-stage .brownie-shutter-flash {
       animation: none;
       opacity: 0;
     }
 
-    .gif-container .chimp-slide-in {
+    .viewfinder.chimp-stage .chimp-slide-in {
       animation: none;
       transform: none;
       filter: none;
@@ -341,46 +483,62 @@ paginate: true
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const STORAGE_KEY = "brownie_chimp_played_v1";
-    const stages = document.querySelectorAll(".gif-container.chimp-stage");
+    const STORAGE_KEY = "fuji_chimp_played_v1";
+    const stage = document.getElementById("camera");
+    const wrapper = document.getElementById("finderWrapper");
+
+    if (!stage) return;
 
     let hasPlayedBefore = false;
     try {
       hasPlayedBefore = localStorage.getItem(STORAGE_KEY) === "1";
-    } catch (_) {
-      // Ignore storage errors (private mode / blocked storage)
+    } catch (_) {}
+
+    if (!hasPlayedBefore) {
+      stage.classList.add("is-playing");
+      try {
+        localStorage.setItem(STORAGE_KEY, "1");
+      } catch (_) {}
     }
 
-    stages.forEach((stage) => {
-      if (!hasPlayedBefore) {
-        stage.classList.add("is-playing");
-        try {
-          localStorage.setItem(STORAGE_KEY, "1");
-        } catch (_) {}
-      }
-
-      stage.addEventListener("animationend", (event) => {
-        if (event.animationName === "chimp-stage-to-circle") {
-          stage.classList.remove("is-playing");
-        }
-      });
-
-      const replay = () => {
+    stage.addEventListener("animationend", (event) => {
+      if (event.animationName === "chimp-stage-to-circle") {
         stage.classList.remove("is-playing");
-        void stage.offsetWidth;
-        stage.classList.add("is-playing");
-      };
-
-      stage.addEventListener("click", replay);
-      stage.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          replay();
-        }
-      });
+      }
     });
+
+    const replay = () => {
+      stage.classList.remove("is-playing");
+      void stage.offsetWidth;
+      stage.classList.add("is-playing");
+    };
+
+    stage.addEventListener("click", replay);
+    stage.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        replay();
+      }
+    });
+
+    function updateScale() {
+      if (!wrapper) return;
+      const availableWidth = window.innerWidth - 32;
+      if (availableWidth < 400) {
+        const scale = availableWidth / 400;
+        wrapper.style.transform = `scale(${scale})`;
+        wrapper.style.margin = `${(266 * (scale - 1)) / 2}px 0`;
+      } else {
+        wrapper.style.transform = "scale(1)";
+        wrapper.style.margin = "0";
+      }
+    }
+
+    window.addEventListener("resize", updateScale);
+    updateScale();
   });
 </script>
+
 
 
 
