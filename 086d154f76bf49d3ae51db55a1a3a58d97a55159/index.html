@@ -120,7 +120,7 @@ paginate: true
   }
 </style> -->
 
-<p style="margin-top: -3px;">
+<!-- <p style="margin-top: -3px;">
   <center>
     <div class="page-wrapper">
       <div class="gif-container chimp-stage">
@@ -333,8 +333,250 @@ paginate: true
       filter: none;
     }
   }
-</style>
+</style> -->
 
+<p style="margin-top: -3px;">
+  <center>
+    <div class="page-wrapper">
+      <div class="gif-container chimp-stage">
+        <img
+          src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/avitar-square.png"
+          alt="Animated circular graphic"
+          class="chimp-slide-in"
+        >
+        <div class="brownie-viewfinder" aria-hidden="true">
+          <span class="brownie-crosshair-h"></span>
+          <span class="brownie-crosshair-v"></span>
+        </div>
+        <div class="brownie-shutter-flash" aria-hidden="true"></div>
+      </div>
+    </div>
+  </center>
+</p>
+
+<style>
+  .gif-container.chimp-stage {
+    position: relative;
+    overflow: hidden;
+    background-color: #d6be6b;
+    border-radius: 6px;
+    /* 0.5s delay + 2.9s hunt (3.4s) + shutter/hold + 0.5s post-photo delay = 4.4s */
+    animation:
+      chimp-stage-to-circle 1.05s cubic-bezier(0.22, 1, 0.36, 1) 4.4s forwards,
+      chimp-stage-color 1.05s ease-in-out 4.4s forwards;
+    will-change: border-radius, transform, background-color;
+  }
+
+  .gif-container.chimp-stage .brownie-viewfinder {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    border: 2px solid rgba(29, 26, 22, 0.78);
+    box-shadow: inset 0 0 14px rgba(15, 12, 8, 0.25);
+    animation:
+      brownie-finder-snap 0.14s ease-out 3.4s forwards,
+      brownie-finder-fade 0.3s ease-out 4.4s forwards;
+  }
+
+  .gif-container.chimp-stage .brownie-shutter-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle, rgba(20, 17, 14, 0.96) 0%, rgba(28, 24, 20, 0.78) 65%, rgba(15, 12, 8, 0.45) 100%);
+    opacity: 0;
+    animation: brownie-shutter-pop 0.34s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+  }
+
+  .gif-container.chimp-stage .brownie-crosshair-h,
+  .gif-container.chimp-stage .brownie-crosshair-v {
+    position: absolute;
+    background: rgba(24, 21, 17, 0.38);
+  }
+
+  .gif-container.chimp-stage .brownie-crosshair-h {
+    left: 10%;
+    right: 10%;
+    top: 50%;
+    height: 1px;
+    transform: translateY(-0.5px);
+  }
+
+  .gif-container.chimp-stage .brownie-crosshair-v {
+    top: 10%;
+    bottom: 10%;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-0.5px);
+  }
+
+  .gif-container .chimp-slide-in {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 50% 42%;
+    /* Out of frame + zoomed in before the 0.5s delay finishes */
+    transform: translate3d(-120%, 50%, 0) scale(1.55);
+    filter: blur(9px) saturate(0.68) contrast(0.92) brightness(0.97);
+    animation:
+      chimp-camera-hunt 2.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s forwards,
+      chimp-shutter-recoil 0.26s ease-out 3.4s forwards,
+      chimp-bounce-color 1.05s ease-in-out 4.4s forwards;
+    will-change: transform, filter;
+  }
+
+  @keyframes chimp-camera-hunt {
+    0% {
+      transform: translate3d(-120%, 50%, 0) scale(1.55);
+      filter: blur(9px) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    20% {
+      /* Move 1: wide zoom pan across right */
+      transform: translate3d(28%, -18%, 0) scale(1.58);
+      filter: blur(4px) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    38% {
+      /* Move 2: strong right-to-left whip, hunting softer */
+      transform: translate3d(-32%, 8%, 0) scale(1.44);
+      filter: blur(8px) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    54% {
+      /* Single overshoot past focus, still zoomed */
+      transform: translate3d(12%, -8%, 0) scale(1.28);
+      filter: blur(2.5px) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    70% {
+      /* Arrives in position & pulls back to natural scale */
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    83% {
+      /* Extra-tight final zoom-in + blur check */
+      transform: translate3d(0, 0, 0) scale(1.62);
+      filter: blur(6.5px) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    100% {
+      /* Back to natural framing and locked sharp, slightly more muted */
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+  }
+
+  @keyframes chimp-shutter-recoil {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    35% {
+      transform: translate3d(0, 0, 0) scale(0.982);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes chimp-bounce-color {
+    0% {
+      filter: blur(0) saturate(0.68) contrast(0.92) brightness(0.97);
+    }
+    52% {
+      filter: blur(0) saturate(0.84) contrast(0.96) brightness(0.985);
+    }
+    100% {
+      filter: blur(0) saturate(1) contrast(1) brightness(1);
+    }
+  }
+
+  @keyframes brownie-shutter-pop {
+    0% {
+      opacity: 0;
+    }
+    22% {
+      opacity: 0.92;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes brownie-finder-snap {
+    0% {
+      border-width: 2px;
+    }
+    50% {
+      border-width: 5px;
+    }
+    100% {
+      border-width: 2px;
+    }
+  }
+
+  @keyframes chimp-stage-to-circle {
+    0% {
+      border-radius: 6px;
+      transform: scale(1);
+    }
+    52% {
+      border-radius: 50%;
+      transform: scale(0.5);
+    }
+    78% {
+      border-radius: 50%;
+      transform: scale(1.04);
+    }
+    90% {
+      border-radius: 50%;
+      transform: scale(0.985);
+    }
+    100% {
+      border-radius: 50%;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes chimp-stage-color {
+    0% {
+      background-color: #d6be6b;
+    }
+    52% {
+      background-color: #e6cb5c;
+    }
+    100% {
+      background-color: #f5d14d;
+    }
+  }
+
+  @keyframes brownie-finder-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gif-container.chimp-stage {
+      animation: none;
+      border-radius: 50%;
+      transform: none;
+      background-color: #f5d14d;
+    }
+
+    .gif-container.chimp-stage .brownie-viewfinder,
+    .gif-container.chimp-stage .brownie-shutter-flash {
+      animation: none;
+      opacity: 0;
+    }
+
+    .gif-container .chimp-slide-in {
+      animation: none;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
 
 
 
