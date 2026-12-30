@@ -65,13 +65,13 @@ paginate: true
     }
   }
 
-  /* Allow the bounce overshoot without clipping */
+  /* Allow the bounce overshoot without clipping, with minimal top gap */
   .page-wrapper {
     display: grid;
     place-items: center;
     width: 100%;
     overflow: visible;
-    padding: 18px 0;
+    padding: 0 0 18px 0;
     box-sizing: border-box;
   }
 
@@ -131,14 +131,14 @@ paginate: true
 <center>
   <p class="JPEGJunkieTitle" style="padding-top: 4px; font-family: 'Lato', sans-serif !important;"></p>
 
-  <p class="hero-title-top" style="line-height: 1.7em; font-family: 'Lato', sans-serif !important; font-weight: 900;">
+  <p class="hero-title-top" style="line-height: 1.7em; font-family: 'Lato', sans-serif !important; font-weight: 900; margin-bottom: 0;">
     <span style="font-weight: 900; font-size: 28px; font-family: 'Lato', sans-serif !important;">
       <b>Thanks for visiting<br>JPEG Junkie:<br>An Affliction of Addiction</b>
     </span>
   </p>
 </center>
 
-<p style="margin-top: -3px;">
+<p style="margin: -3px 0 0 0;">
   <center>
     <div class="page-wrapper">
       <div class="gif-container">
