@@ -43,11 +43,25 @@ paginate: true
   .hero-title-top,
   .hero-title-bottom {
     line-height: 1.7em !important;
+    overflow: visible;
     animation: hero-title-spread 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-title-bottom {
     animation-delay: 0.12s;
+  }
+
+  /* Bounce entrance on heading text: waits for image (0.15s..1.25s), then top then bottom */
+  .hero-title-top > span,
+  .hero-title-bottom > span {
+    display: inline-block;
+    transform-origin: 50% 50%;
+    animation: hero-avatar-bounce 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+    will-change: transform;
+  }
+
+  .hero-title-bottom > span {
+    animation-delay: 2.35s;
   }
 
   @keyframes hero-title-spread {
@@ -86,13 +100,14 @@ paginate: true
     position: relative;
   }
 
+  /* Image bounces in first (0.15s..1.25s) */
   .gif-container img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
     transform-origin: 50% 50%;
-    animation: hero-avatar-bounce 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    animation: hero-avatar-bounce 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
     will-change: transform;
   }
 
@@ -121,6 +136,8 @@ paginate: true
     body.mf-original .page-content .hero-title-bottom,
     .hero-title-top,
     .hero-title-bottom,
+    .hero-title-top > span,
+    .hero-title-bottom > span,
     .gif-container img {
       animation: none !important;
       transform: none !important;
