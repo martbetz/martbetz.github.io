@@ -55,7 +55,6 @@ categories: photography projects maintenance
     <a href="https://en.m.wikipedia.org/wiki/Calipers#Vernier_caliper">calipers</a>
     to measure them (and watch out for caliper zeroing drift on sub-2 mm spheres; optical comparators or pin gauges are even better), and please include a photo where possible. Please don’t send me estimates; while I appreciate your good intentions, they’re as useless as a wooden sock. 😶
   </p>
-</article>
 
 <style>
   .post .bearing-list li + li {
