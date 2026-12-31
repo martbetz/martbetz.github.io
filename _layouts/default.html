@@ -744,6 +744,47 @@ font[size="2"] * {
 }
 </style>
 
+  <!-- Global even horizontal margins (overrides asymmetric wrapper/header padding) -->
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+    }
+    .page,
+    .page-content,
+    .wrapper,
+    .container,
+    main,
+    header,
+    footer,
+    .site-header,
+    .site-footer,
+    .site-header .wrapper,
+    .page-content .wrapper,
+    .site-footer .wrapper {
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      box-sizing: border-box;
+    }
+    @media screen and (min-width: 1000px) {
+      .wrapper,
+      .site-header .wrapper,
+      .page-content .wrapper,
+      .site-footer .wrapper {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+      }
+    }
+    @media screen and (min-width: 1140px) {
+      body {
+        max-width: 1000px;
+        margin: 40px auto !important;
+      }
+    }
+  </style>
+
   
 </body>
 </html>
