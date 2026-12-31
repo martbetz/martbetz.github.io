@@ -53,7 +53,7 @@ categories: photography projects maintenance
   <p>
     So, how big are your balls? 😁 You’ll need to use
     <a href="https://en.m.wikipedia.org/wiki/Calipers#Vernier_caliper">calipers</a>
-    to measure them (and watch out for caliper zeroing drift on sub-2 mm spheres; optical comparators or pin gauges are even better), and please include a photo where possible. Please don’t send me estimates; while I appreciate your good intentions, they’re as useless as a wooden sock. 😶
+    to measure them (watch out for zeroing drift, though; for sub-2 mm, optical comparators or pin gauges may be better), and please include a photo where possible. Please don’t send me estimates; while I appreciate your good intentions, estimates are as useless as a small wooden sock. 😶
   </p>
 
 <style>
