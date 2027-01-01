@@ -4,55 +4,10 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
-
-
-/* Inline code: heavy IBM Plex Mono, no background */
-/*:not(pre) > code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.9em;
-  font-weight: 700;
-  background: transparent !important;
-  color: var(--link-hover-colour);
-  padding: 0;
-  border: 0;
-}
-body.dark :not(pre) > code {
-  color: #ECC33E !important;
-} */
-
-/* Code blocks: very bold, transparent background, left rule only */
-/*pre,
-pre code,
-pre code span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.88em;
-  font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
- /* line-height: 1.45;
-  background: transparent !important;
-}
-pre {
-  margin: 1em 0;
-  padding: 0.25em 0 0.25em 14px;
-  border: 0;
-  border-left: 3px solid var(--table-border-colour);
-  border-radius: 0;
-  color: var(--text-colour);
-  overflow-x: auto;
-}
-body.dark pre,
-body.dark pre code,
-body.dark pre code span {
-  color: #F2F2F2 !important;
-} */
-
-
-
-
-    
     /* AF: responsive fluid scaling for body text (headings keep their own line-height) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
-      line-height: 1.35;
+      line-height: 1.40;
     }
     body.af-scale .page-content :is(h1, h2, h3, h4, h5, h6, .post-title, .post-link) {
       line-height: 1.25;
@@ -278,73 +233,23 @@ body.dark pre code span {
     tbody tr:nth-child(even) {
       background: transparent !important;
     }
-
-
-/* Keep code and pre compact inside table cells */
-table :not(pre) > code {
-  font-size: 0.85em;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-table pre {
-  margin: 0.25em 0;
-  padding: 0.15em 0 0.15em 10px;
-  border-left-width: 2px;
-  font-size: 0.82em;
-  line-height: 1.3;
-  max-width: 100%;
-}
-
-th,
-td {
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-    
   </style>
-
-
-
-
-  
   <!-- Theme Toggle & Controls Styles -->
   <style>
     :root {
-      --bg-colour: #F7F7F0;
+      --bg-colour: #E8E8D8;
       --text-colour: #333333;
       --table-border-colour: #333333;
       --table-header-bg: #D8D8C8;
       --site-title-colour: #333333;
-      /* Light theme links: dark magenta for links & visited, dark cyan for hover & active */
+      /* Light theme links */
       --link-colour: #B000B0;
-      --link-visited-colour: #B000B0;
-      --link-hover-colour: #008B8B;
-      --link-active-colour: #008B8B;
+      --link-visited-colour: #008B8B;
+      --link-hover-colour: #937500;
+      --link-active-colour: #937500;
       /* Blockquote text colour (Light mode) */
       --blockquote-text-colour: #555555;
     }
-
-@media screen and (max-width: 750px) {
-  body:not(.dark) .site-nav {
-    background-color: #F2F2F2 !important;
-  }
-  body:not(.dark) .site-nav input:checked ~ .trigger {
-    background-color: #F2F2F2 !important;
-    border-radius: 0 0 10px 10px;
-  }
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:link,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:visited,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:hover,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:active,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
-    color: #333333 !important;
-  }
-}
-
-    
     body {
       margin: 0;
       padding: 0px;
@@ -352,7 +257,6 @@ td {
       color: var(--text-colour);
       font-family: 'Lato', sans-serif;
       font-weight: 500;
-      line-height: 1.35;
     }
     .site-title,
     .site-title:link,
@@ -381,10 +285,10 @@ td {
       --table-border-colour: #F2F2F2;
       --table-header-bg: #505050;
       --site-title-colour: #F2F2F2;
-      --link-colour: #00CCCC;
+      --link-colour: #F55FFF;
       --link-visited-colour: #00CCCC;
-      --link-hover-colour: #F55FFF;
-      --link-active-colour: #F55FFF;
+      --link-hover-colour: #ECC33E;
+      --link-active-colour: #ECC33E;
       --header-footer-bg: #404040;
       --header-footer-border: #666666;
       --nav-text-colour: #F2F2F2;
@@ -830,7 +734,7 @@ td {
 
   .post-content > p:first-of-type {
     /* margin-top: 2em !important; */
-    margin-top: 2em !important;
+    margin-top: 2em; !important;
   }
 </style>
 
@@ -841,18 +745,6 @@ font[size="2"] * {
   line-height: 1.2em !important;
 }
 </style>
-
-  <style>
-    /* Light mode only: #937500 for inline code and code blocks */
-    body:not(.dark) :not(pre) > code {
-      color: #937500 !important;
-    }
-    body:not(.dark) pre,
-    body:not(.dark) pre code,
-    body:not(.dark) pre code span {
-      color: #937500 !important;
-    }
-  </style>
 
   
 
