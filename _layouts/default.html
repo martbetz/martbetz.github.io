@@ -200,7 +200,8 @@ body.dark:not(.colour-test-page) pre code span {
 </head>
 <body class="{{ page.body_class }}">
   <script>
-    if (localStorage.getItem('theme') !== 'light') {
+    // Default to light mode unless dark is explicitly stored
+    if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark');
     }
     var savedMode = localStorage.getItem('imageMode') || 'af';
@@ -725,13 +726,15 @@ td {
       function updateDial(isDark) {
         if (isDark) {
           document.body.classList.add('dark');
-          dial.style.transform = 'rotate(30deg)';
+          dial.style.transform = 'rotate(30deg)'; // -1 on the dial
         } else {
           document.body.classList.remove('dark');
-          dial.style.transform = 'rotate(-30deg)';
+          dial.style.transform = 'rotate(-30deg)'; // +1 on the dial
         }
       }
-      const darkMode = localStorage.getItem('theme') !== 'light';
+      // Defaults to light mode if 'theme' isn't set yet
+      const savedTheme = localStorage.getItem('theme');
+      const darkMode = savedTheme === 'dark';
       updateDial(darkMode);
       toggle.addEventListener('click', function () {
         const isDark = !document.body.classList.contains('dark');
