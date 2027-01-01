@@ -342,6 +342,11 @@ td {
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
     color: #333333 !important;
   }
+  /* Set light mode mobile menu toggle button background, keeping border & text as they currently are */
+  body:not(.dark) .site-nav .menu-icon,
+  body:not(.dark) .site-nav label[for="nav-trigger"] {
+    background-color: rgba(128, 128, 128, 0.03) !important;
+  }
 }
 
     
