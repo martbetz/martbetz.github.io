@@ -6,7 +6,7 @@ categories: photography projects maintenance
 
 <div style="width: 100%; margin: -15px 0 0 0; padding: 0; text-align: center; box-sizing: border-box;">
   <img
-    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/1798755267897.png"
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/1798755267897.jpg"
     alt="Cell Reference List"
     style="display: block; width: 400px; max-width: 100%; height: auto; margin: 0 auto; padding: 0; float: none; box-sizing: border-box;"
   >
