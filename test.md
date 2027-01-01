@@ -10,7 +10,7 @@ layout: page
 <p style="margin-top: -0px">
   <font size="4">
     <div align="left">
-      This is just a test page; there’s nothing of interest here (not unless reading a load of nonsense and staring at random shapes floats your boat).
+      This is just a test page; there’s nothing of intetest here (not unless reading a load of nonsense and staring at random shapes floats your boat).
     </div>
   </font>
 </p>
@@ -37,12 +37,12 @@ layout: page
   <table style="margin:0 auto;margin-top:20px;width:260px;">
     <tr>
       <td style="width:32px;height:24px;background:#E8E8D8;"></td>
-      <td style="font-size:0.8em;">#E8E8D8</td>
+      <td ><code>#E8E8D8</code></td>
       <td>cream</td>
     </tr>
     <tr>
       <td style="width:32px;height:24px;background:#333333;"></td>
-      <td style="font-size:0.8em;">#333333</td>
+      <td><code>#333333</code></td>
       <td>charcoal</td>
     </tr>
   </table>
@@ -69,17 +69,17 @@ layout: page
 <table style="margin:20px auto 0 auto;width:260px;">
   <tr>
     <td style="background:#B000B0;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#B000B0</td>
+    <td><code>#B000B0</code></td>
     <td> magenta</td>
   </tr>
   <tr>
     <td style="background:#937500;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#937500</td>
+    <td><code>#937500</code></td>
     <td>yellow</td>
   </tr>
   <tr>
     <td style="background:#008B8B;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#008B8B</td>
+    <td><code>#008B8B</code></td>
     <td>cyan</td>
   </tr>
 </table>
@@ -115,22 +115,22 @@ layout: page
 <table style="margin:0 auto;margin-top:20px;width:260px;">
   <tr>
     <td style="background:#00B0B0;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#00B0B0</td>
+    <td><code>#00B0B0</code></td>
     <td>cyan</td>
   </tr>
   <tr>
     <td style="background:#CB00CB;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#CB00CB</td>
+    <td><code>#CB00CB</code></td>
     <td>magenta</td>
   </tr>
   <tr>
     <td style="background:#ECC33E;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#ECC33E</td>
+    <td><code>#ECC33E</code></td>
     <td>yellow</td>
   </tr>
   <tr>
     <td style="background:#595959;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#595959</td>
+    <td><code>#595959</code></td>
     <td>grey</td>
   </tr>
 </table>
@@ -281,42 +281,42 @@ layout: page
 <table style="margin:20px auto 0 auto;width:260px;">
   <tr>
     <td style="background:#FF0000;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#FF0000</td>
+    <td><code>#FF0000</code></td>
     <td>red</td>
   </tr>
   <tr>
     <td style="background:#00FF00;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#00FF00</td>
+    <td><code>#00FF00</code></td>
     <td>green</td>
   </tr>
   <tr>
     <td style="background:#0000FF;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#0000FF</td>
+    <td><code>#0000FF</code></td>
     <td>blue</td>
   </tr>
   <tr>
     <td style="background:#00FFFF;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#00FFFF</td>
+    <td><code>#00FFFF</code></td>
     <td>cyan</td>
   </tr>
   <tr>
     <td style="background:#FF00FF;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#FF00FF</td>
+    <td><code>#FF00FF</code></td>
     <td>magenta</td>
   </tr>
   <tr>
     <td style="background:#FFFF00;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#FFFF00</td>
+    <td><code>#FFFF00</code></td>
     <td>yellow</td>
   </tr>
   <tr>
     <td style="background:#000000;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#000000</td>
+    <td><code>#000000</code></td>
     <td>black</td>
   </tr>
   <tr>
     <td style="background:#FFFFFF;width:32px;height:24px;"></td>
-    <td style="font-size:0.8em;">#FFFFFF</td>
+    <td><code>#FFFFFF</code></td>
     <td>white</td>
   </tr>
 </table>
@@ -405,10 +405,6 @@ layout: page
     position:relative;
     width:100%;
     aspect-ratio:4/3;
-    
-    /* Enables container queries so inner elements can scale off the actual frame size */
-    container-type: inline-size;
-
     margin:0 auto;
     background:#4b0d0d;
     border-radius: 16px;
@@ -475,9 +471,7 @@ layout: page
 }
 
 .presgrip-main{
-    /* Scales dynamically and proportionally based on the frame's actual width via cqi */
-    font-size: clamp(20px, 8cqi, 32px);
-    
+    font-size:32px;
     font-weight:500;
     letter-spacing:.22em;
     line-height:1.15;
