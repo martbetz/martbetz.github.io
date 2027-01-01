@@ -10,34 +10,28 @@ body_class: colour-test-page
 
 <style>
   .swatch-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 32px 86px auto;
     align-items: center;
-    gap: 8px;
+    column-gap: 12px;
+    row-gap: 8px;
     margin: 20px auto 0 auto;
     width: 260px;
-  }
-  .swatch-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
     text-align: left;
   }
   .swatch-box {
     width: 32px;
     height: 24px;
-    flex: 0 0 32px;
     border: 1px solid var(--table-border-colour);
     box-sizing: border-box;
   }
   .swatch-hex {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85em;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95em;
     font-weight: 600;
-    min-width: 82px;
   }
   .swatch-name {
+    font-family: 'Lato', sans-serif;
     font-size: 0.95em;
   }
 </style>
@@ -66,16 +60,13 @@ body_class: colour-test-page
 
   <!-- Colour Swatches -->
   <div class="swatch-list">
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#E8E8D8;"></span>
-      <span class="swatch-hex">#E8E8D8</span>
-      <span class="swatch-name">cream</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#333333;"></span>
-      <span class="swatch-hex">#333333</span>
-      <span class="swatch-name">charcoal</span>
-    </div>
+    <span class="swatch-box" style="background:#E8E8D8;"></span>
+    <span class="swatch-hex">#E8E8D8</span>
+    <span class="swatch-name">cream</span>
+
+    <span class="swatch-box" style="background:#333333;"></span>
+    <span class="swatch-hex">#333333</span>
+    <span class="swatch-name">charcoal</span>
   </div>
 
   <br>
@@ -95,21 +86,17 @@ body_class: colour-test-page
 
   <!-- Colour Swatches -->
   <div class="swatch-list">
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#B000B0;"></span>
-      <span class="swatch-hex">#B000B0</span>
-      <span class="swatch-name">magenta</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#937500;"></span>
-      <span class="swatch-hex">#937500</span>
-      <span class="swatch-name">yellow</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#008B8B;"></span>
-      <span class="swatch-hex">#008B8B</span>
-      <span class="swatch-name">cyan</span>
-    </div>
+    <span class="swatch-box" style="background:#B000B0;"></span>
+    <span class="swatch-hex">#B000B0</span>
+    <span class="swatch-name">magenta</span>
+
+    <span class="swatch-box" style="background:#937500;"></span>
+    <span class="swatch-hex">#937500</span>
+    <span class="swatch-name">yellow</span>
+
+    <span class="swatch-box" style="background:#008B8B;"></span>
+    <span class="swatch-hex">#008B8B</span>
+    <span class="swatch-name">cyan</span>
   </div>
 
   <br><br>
@@ -131,26 +118,21 @@ body_class: colour-test-page
 
   <!-- Colour Swatches -->
   <div class="swatch-list">
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#00B0B0;"></span>
-      <span class="swatch-hex">#00B0B0</span>
-      <span class="swatch-name">cyan</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#CB00CB;"></span>
-      <span class="swatch-hex">#CB00CB</span>
-      <span class="swatch-name">magenta</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#ECC33E;"></span>
-      <span class="swatch-hex">#ECC33E</span>
-      <span class="swatch-name">yellow</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#595959;"></span>
-      <span class="swatch-hex">#595959</span>
-      <span class="swatch-name">grey</span>
-    </div>
+    <span class="swatch-box" style="background:#00B0B0;"></span>
+    <span class="swatch-hex">#00B0B0</span>
+    <span class="swatch-name">cyan</span>
+
+    <span class="swatch-box" style="background:#CB00CB;"></span>
+    <span class="swatch-hex">#CB00CB</span>
+    <span class="swatch-name">magenta</span>
+
+    <span class="swatch-box" style="background:#ECC33E;"></span>
+    <span class="swatch-hex">#ECC33E</span>
+    <span class="swatch-name">yellow</span>
+
+    <span class="swatch-box" style="background:#595959;"></span>
+    <span class="swatch-hex">#595959</span>
+    <span class="swatch-name">grey</span>
   </div>
 
   <br><br>
@@ -278,46 +260,37 @@ body_class: colour-test-page
   <h3 style="text-align:center;margin-top:20px;margin-bottom:30px;"><u>Reference Colours</u></h3>
 
   <div class="swatch-list">
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#FF0000;"></span>
-      <span class="swatch-hex">#FF0000</span>
-      <span class="swatch-name">red</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#00FF00;"></span>
-      <span class="swatch-hex">#00FF00</span>
-      <span class="swatch-name">green</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#0000FF;"></span>
-      <span class="swatch-hex">#0000FF</span>
-      <span class="swatch-name">blue</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#00FFFF;"></span>
-      <span class="swatch-hex">#00FFFF</span>
-      <span class="swatch-name">cyan</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#FF00FF;"></span>
-      <span class="swatch-hex">#FF00FF</span>
-      <span class="swatch-name">magenta</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#FFFF00;"></span>
-      <span class="swatch-hex">#FFFF00</span>
-      <span class="swatch-name">yellow</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#000000;"></span>
-      <span class="swatch-hex">#000000</span>
-      <span class="swatch-name">black</span>
-    </div>
-    <div class="swatch-row">
-      <span class="swatch-box" style="background:#FFFFFF;"></span>
-      <span class="swatch-hex">#FFFFFF</span>
-      <span class="swatch-name">white</span>
-    </div>
+    <span class="swatch-box" style="background:#FF0000;"></span>
+    <span class="swatch-hex">#FF0000</span>
+    <span class="swatch-name">red</span>
+
+    <span class="swatch-box" style="background:#00FF00;"></span>
+    <span class="swatch-hex">#00FF00</span>
+    <span class="swatch-name">green</span>
+
+    <span class="swatch-box" style="background:#0000FF;"></span>
+    <span class="swatch-hex">#0000FF</span>
+    <span class="swatch-name">blue</span>
+
+    <span class="swatch-box" style="background:#00FFFF;"></span>
+    <span class="swatch-hex">#00FFFF</span>
+    <span class="swatch-name">cyan</span>
+
+    <span class="swatch-box" style="background:#FF00FF;"></span>
+    <span class="swatch-hex">#FF00FF</span>
+    <span class="swatch-name">magenta</span>
+
+    <span class="swatch-box" style="background:#FFFF00;"></span>
+    <span class="swatch-hex">#FFFF00</span>
+    <span class="swatch-name">yellow</span>
+
+    <span class="swatch-box" style="background:#000000;"></span>
+    <span class="swatch-hex">#000000</span>
+    <span class="swatch-name">black</span>
+
+    <span class="swatch-box" style="background:#FFFFFF;"></span>
+    <span class="swatch-hex">#FFFFFF</span>
+    <span class="swatch-name">white</span>
   </div>
 
   <br><br>
