@@ -792,6 +792,34 @@ font[size="2"] * {
 }
 </style>
 
+
+
+
+/* Light mode only: bump font weight universally */
+body:not(.dark) {
+  font-weight: 700; /* up from 500 */
+}
+
+body:not(.dark) :is(p, li, td, th, blockquote, label, input, button, a, span, code, pre, pre code, pre code span) {
+  font-weight: 700;
+}
+
+/* Keep headings and site title at their own hierarchy */
+body:not(.dark) :is(h1, h2, h3, h4, h5, h6, .post-title, .post-link) {
+  font-weight: 900;
+}
+
+body:not(.dark) .site-title,
+body:not(.dark) .site-title:link,
+body:not(.dark) .site-title:visited,
+body:not(.dark) .site-title:hover,
+body:not(.dark) .site-title:active,
+body:not(.dark) .site-title:focus {
+  font-weight: 500 !important;
+}
+
+
+
   
 
   
