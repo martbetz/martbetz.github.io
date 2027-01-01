@@ -327,11 +327,12 @@ td {
     }
 
 @media screen and (max-width: 750px) {
+  /* Solid, non-transparent exact equivalent of rgba(128, 128, 128, 0.03) blended over page background */
   body:not(.dark) .site-nav {
-    background-color: rgba(128, 128, 128, 0.03) !important;
+    background-color: #E5E5D5 !important;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger {
-    background-color: rgba(128, 128, 128, 0.03) !important;
+    background-color: #E5E5D5 !important;
     border-radius: 0 0 10px 10px;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
@@ -342,10 +343,10 @@ td {
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
     color: #333333 !important;
   }
-  /* Also style the menu icon / toggle button itself in light mode */
+  /* Both menu button and menu background use the exact same solid, non-transparent color */
   body:not(.dark) .site-nav .menu-icon,
   body:not(.dark) .site-nav label[for="nav-trigger"] {
-    background-color: rgba(128, 128, 128, 0.03) !important;
+    background-color: #E5E5D5 !important;
   }
 }
 
