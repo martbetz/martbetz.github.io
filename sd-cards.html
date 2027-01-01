@@ -85,27 +85,12 @@ body_class: sd-card-reference-page
     line-height: 1.35;
   }
 
-  /* Badge colors matching your styling */
-  .badge-v {
-    font-weight: 700;
-    color: #B000B0;
-  }
-  body.dark .badge-v {
-    color: #F55FFF;
-  }
-  .badge-u {
-    font-weight: 700;
-    color: #008B8B;
-  }
-  body.dark .badge-u {
-    color: #00CCCC;
-  }
+  /* Monochromatic badges (color removed) */
+  .badge-v,
+  .badge-u,
   .badge-c {
     font-weight: 700;
-    color: #937500;
-  }
-  body.dark .badge-c {
-    color: #ECC33E;
+    color: inherit;
   }
 
   /* Note section with border only */
@@ -175,7 +160,7 @@ body_class: sd-card-reference-page
     <small style="display: block; margin-top: 8px; font-size: 0.78em; color: #666; line-height: 1.35;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
   </div>
 
-  <br>
+  <hr>
 
   <!-- 1. Capacity & File System Standards -->
   <h3><u>1. Capacity Standards & File Systems</u></h3>
@@ -258,7 +243,7 @@ body_class: sd-card-reference-page
     </tbody>
   </table>
 
-  <br>
+  <hr>
 
   <!-- 2. Bus Interface & Pinout Specifications -->
   <h3><u>2. Electrical Bus Interface & Signaling</u></h3>
@@ -375,7 +360,7 @@ body_class: sd-card-reference-page
     <strong>UHS-I "Overclocking":</strong> Consumer cards claiming "Up to 170–200 MB/s" read speeds use out-of-spec clock frequencies supported <em>only</em> by specific USB readers from that brand. Inside cameras, they operate at standard UHS-I SDR104 limits (~95–100 MB/s practical).
   </div>
 
-  <br>
+  <hr>
 
   <!-- 3. Speed Class Ratings -->
   <h3><u>3. Speed Class Ratings & Guaranteed Minimum Writes</u></h3>
@@ -488,7 +473,7 @@ body_class: sd-card-reference-page
     </tbody>
   </table>
 
-  <br>
+  <hr>
 
   <!-- 4. Video Bitrate vs. Card Requirement Calculator -->
   <h3><u>4. Camera Bitrate (Mbps) to SD Card (MB/s) Reference</u></h3>
@@ -588,7 +573,7 @@ body_class: sd-card-reference-page
     </tbody>
   </table>
 
-  <br>
+  <hr>
 
   <!-- 5. NAND Type & Flash Endurance -->
   <h3><u>5. Flash NAND Cell Architecture & Endurance</u></h3>
@@ -674,7 +659,5 @@ body_class: sd-card-reference-page
       </tr>
     </tbody>
   </table>
-
-  <hr>
 
 </div>
