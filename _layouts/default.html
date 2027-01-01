@@ -7,7 +7,7 @@
 
 
 /* Inline code: heavy IBM Plex Mono, no background */
-:not(pre) > code {
+body:not(.colour-test-page) :not(pre) > code {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.9em;
   font-weight: 700;
@@ -16,21 +16,21 @@
   padding: 0;
   border: 0;
 }
-body.dark :not(pre) > code {
+body.dark:not(.colour-test-page) :not(pre) > code {
   color: #ECC33E !important;
 }
 
 /* Code blocks: very bold, transparent background, left rule only */
-pre,
-pre code,
-pre code span {
+body:not(.colour-test-page) pre,
+body:not(.colour-test-page) pre code,
+body:not(.colour-test-page) pre code span {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.88em;
   font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
   line-height: 1.45;
   background: transparent !important;
 }
-pre {
+body:not(.colour-test-page) pre {
   margin: 1em 0;
   padding: 0.25em 0 0.25em 14px;
   border: 0;
@@ -39,9 +39,9 @@ pre {
   color: var(--text-colour);
   overflow-x: auto;
 }
-body.dark pre,
-body.dark pre code,
-body.dark pre code span {
+body.dark:not(.colour-test-page) pre,
+body.dark:not(.colour-test-page) pre code,
+body.dark:not(.colour-test-page) pre code span {
   color: #F2F2F2 !important;
 }
 
@@ -198,7 +198,7 @@ body.dark pre code span {
 </style>
   
 </head>
-<body>
+<body class="{{ page.body_class }}">
   <script>
     if (localStorage.getItem('theme') !== 'light') {
       document.body.classList.add('dark');
@@ -281,13 +281,13 @@ body.dark pre code span {
 
 
 /* Keep code and pre compact inside table cells */
-table :not(pre) > code {
+body:not(.colour-test-page) table :not(pre) > code {
   font-size: 0.85em;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-table pre {
+body:not(.colour-test-page) table pre {
   margin: 0.25em 0;
   padding: 0.15em 0 0.15em 10px;
   border-left-width: 2px;
@@ -439,9 +439,9 @@ td {
     tr, table, thead, tbody, tfoot, th, td {
       color: var(--text-colour);
     }
-    body.dark code,
-    body.dark pre,
-    body.dark pre code {
+    body.dark:not(.colour-test-page) code,
+    body.dark:not(.colour-test-page) pre,
+    body.dark:not(.colour-test-page) pre code {
       color: #333333 !important;
     }
     body.dark .site-nav .page-link,
@@ -844,12 +844,12 @@ font[size="2"] * {
 
   <style>
     /* Light mode only: #937500 for inline code and code blocks */
-    body:not(.dark) :not(pre) > code {
+    body:not(.dark):not(.colour-test-page) :not(pre) > code {
       color: #937500 !important;
     }
-    body:not(.dark) pre,
-    body:not(.dark) pre code,
-    body:not(.dark) pre code span {
+    body:not(.dark):not(.colour-test-page) pre,
+    body:not(.dark):not(.colour-test-page) pre code,
+    body:not(.dark):not(.colour-test-page) pre code span {
       color: #937500 !important;
     }
   </style>
