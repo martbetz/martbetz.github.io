@@ -777,54 +777,7 @@ body.dark :not(pre) > code {
   color: #ECC33E !important;
 }
 
-/* Code blocks: very bold, transparent background, left rule only */
-pre,
-pre code,
-pre code span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.86em;
-  font-weight: 700;
-  line-height: 1.4;
-  background: transparent !important;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-pre {
-  margin: 1em 0;
-  padding: 0.25em 0 0.25em 14px;
-  border: 0;
-  border-left: 3px solid var(--table-border-colour);
-  border-radius: 0;
-  color: var(--text-colour);
-  overflow-x: auto;
-  min-width: 0;
-}
-body.dark pre,
-body.dark pre code,
-body.dark pre code span {
-  color: #F2F2F2 !important;
-}
 
-/* Scope code/pre sizing cleanly inside tables without distorting columns */
-table :is(code, pre) {
-  max-width: 100%;
-  box-sizing: border-box;
-}
-table :not(pre) > code {
-  font-size: 0.84em;
-  line-height: 1.25;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-table pre {
-  margin: 0.25em 0;
-  padding: 0.15em 0 0.15em 10px;
-  border-left-width: 2px;
-  font-size: 0.8em;
-  line-height: 1.3;
-}
-
-</style>
 
   
 </body>
