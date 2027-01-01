@@ -792,9 +792,17 @@ font[size="2"] * {
 }
 </style>
 
-
-
-
+  <style>
+    /* Light mode only: #937500 for inline code and code blocks */
+    body:not(.dark) :not(pre) > code {
+      color: #937500 !important;
+    }
+    body:not(.dark) pre,
+    body:not(.dark) pre code,
+    body:not(.dark) pre code span {
+      color: #937500 !important;
+    }
+  </style>
 
   
 
