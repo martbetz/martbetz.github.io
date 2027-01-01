@@ -4,6 +4,48 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
+
+
+/* Inline code: plain monospace, no background pill */
+:not(pre) > code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  background: transparent !important;
+  color: var(--link-hover-colour);
+  padding: 0;
+  border: 0;
+}
+body.dark :not(pre) > code {
+  color: #ECC33E !important;
+}
+
+/* Code blocks: transparent surface, left rule only */
+pre,
+pre code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88em;
+  line-height: 1.45;
+  background: transparent !important;
+}
+pre {
+  margin: 1em 0;
+  padding: 0.25em 0 0.25em 14px;
+  border: 0;
+  border-left: 2px solid var(--table-border-colour);
+  border-radius: 0;
+  color: var(--text-colour);
+  overflow-x: auto;
+}
+body.dark pre,
+body.dark pre code {
+  color: #E6E6E6 !important;
+  border-left-color: rgba(242, 242, 242, 0.45);
+}
+
+
+
+
+    
     /* AF: responsive fluid scaling for body text (headings keep their own line-height) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
