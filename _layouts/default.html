@@ -327,13 +327,15 @@ td {
     }
 
 @media screen and (max-width: 750px) {
-  /* Solid, non-transparent exact equivalent of rgba(128, 128, 128, 0.03) blended over page background */
+  /* Site nav container with preserved rounded corners and overflow clipping */
   body:not(.dark) .site-nav {
     background-color: #E5E5D5 !important;
+    border-radius: 5px !important;
+    overflow: hidden !important;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger {
     background-color: #E5E5D5 !important;
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 5px 5px !important;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link:link,
@@ -343,10 +345,11 @@ td {
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
     color: #333333 !important;
   }
-  /* Both menu button and menu background use the exact same solid, non-transparent color */
+  /* Both button components share the exact background and follow the rounded container */
   body:not(.dark) .site-nav .menu-icon,
   body:not(.dark) .site-nav label[for="nav-trigger"] {
     background-color: #E5E5D5 !important;
+    border-radius: inherit !important;
   }
 }
 
