@@ -295,6 +295,26 @@ body.dark pre code span {
       /* Blockquote text colour (Light mode) */
       --blockquote-text-colour: #555555;
     }
+
+@media screen and (max-width: 750px) {
+  body:not(.dark) .site-nav {
+    background-color: #F2F2F2 !important;
+  }
+  body:not(.dark) .site-nav input:checked ~ .trigger {
+    background-color: #F2F2F2 !important;
+    border-radius: 0 0 10px 10px;
+  }
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:link,
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:visited,
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:hover,
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:active,
+  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
+    color: #333333 !important;
+  }
+}
+
+    
     body {
       margin: 0;
       padding: 0px;
