@@ -5,12 +5,15 @@ body_class: sd-card-reference-page
 ---
 
 <head>
-<meta name="robots" content="noindex, nofollow, noimageindex, noarchive, nocache, nosnippet">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noimageindex, noarchive, nocache, nosnippet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <style>
-  .ref-container {
+  .content-hub {
+    max-width: 1032px;
+    margin: 0 auto;
+    padding: 0 4px;
     font-family: 'Lato', sans-serif;
     color: var(--text-colour);
     line-height: 1.35;
@@ -18,39 +21,71 @@ body_class: sd-card-reference-page
     width: 100%;
   }
 
-  .tech-table {
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 500px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    margin: 1.5rem auto 0;
+  }
+
+  .content-card {
     width: 100%;
-    border-collapse: collapse;
-    margin: 1.2em 0;
-    font-size: 0.9em;
-    background: transparent !important;
-    line-height: 1.35;
-  }
-
-  .tech-table th {
-    background: transparent !important;
-    font-weight: 700;
-    border: 1px solid var(--table-border-colour);
-    padding: 10px 12px;
+    max-width: 500px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     text-align: left;
-    font-size: 0.88em;
+    padding: 16px 18px;
+    border: 1px solid var(--table-border-colour, #888888);
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.03);
+    min-width: 0;
     line-height: 1.35;
   }
 
-  .tech-table td {
-    background: transparent !important;
-    border: 1px solid var(--table-border-colour);
-    padding: 9px 12px;
-    vertical-align: top;
-    font-size: 0.88em;
+  .content-card h3 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--table-border-colour, #888888);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-colour);
+  }
+
+  /* Card Item Rows with No Outer/Inner Box Line Shading */
+  .card-item {
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    font-size: 0.88rem;
     line-height: 1.35;
   }
 
-  .tech-table tr {
-    background: transparent !important;
+  .card-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
   }
 
-  /* Badge colors */
+  .card-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-colour);
+    opacity: 0.7;
+    margin-bottom: 2px;
+  }
+
+  .card-value {
+    display: block;
+    color: var(--text-colour);
+    line-height: 1.35;
+  }
+
+  /* Badge colors matching your styling */
   .badge-v {
     font-weight: 700;
     color: #B000B0;
@@ -73,83 +108,58 @@ body_class: sd-card-reference-page
     color: #ECC33E;
   }
 
-  /* Note section without shading */
+  /* Note section with border only */
   .highlight-note {
     background: transparent !important;
     color: var(--text-colour);
-    border: 1px solid var(--table-border-colour);
-    padding: 12px 14px;
-    margin: 1.2em 0;
-    border-radius: 6px;
+    border: 1px solid var(--table-border-colour, #888888);
+    padding: 14px 16px;
+    margin: 1.5rem 0;
+    border-radius: 8px;
     font-size: 0.9em;
     line-height: 1.35;
   }
 
-  /* Responsive Mobile Layout (No Outer Borders, No Boxes) */
-  @media screen and (max-width: 600px) {
-    font[size="4"] {
-      font-size: 0.95em !important;
-      line-height: 1.35 !important;
-    }
-    h3 {
-      font-size: 1.1em !important;
-      margin-top: 1.3em !important;
-      margin-bottom: 0.4em !important;
-    }
-    
-    .tech-table, 
-    .tech-table thead, 
-    .tech-table tbody, 
-    .tech-table th, 
-    .tech-table td, 
-    .tech-table tr {
-      display: block;
-      width: 100% !important;
-      box-sizing: border-box;
-      background: transparent !important;
-    }
+  /* Desktop Table Fallback (Min-width 681px) */
+  .desktop-table-view {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: 0.88rem;
+  }
 
-    .tech-table thead {
-      display: none;
-    }
+  .desktop-table-view th {
+    font-weight: 700;
+    border: 1px solid var(--table-border-colour, #888888);
+    padding: 10px 12px;
+    text-align: left;
+  }
 
-    /* Individual item card groups: borderless, spaced with a simple bottom rule */
-    .tech-table tr {
-      border: none !important;
-      border-bottom: 1px solid var(--table-border-colour) !important;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-    }
+  .desktop-table-view td {
+    border: 1px solid var(--table-border-colour, #888888);
+    padding: 9px 12px;
+    vertical-align: top;
+  }
 
-    .tech-table tr:last-child {
-      border-bottom: none !important;
-      margin-bottom: 0;
-      padding-bottom: 0;
+  @media (max-width: 680px) {
+    .content-grid {
+      grid-template-columns: minmax(0, 500px);
+      gap: 16px;
     }
-
-    .tech-table td {
-      border: none !important;
-      padding: 4px 0;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 10px;
-      align-items: baseline;
-      line-height: 1.35;
+    .desktop-table-view {
+      display: none !important;
     }
+  }
 
-    .tech-table td::before {
-      content: attr(data-label);
-      font-weight: 700;
-      color: var(--text-colour);
-      opacity: 0.7;
-      font-size: 0.76em;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+  @media (min-width: 681px) {
+    .content-card-mobile-only {
+      display: none !important;
     }
   }
 </style>
 
-<div class="ref-container">
+<div class="content-hub">
 
   <p style="margin-top: -0px">
     <font size="4">
@@ -159,9 +169,9 @@ body_class: sd-card-reference-page
 
   <hr>
 
-  <!-- Infographic Graphic Display -->
+  <!-- Infographic Graphic -->
   <div style="text-align: center; margin: 20px auto; max-width: 100%; box-sizing: border-box;">
-    <img src="UH5qUfyEl7QRpWJD.jpg" alt="SD Card Technical Specification Reference Infographic" style="display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; border: 1px solid var(--table-border-colour); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <img src="UH5qUfyEl7QRpWJD.jpg" alt="SD Card Technical Specification Reference Infographic" style="display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; border: 1px solid var(--table-border-colour, #888888); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
     <small style="display: block; margin-top: 8px; font-size: 0.78em; color: #666; line-height: 1.35;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
   </div>
 
@@ -169,7 +179,44 @@ body_class: sd-card-reference-page
 
   <!-- 1. Capacity & File System Standards -->
   <h3><u>1. Capacity Standards & File Systems</u></h3>
-  <table class="tech-table">
+
+  <!-- Mobile Card View -->
+  <div class="content-grid content-card-mobile-only">
+    <div class="content-card">
+      <h3>SD (Legacy)</h3>
+      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">≤ 2 GB</span></div>
+      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">FAT16</span></div>
+      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Byte (Legacy)</span></div>
+      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Cards &gt;2GB violate pure SD 1.1 spec.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>SDHC</h3>
+      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">2 GB – 32 GB</span></div>
+      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">FAT32</span></div>
+      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (32-bit)</span></div>
+      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Strict 4 GB maximum single-file limit.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>SDXC</h3>
+      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">32 GB – 2 TB</span></div>
+      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">exFAT</span></div>
+      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (32-bit)</span></div>
+      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Requires exFAT support in-camera.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>SDUC</h3>
+      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">2 TB – 128 TB</span></div>
+      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">exFAT</span></div>
+      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (38-bit)</span></div>
+      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Requires SDUC host hardware.</span></div>
+    </div>
+  </div>
+
+  <!-- Desktop Table View -->
+  <table class="desktop-table-view">
     <thead>
       <tr>
         <th style="width: 18%;">Standard</th>
@@ -181,32 +228,32 @@ body_class: sd-card-reference-page
     </thead>
     <tbody>
       <tr>
-        <td data-label="Standard"><strong>SD</strong></td>
-        <td data-label="Capacity">≤ 2 GB</td>
-        <td data-label="Default FS">FAT16</td>
-        <td data-label="Addressing">Byte (Legacy)</td>
-        <td data-label="Caveat">Cards &gt;2GB violate pure SD 1.1 spec.</td>
+        <td><strong>SD</strong></td>
+        <td>≤ 2 GB</td>
+        <td>FAT16</td>
+        <td>Byte (Legacy)</td>
+        <td>Cards &gt;2GB violate pure SD 1.1 spec.</td>
       </tr>
       <tr>
-        <td data-label="Standard"><strong>SDHC</strong></td>
-        <td data-label="Capacity">2 GB – 32 GB</td>
-        <td data-label="Default FS">FAT32</td>
-        <td data-label="Addressing">Block (32-bit)</td>
-        <td data-label="Caveat">Strict 4 GB maximum single-file limit.</td>
+        <td><strong>SDHC</strong></td>
+        <td>2 GB – 32 GB</td>
+        <td>FAT32</td>
+        <td>Block (32-bit)</td>
+        <td>Strict 4 GB maximum single-file limit.</td>
       </tr>
       <tr>
-        <td data-label="Standard"><strong>SDXC</strong></td>
-        <td data-label="Capacity">32 GB – 2 TB</td>
-        <td data-label="Default FS">exFAT</td>
-        <td data-label="Addressing">Block (32-bit)</td>
-        <td data-label="Caveat">Requires exFAT support in-camera.</td>
+        <td><strong>SDXC</strong></td>
+        <td>32 GB – 2 TB</td>
+        <td>exFAT</td>
+        <td>Block (32-bit)</td>
+        <td>Requires exFAT support in-camera.</td>
       </tr>
       <tr>
-        <td data-label="Standard"><strong>SDUC</strong></td>
-        <td data-label="Capacity">2 TB – 128 TB</td>
-        <td data-label="Default FS">exFAT</td>
-        <td data-label="Addressing">Block (38-bit)</td>
-        <td data-label="Caveat">Requires SDUC host hardware.</td>
+        <td><strong>SDUC</strong></td>
+        <td>2 TB – 128 TB</td>
+        <td>exFAT</td>
+        <td>Block (38-bit)</td>
+        <td>Requires SDUC host hardware.</td>
       </tr>
     </tbody>
   </table>
@@ -215,7 +262,60 @@ body_class: sd-card-reference-page
 
   <!-- 2. Bus Interface & Pinout Specifications -->
   <h3><u>2. Electrical Bus Interface & Signaling</u></h3>
-  <table class="tech-table">
+
+  <!-- Mobile Card View -->
+  <div class="content-grid content-card-mobile-only">
+    <div class="content-card">
+      <h3>Default Speed</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">25 MHz</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">3.3 V</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">12.5 MB/s</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>High Speed</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">50 MHz</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">3.3 V</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">25 MB/s</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>UHS-I (SDR104)</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">208 MHz</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">1.8 V / 3.3 V</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">104 MB/s</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>UHS-II (HD312)</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">52 MHz × 2</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">0.4 V (LVDS)</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">312 MB/s (Half) / 156 MB/s (Full)</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>UHS-III</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">Full Duplex</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">0.4 V (LVDS)</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">624 MB/s</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>SD Express</h3>
+      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
+      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">PCIe Gen 3/4</span></div>
+      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">NVMe standard</span></div>
+      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">985 – 3938 MB/s</span></div>
+    </div>
+  </div>
+
+  <!-- Desktop Table View -->
+  <table class="desktop-table-view">
     <thead>
       <tr>
         <th style="width: 25%;">Bus Mode</th>
@@ -227,46 +327,46 @@ body_class: sd-card-reference-page
     </thead>
     <tbody>
       <tr>
-        <td data-label="Bus Mode"><strong>Default Speed</strong></td>
-        <td data-label="Pins">9 Pins</td>
-        <td data-label="Max Clock">25 MHz</td>
-        <td data-label="Voltage">3.3 V</td>
-        <td data-label="Bus Speed">12.5 MB/s</td>
+        <td><strong>Default Speed</strong></td>
+        <td>9 Pins</td>
+        <td>25 MHz</td>
+        <td>3.3 V</td>
+        <td>12.5 MB/s</td>
       </tr>
       <tr>
-        <td data-label="Bus Mode"><strong>High Speed</strong></td>
-        <td data-label="Pins">9 Pins</td>
-        <td data-label="Max Clock">50 MHz</td>
-        <td data-label="Voltage">3.3 V</td>
-        <td data-label="Bus Speed">25 MB/s</td>
+        <td><strong>High Speed</strong></td>
+        <td>9 Pins</td>
+        <td>50 MHz</td>
+        <td>3.3 V</td>
+        <td>25 MB/s</td>
       </tr>
       <tr>
-        <td data-label="Bus Mode"><strong>UHS-I (SDR104)</strong></td>
-        <td data-label="Pins">9 Pins</td>
-        <td data-label="Max Clock">208 MHz</td>
-        <td data-label="Voltage">1.8 V / 3.3 V</td>
-        <td data-label="Bus Speed">104 MB/s</td>
+        <td><strong>UHS-I (SDR104)</strong></td>
+        <td>9 Pins</td>
+        <td>208 MHz</td>
+        <td>1.8 V / 3.3 V</td>
+        <td>104 MB/s</td>
       </tr>
       <tr>
-        <td data-label="Bus Mode"><strong>UHS-II (HD312)</strong></td>
-        <td data-label="Pins">17 Pins</td>
-        <td data-label="Max Clock">52 MHz × 2</td>
-        <td data-label="Voltage">0.4 V (LVDS)</td>
-        <td data-label="Bus Speed">312 MB/s (Half) / 156 MB/s (Full)</td>
+        <td><strong>UHS-II (HD312)</strong></td>
+        <td>17 Pins</td>
+        <td>52 MHz × 2</td>
+        <td>0.4 V (LVDS)</td>
+        <td>312 MB/s (Half) / 156 MB/s (Full)</td>
       </tr>
       <tr>
-        <td data-label="Bus Mode"><strong>UHS-III</strong></td>
-        <td data-label="Pins">17 Pins</td>
-        <td data-label="Max Clock">Full Duplex</td>
-        <td data-label="Voltage">0.4 V (LVDS)</td>
-        <td data-label="Bus Speed">624 MB/s</td>
+        <td><strong>UHS-III</strong></td>
+        <td>17 Pins</td>
+        <td>Full Duplex</td>
+        <td>0.4 V (LVDS)</td>
+        <td>624 MB/s</td>
       </tr>
       <tr>
-        <td data-label="Bus Mode"><strong>SD Express</strong></td>
-        <td data-label="Pins">17 Pins</td>
-        <td data-label="Max Clock">PCIe Gen 3/4</td>
-        <td data-label="Voltage">NVMe std</td>
-        <td data-label="Bus Speed">985 – 3938 MB/s</td>
+        <td><strong>SD Express</strong></td>
+        <td>17 Pins</td>
+        <td>PCIe Gen 3/4</td>
+        <td>NVMe std</td>
+        <td>985 – 3938 MB/s</td>
       </tr>
     </tbody>
   </table>
@@ -279,7 +379,61 @@ body_class: sd-card-reference-page
 
   <!-- 3. Speed Class Ratings -->
   <h3><u>3. Speed Class Ratings & Guaranteed Minimum Writes</u></h3>
-  <table class="tech-table">
+
+  <!-- Mobile Card View -->
+  <div class="content-grid content-card-mobile-only">
+    <div class="content-card">
+      <h3><span class="badge-v">Video Speed Class V90</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V90</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>90 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">8K, 4K ALL-Intra, ProRes 422, uncompressed burst</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-v">Video Speed Class V60</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V60</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>60 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">4K 60p/120p, 6K, high-bitrate LongGOP / All-I</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-v">Video Speed Class V30</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V30</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>30 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Standard 4K 24p/30p, high-FPS photography</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-u">UHS Speed Class U3</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">U3</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>30 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Identical baseline to V30 standard</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-v">Video Speed Class V10</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V10</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Full HD 1080p, basic 4K recording</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-u">UHS Speed Class U1</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">U1</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Identical baseline to V10 / Class 10</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="badge-c">Legacy Speed Class 10</span></h3>
+      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">C10</span></div>
+      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
+      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Standard Full HD 1080p video</span></div>
+    </div>
+  </div>
+
+  <!-- Desktop Table View -->
+  <table class="desktop-table-view">
     <thead>
       <tr>
         <th style="width: 25%;">Class Designation</th>
@@ -290,46 +444,46 @@ body_class: sd-card-reference-page
     </thead>
     <tbody>
       <tr>
-        <td data-label="Class"><span class="badge-v">Video V90</span></td>
-        <td data-label="Symbol">V90</td>
-        <td data-label="Min Write"><strong>90 MB/s</strong></td>
-        <td data-label="Use Case">8K, 4K ALL-Intra, ProRes 422, uncompressed burst</td>
+        <td><span class="badge-v">Video V90</span></td>
+        <td>V90</td>
+        <td><strong>90 MB/s</strong></td>
+        <td>8K, 4K ALL-Intra, ProRes 422, uncompressed burst</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-v">Video V60</span></td>
-        <td data-label="Symbol">V60</td>
-        <td data-label="Min Write"><strong>60 MB/s</strong></td>
-        <td data-label="Use Case">4K 60p/120p, 6K, high-bitrate LongGOP / All-I</td>
+        <td><span class="badge-v">Video V60</span></td>
+        <td>V60</td>
+        <td><strong>60 MB/s</strong></td>
+        <td>4K 60p/120p, 6K, high-bitrate LongGOP / All-I</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-v">Video V30</span></td>
-        <td data-label="Symbol">V30</td>
-        <td data-label="Min Write"><strong>30 MB/s</strong></td>
-        <td data-label="Use Case">Standard 4K 24p/30p, high-FPS photography</td>
+        <td><span class="badge-v">Video V30</span></td>
+        <td>V30</td>
+        <td><strong>30 MB/s</strong></td>
+        <td>Standard 4K 24p/30p, high-FPS photography</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-u">UHS U3</span></td>
-        <td data-label="Symbol">U3</td>
-        <td data-label="Min Write"><strong>30 MB/s</strong></td>
-        <td data-label="Use Case">Identical baseline to V30 standard</td>
+        <td><span class="badge-u">UHS U3</span></td>
+        <td>U3</td>
+        <td><strong>30 MB/s</strong></td>
+        <td>Identical baseline to V30 standard</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-v">Video V10</span></td>
-        <td data-label="Symbol">V10</td>
-        <td data-label="Min Write"><strong>10 MB/s</strong></td>
-        <td data-label="Use Case">Full HD 1080p, basic 4K recording</td>
+        <td><span class="badge-v">Video V10</span></td>
+        <td>V10</td>
+        <td><strong>10 MB/s</strong></td>
+        <td>Full HD 1080p, basic 4K recording</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-u">UHS U1</span></td>
-        <td data-label="Symbol">U1</td>
-        <td data-label="Min Write"><strong>10 MB/s</strong></td>
-        <td data-label="Use Case">Identical baseline to V10 / Class 10</td>
+        <td><span class="badge-u">UHS U1</span></td>
+        <td>U1</td>
+        <td><strong>10 MB/s</strong></td>
+        <td>Identical baseline to V10 / Class 10</td>
       </tr>
       <tr>
-        <td data-label="Class"><span class="badge-c">Legacy Class 10</span></td>
-        <td data-label="Symbol">C10</td>
-        <td data-label="Min Write"><strong>10 MB/s</strong></td>
-        <td data-label="Use Case">Standard Full HD 1080p video</td>
+        <td><span class="badge-c">Legacy Class 10</span></td>
+        <td>C10</td>
+        <td><strong>10 MB/s</strong></td>
+        <td>Standard Full HD 1080p video</td>
       </tr>
     </tbody>
   </table>
@@ -338,7 +492,54 @@ body_class: sd-card-reference-page
 
   <!-- 4. Video Bitrate vs. Card Requirement Calculator -->
   <h3><u>4. Camera Bitrate (Mbps) to SD Card (MB/s) Reference</u></h3>
-  <table class="tech-table">
+
+  <!-- Mobile Card View -->
+  <div class="content-grid content-card-mobile-only">
+    <div class="content-card">
+      <h3>50 Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">6.25 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~7.5 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>100 Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">12.5 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~15.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>200 Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">25.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~30.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>400 Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">50.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~60.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V60</span> (V30 will abort)</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>600 Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">75.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~90.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V90</span></span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>720+ Mbps</h3>
+      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">90.0+ MB/s</span></div>
+      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~108.0 MB/s</span></div>
+      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V90</span> (Marginal; CFexpress preferred)</span></div>
+    </div>
+  </div>
+
+  <!-- Desktop Table View -->
+  <table class="desktop-table-view">
     <thead>
       <tr>
         <th style="width: 22%;">Camera Bitrate</th>
@@ -349,40 +550,40 @@ body_class: sd-card-reference-page
     </thead>
     <tbody>
       <tr>
-        <td data-label="Bitrate"><strong>50 Mbps</strong></td>
-        <td data-label="Data Rate">6.25 MB/s</td>
-        <td data-label="Req. Write">~7.5 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></td>
+        <td><strong>50 Mbps</strong></td>
+        <td>6.25 MB/s</td>
+        <td>~7.5 MB/s</td>
+        <td><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></td>
       </tr>
       <tr>
-        <td data-label="Bitrate"><strong>100 Mbps</strong></td>
-        <td data-label="Data Rate">12.5 MB/s</td>
-        <td data-label="Req. Write">~15.0 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
+        <td><strong>100 Mbps</strong></td>
+        <td>12.5 MB/s</td>
+        <td>~15.0 MB/s</td>
+        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
       </tr>
       <tr>
-        <td data-label="Bitrate"><strong>200 Mbps</strong></td>
-        <td data-label="Data Rate">25.0 MB/s</td>
-        <td data-label="Req. Write">~30.0 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
+        <td><strong>200 Mbps</strong></td>
+        <td>25.0 MB/s</td>
+        <td>~30.0 MB/s</td>
+        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
       </tr>
       <tr>
-        <td data-label="Bitrate"><strong>400 Mbps</strong></td>
-        <td data-label="Data Rate">50.0 MB/s</td>
-        <td data-label="Req. Write">~60.0 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V60</span> (V30 will abort)</td>
+        <td><strong>400 Mbps</strong></td>
+        <td>50.0 MB/s</td>
+        <td>~60.0 MB/s</td>
+        <td><span class="badge-v">V60</span> (V30 will abort)</td>
       </tr>
       <tr>
-        <td data-label="Bitrate"><strong>600 Mbps</strong></td>
-        <td data-label="Data Rate">75.0 MB/s</td>
-        <td data-label="Req. Write">~90.0 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V90</span></td>
+        <td><strong>600 Mbps</strong></td>
+        <td>75.0 MB/s</td>
+        <td>~90.0 MB/s</td>
+        <td><span class="badge-v">V90</span></td>
       </tr>
       <tr>
-        <td data-label="Bitrate"><strong>720+ Mbps</strong></td>
-        <td data-label="Data Rate">90.0+ MB/s</td>
-        <td data-label="Req. Write">~108.0 MB/s</td>
-        <td data-label="Min Class"><span class="badge-v">V90</span> (Marginal; CFexpress preferred)</td>
+        <td><strong>720+ Mbps</strong></td>
+        <td>90.0+ MB/s</td>
+        <td>~108.0 MB/s</td>
+        <td><span class="badge-v">V90</span> (Marginal; CFexpress preferred)</td>
       </tr>
     </tbody>
   </table>
@@ -391,7 +592,47 @@ body_class: sd-card-reference-page
 
   <!-- 5. NAND Type & Flash Endurance -->
   <h3><u>5. Flash NAND Cell Architecture & Endurance</u></h3>
-  <table class="tech-table">
+
+  <!-- Mobile Card View -->
+  <div class="content-grid content-card-mobile-only">
+    <div class="content-card">
+      <h3>SLC</h3>
+      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">1 bit</span></div>
+      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~50k – 100k</span></div>
+      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Extreme cost. Industrial/military cards only.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>pSLC</h3>
+      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">1 bit (emulated)</span></div>
+      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~20k – 30k</span></div>
+      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">TLC run at 1-bit. Continuous sustained write. V90 cards.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>MLC</h3>
+      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">2 bits</span></div>
+      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~3k – 10k</span></div>
+      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Consistent performance. High-end video & dashcams.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>TLC</h3>
+      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">3 bits</span></div>
+      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~1.5k – 3k</span></div>
+      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Standard consumer SD cards. Uses SLC write caches.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>QLC</h3>
+      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">4 bits</span></div>
+      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~500 – 1k</span></div>
+      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Budget cards. Drops speed heavily when cache fills.</span></div>
+    </div>
+  </div>
+
+  <!-- Desktop Table View -->
+  <table class="desktop-table-view">
     <thead>
       <tr>
         <th style="width: 20%;">NAND Type</th>
@@ -402,34 +643,34 @@ body_class: sd-card-reference-page
     </thead>
     <tbody>
       <tr>
-        <td data-label="NAND Type"><strong>SLC</strong></td>
-        <td data-label="Bits/Cell">1 bit</td>
-        <td data-label="Endurance">~50k – 100k</td>
-        <td data-label="Characteristics">Extreme cost. Industrial/military cards only.</td>
+        <td><strong>SLC</strong></td>
+        <td>1 bit</td>
+        <td>~50k – 100k</td>
+        <td>Extreme cost. Industrial/military cards only.</td>
       </tr>
       <tr>
-        <td data-label="NAND Type"><strong>pSLC</strong></td>
-        <td data-label="Bits/Cell">1 bit (emulated)</td>
-        <td data-label="Endurance">~20k – 30k</td>
-        <td data-label="Characteristics">TLC run at 1-bit. Continuous sustained write. V90 cards.</td>
+        <td><strong>pSLC</strong></td>
+        <td>1 bit (emulated)</td>
+        <td>~20k – 30k</td>
+        <td>TLC run at 1-bit. Continuous sustained write. V90 cards.</td>
       </tr>
       <tr>
-        <td data-label="NAND Type"><strong>MLC</strong></td>
-        <td data-label="Bits/Cell">2 bits</td>
-        <td data-label="Endurance">~3k – 10k</td>
-        <td data-label="Characteristics">Consistent performance. High-end video & dashcams.</td>
+        <td><strong>MLC</strong></td>
+        <td>2 bits</td>
+        <td>~3k – 10k</td>
+        <td>Consistent performance. High-end video & dashcams.</td>
       </tr>
       <tr>
-        <td data-label="NAND Type"><strong>TLC</strong></td>
-        <td data-label="Bits/Cell">3 bits</td>
-        <td data-label="Endurance">~1.5k – 3k</td>
-        <td data-label="Characteristics">Standard consumer SD cards. Uses SLC write caches.</td>
+        <td><strong>TLC</strong></td>
+        <td>3 bits</td>
+        <td>~1.5k – 3k</td>
+        <td>Standard consumer SD cards. Uses SLC write caches.</td>
       </tr>
       <tr>
-        <td data-label="NAND Type"><strong>QLC</strong></td>
-        <td data-label="Bits/Cell">4 bits</td>
-        <td data-label="Endurance">~500 – 1k</td>
-        <td data-label="Characteristics">Budget cards. Drops speed heavily when cache fills.</td>
+        <td><strong>QLC</strong></td>
+        <td>4 bits</td>
+        <td>~500 – 1k</td>
+        <td>Budget cards. Drops speed heavily when cache fills.</td>
       </tr>
     </tbody>
   </table>
