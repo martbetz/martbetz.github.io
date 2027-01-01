@@ -85,7 +85,7 @@ body_class: sd-card-reference-page
     line-height: 1.35;
   }
 
-  /* Mobile Responsive Transformation without Shading, Boxes, or Lines */
+  /* Responsive Cards on Mobile (No outer group container box, no line separators, individual item card boxes preserved) */
   @media screen and (max-width: 600px) {
     font[size="4"] {
       font-size: 0.95em !important;
@@ -113,10 +113,12 @@ body_class: sd-card-reference-page
       display: none;
     }
 
+    /* Individual item cards */
     .tech-table tr {
-      border: none !important;
-      margin-bottom: 20px;
-      padding: 0;
+      border: 1px solid var(--table-border-colour) !important;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
     }
 
     .tech-table td {
