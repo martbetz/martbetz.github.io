@@ -15,7 +15,10 @@ body_class: colour-test-page
     align-items: center;
     gap: 8px;
     margin: 20px auto 0 auto;
-    width: 260px;
+    width: 258px;
+    padding: 16px 24px;
+    border: 2px solid #CCCCCC;
+    box-sizing: border-box;
     text-align: left;
   }
   .swatch-row {
@@ -59,7 +62,7 @@ body_class: colour-test-page
 
   <h3 style="text-align:center;margin-top:50px;margin-bottom:30px;"><u>Page Colours</u></h3>
 
-  <div style="width:210px;margin:0 auto;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;box-sizing:border-box;">
     <b>This combination provides a <strong>warm off-white (cream) background</strong> with <strong>near-black (charcoal) text</strong>, rather than the harsher combination of pure white and pure black.</b>
   </div>
 
@@ -81,7 +84,7 @@ body_class: colour-test-page
 
   <!-- Hyperlink Colours -->
 
-  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;box-sizing:border-box;">
     <b>Unvisited links are dark
     <span style="color:#B000B0;">magenta</span>,
     hovered-over links are dark
