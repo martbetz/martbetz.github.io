@@ -188,15 +188,15 @@ layout: page
   }
 </style>
 
-<div>
-  <p>
-  <center>
-    <img style="padding-top: 10px; width:400px;" src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/menu.png" alt="menu">
-  </center>
-  </p>
+<div style="width: 100%; padding-top: 25px !important; text-align: center; box-sizing: border-box;">
+  <img
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/menu.png"
+    alt="Actions"
+    style="display: block; width: 500px; max-width: 100%; height: auto; margin: 0 auto; padding: 0; float: none; box-sizing: border-box;"
+  >
 </div>
 
-<br>
+ 
 
 <!--
 <img src="https://github.com/martbetz/martbetz.github.io/blob/main/_includes/custom/Dt.png?raw=true" alt="Centred Image" class="center-block"  style="max-width: 300px; width: 100%; height: auto; margin-left: auto; margin-right: auto"> -->
@@ -204,7 +204,7 @@ layout: page
 <font size="4">
 <div align="left">
 
-<p style="margin-top: -30px;">
+<p style="margin-top: 40px !important;">
 Here’s a list of my custom ‘right-click’ desktop actions that I use with Qterminal and PCManFM-qt as part of the LXQt desktop (I’ve also noted any required dependencies). All action files should be made executable and copied to the following location:</p>
 </div>
 </font>
