@@ -27,7 +27,7 @@ body_class: colour-test-page
   .swatch-box {
     width: 24px;
     height: 24px;
-    flex: 0 0 32px;
+    flex: 0 0 24px;
     border: 1px solid var(--table-border-colour);
     box-sizing: border-box;
   }
@@ -39,7 +39,7 @@ body_class: colour-test-page
     font-weight: 600;
   }
   .swatch-desc {
-    margin-left: 8px;
+    margin-left: 12px;
   }
 </style>
 
