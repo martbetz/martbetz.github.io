@@ -13,24 +13,6 @@ layout: page
 
 <hr style="background-color: #ccc">
 
-
-## macOS ##
-
-
-### Issue: ###
-
-<ul>
-<li>the keyboard shortcut <kbd>CONTROL</kbd> + <kbd>SHIFT</kbd> + <kbd>EJECT</kbd> (put displays to sleep) is no longer available as the keyboard has no <kbd>EJECT</kbd> key
-h\ HD</code></li>
-</ul>
-
-<ul>
-<li>further info is available via the <a href="https://ss64.com/osx/diskutil.html">macOS diskutil reference guide</a> at <a href="s64.com">s64.com</a>
-</li>
-</ul>
-
----
-
 ## [RansomWhere?](https://objective-see.org/products/ransomwhere.html) ##
 
 ### Issue: ###
