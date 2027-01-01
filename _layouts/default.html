@@ -328,10 +328,10 @@ td {
 
 @media screen and (max-width: 750px) {
   body:not(.dark) .site-nav {
-    background-color: #E8E8D8 !important;
+    background-color: rgba(128, 128, 128, 0.03) !important;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger {
-    background-color: #E8E8D8 !important;
+    background-color: rgba(128, 128, 128, 0.03) !important;
     border-radius: 0 0 10px 10px;
   }
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
@@ -342,7 +342,7 @@ td {
   body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
     color: #333333 !important;
   }
-  /* Set light mode mobile menu toggle button background, keeping border & text as they currently are */
+  /* Also style the menu icon / toggle button itself in light mode */
   body:not(.dark) .site-nav .menu-icon,
   body:not(.dark) .site-nav label[for="nav-trigger"] {
     background-color: rgba(128, 128, 128, 0.03) !important;
