@@ -1,11 +1,24 @@
 ---
 title: Test Page
 layout: page
+body_class: colour-test-page
 ---
 
 <head>
 <meta name="robots" content="noindex, nofollow, noimageindex, noarchive, nocache, nosnippet">
 </head>
+
+<style>
+  body.colour-test-page table code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border: 0;
+  }
+</style>
 
 <p style="margin-top: -0px">
   <font size="4">
