@@ -13,7 +13,7 @@ body_class: sd-card-reference-page
   .ref-container {
     font-family: 'Lato', sans-serif;
     color: var(--text-colour);
-    line-height: 1.45;
+    line-height: 1.35;
     box-sizing: border-box;
     width: 100%;
   }
@@ -24,6 +24,7 @@ body_class: sd-card-reference-page
     margin: 1.2em 0;
     font-size: 0.9em;
     background: transparent !important;
+    line-height: 1.35;
   }
 
   .tech-table th {
@@ -33,6 +34,7 @@ body_class: sd-card-reference-page
     padding: 10px 12px;
     text-align: left;
     font-size: 0.88em;
+    line-height: 1.35;
   }
 
   .tech-table td {
@@ -41,6 +43,7 @@ body_class: sd-card-reference-page
     padding: 9px 12px;
     vertical-align: top;
     font-size: 0.88em;
+    line-height: 1.35;
   }
 
   .tech-table tr {
@@ -79,9 +82,10 @@ body_class: sd-card-reference-page
     margin: 1.2em 0;
     border-radius: 6px;
     font-size: 0.9em;
+    line-height: 1.35;
   }
 
-  /* Mobile Responsive Transformation without Shading */
+  /* Mobile Responsive Transformation without Shading, Boxes, or Lines */
   @media screen and (max-width: 600px) {
     font[size="4"] {
       font-size: 0.95em !important;
@@ -110,24 +114,19 @@ body_class: sd-card-reference-page
     }
 
     .tech-table tr {
-      border: 1px solid var(--table-border-colour);
-      border-radius: 6px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
+      border: none !important;
+      margin-bottom: 20px;
+      padding: 0;
     }
 
     .tech-table td {
       border: none !important;
-      padding: 6px 0;
+      padding: 4px 0;
       display: grid;
       grid-template-columns: 105px 1fr;
       gap: 10px;
       align-items: baseline;
-      border-bottom: 1px solid var(--table-border-colour) !important;
-    }
-
-    .tech-table td:last-child {
-      border-bottom: none !important;
+      line-height: 1.35;
     }
 
     .tech-table td::before {
@@ -155,7 +154,7 @@ body_class: sd-card-reference-page
   <!-- Infographic Graphic Display -->
   <div style="text-align: center; margin: 20px auto; max-width: 100%; box-sizing: border-box;">
     <img src="UH5qUfyEl7QRpWJD.jpg" alt="SD Card Technical Specification Reference Infographic" style="display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; border: 1px solid var(--table-border-colour); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-    <small style="display: block; margin-top: 8px; font-size: 0.78em; color: #666;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
+    <small style="display: block; margin-top: 8px; font-size: 0.78em; color: #666; line-height: 1.35;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
   </div>
 
   <br>
