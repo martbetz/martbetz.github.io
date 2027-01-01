@@ -725,10 +725,10 @@ td {
       function updateDial(isDark) {
         if (isDark) {
           document.body.classList.add('dark');
-          dial.style.transform = 'rotate(0deg)';
+          dial.style.transform = 'rotate(30deg)';
         } else {
           document.body.classList.remove('dark');
-          dial.style.transform = 'rotate(-60deg)';
+          dial.style.transform = 'rotate(-30deg)';
         }
       }
       const darkMode = localStorage.getItem('theme') !== 'light';
