@@ -25,7 +25,7 @@ body_class: colour-test-page
     width: 100%;
   }
   .swatch-box {
-    width: 32px;
+    width: 24px;
     height: 24px;
     flex: 0 0 32px;
     border: 1px solid var(--table-border-colour);
