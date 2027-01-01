@@ -762,14 +762,32 @@ body.dark :not(pre) > code {
 }
 
 /* Code blocks: very bold, transparent background, left rule only */
+/* Inline code: heavy IBM Plex Mono, no background */
+:not(pre) > code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88em;
+  font-weight: 700;
+  background: transparent !important;
+  color: var(--link-hover-colour);
+  padding: 0;
+  border: 0;
+  overflow-wrap: break-word;
+}
+body.dark :not(pre) > code {
+  color: #ECC33E !important;
+}
+
+/* Code blocks: very bold, transparent background, left rule only */
 pre,
 pre code,
 pre code span {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.88em;
-  font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
-  line-height: 1.45;
+  font-size: 0.86em;
+  font-weight: 700;
+  line-height: 1.4;
   background: transparent !important;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 pre {
   margin: 1em 0;
@@ -779,12 +797,33 @@ pre {
   border-radius: 0;
   color: var(--text-colour);
   overflow-x: auto;
+  min-width: 0;
 }
 body.dark pre,
 body.dark pre code,
 body.dark pre code span {
   color: #F2F2F2 !important;
 }
+
+/* Scope code/pre sizing cleanly inside tables without distorting columns */
+table :is(code, pre) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+table :not(pre) > code {
+  font-size: 0.84em;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+table pre {
+  margin: 0.25em 0;
+  padding: 0.15em 0 0.15em 10px;
+  border-left-width: 2px;
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+
 </style>
 
   
