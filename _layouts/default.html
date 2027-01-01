@@ -278,7 +278,37 @@ body.dark pre code span {
     tbody tr:nth-child(even) {
       background: transparent !important;
     }
+
+
+/* Keep code and pre compact inside table cells */
+table :not(pre) > code {
+  font-size: 0.85em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+table pre {
+  margin: 0.25em 0;
+  padding: 0.15em 0 0.15em 10px;
+  border-left-width: 2px;
+  font-size: 0.82em;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+th,
+td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+    
   </style>
+
+
+
+
+  
   <!-- Theme Toggle & Controls Styles -->
   <style>
     :root {
