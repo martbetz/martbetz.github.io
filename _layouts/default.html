@@ -4,51 +4,45 @@
   {%- include head.html -%}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap">
   <style>
+    /* Inline code: heavy IBM Plex Mono, no background */
+    :not(pre) > code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9em;
+      font-weight: 700;
+      background: transparent !important;
+      color: var(--link-hover-colour);
+      padding: 0;
+      border: 0;
+    }
+    body.dark :not(pre) > code {
+      color: #ECC33E !important;
+    }
 
+    /* Code blocks: very bold, transparent background, left rule only */
+    pre,
+    pre code,
+    pre code span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88em;
+      font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
+      line-height: 1.45;
+      background: transparent !important;
+    }
+    pre {
+      margin: 1em 0;
+      padding: 0.25em 0 0.25em 14px;
+      border: 0;
+      border-left: 3px solid var(--table-border-colour);
+      border-radius: 0;
+      color: var(--text-colour);
+      overflow-x: auto;
+    }
+    body.dark pre,
+    body.dark pre code,
+    body.dark pre code span {
+      color: #F2F2F2 !important;
+    }
 
-/* Inline code: heavy IBM Plex Mono, no background */
-:not(pre) > code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.9em;
-  font-weight: 700;
-  background: transparent !important;
-  color: var(--link-hover-colour);
-  padding: 0;
-  border: 0;
-}
-body.dark :not(pre) > code {
-  color: #ECC33E !important;
-}
-
-/* Code blocks: very bold, transparent background, left rule only */
-pre,
-pre code,
-pre code span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.88em;
-  font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
-  line-height: 1.45;
-  background: transparent !important;
-}
-pre {
-  margin: 1em 0;
-  padding: 0.25em 0 0.25em 14px;
-  border: 0;
-  border-left: 3px solid var(--table-border-colour);
-  border-radius: 0;
-  color: var(--text-colour);
-  overflow-x: auto;
-}
-body.dark pre,
-body.dark pre code,
-body.dark pre code span {
-  color: #F2F2F2 !important;
-}
-
-
-
-
-    
     /* AF: responsive fluid scaling for body text (headings keep their own line-height) */
     body.af-scale .page-content {
       font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.18rem);
@@ -187,128 +181,16 @@ body.dark pre code span {
   </style>
 
   <style>
-  /* Disable Lato ligatures globally, while preserving the monospace nav override */
-  html,
-  body,
-  body :not(.site-nav):not(.site-nav *) {
-    font-variant-ligatures: none !important;
-    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
-    -webkit-font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
-  }
-</style>
-  
-</head>
-<body>
-  <script>
-    if (localStorage.getItem('theme') !== 'light') {
-      document.body.classList.add('dark');
-    }
-    var savedMode = localStorage.getItem('imageMode') || 'af';
-    document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
-  </script>
-  {%- include header.html -%}
-  <main class="page-content" aria-label="Content">
-    <div class="wrapper">
-      <hr style="margin-top: -30px; background-color: #ccc">
-      <!-- <hr style="margin-top: -30px;"> -->
-      {{ content }}
-      &nbsp;
-      <hr style="margin-top: -20px; background-color: #ccc">
-      <!-- <hr style="margin-top: -20px;"> -->
-    </div>
-  </main>
-  {%- include footer.html -%}
-  <!-- <script src="https://unpkg.com/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js"></script> -->
-  <script src="/assets/vanilla-back-to-top.min.js"></script>
-  <script>addBackToTop({
-    innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>',
-    diameter: 36,
-    backgroundColor: '#FFCC40',
-    textColor: '#484848',
-    showWhenScrollTopIs: 3000, // px
-    cornerOffset: 20, // px
-  })</script>
-  <style>
-    /* Standardise space between paragraphs for font size 2 only */
-    p:has(font[size="2"]),
-    font[size="2"]:has(p) {
-      margin-top: 0 !important;
-      margin-bottom: 10px !important;
-    }
-    /* Force all blockquote text, links, and citations to stay strictly identical in size */
-    blockquote p,
-    blockquote cite,
-    blockquote a {
-      font-size: 1em !important;
-    }
-    /* Forcefully indent all quote blocks and add a 15px right border */
-    blockquote,
-    .page-content blockquote {
-      margin: 0.5em 0 0.5em 15px !important;
-      padding-left: 15px !important;
-      padding-right: 15px !important;
+    /* Disable Lato ligatures globally, while preserving the monospace nav override */
+    html,
+    body,
+    body :not(.site-nav):not(.site-nav *) {
+      font-variant-ligatures: none !important;
+      font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
+      -webkit-font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
     }
   </style>
-  <style>
-    /* Subtle scale-up for Lato */
-    h4 {
-      font-size: 1.05em;
-    }
-    font[size="4"] {
-      font-size: 1.05em;
-    }
-  </style>
-  <style>
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1em 0;
-      color: var(--text-colour);
-    }
-    th,
-    td {
-      border: 1px solid var(--table-border-colour);
-      padding: 8px 12px;
-      text-align: left;
-      vertical-align: top;
-      color: var(--text-colour);
-    }
-    tbody tr:nth-child(odd),
-    tbody tr:nth-child(even) {
-      background: transparent !important;
-    }
 
-
-/* Keep code and pre compact inside table cells */
-table :not(pre) > code {
-  font-size: 0.85em;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-table pre {
-  margin: 0.25em 0;
-  padding: 0.15em 0 0.15em 10px;
-  border-left-width: 2px;
-  font-size: 0.82em;
-  line-height: 1.3;
-  max-width: 100%;
-}
-
-th,
-td {
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-    
-  </style>
-
-
-
-
-  
   <!-- Theme Toggle & Controls Styles -->
   <style>
     :root {
@@ -326,28 +208,27 @@ td {
       --blockquote-text-colour: #555555;
     }
 
-@media screen and (max-width: 750px) {
-  body:not(.dark) .site-nav {
-    background-color: #F2F2F2 !important;
-  }
-  body:not(.dark) .site-nav input:checked ~ .trigger {
-    background-color: #F2F2F2 !important;
-    border-radius: 0 0 10px 10px;
-  }
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:link,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:visited,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:hover,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:active,
-  body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
-    color: #333333 !important;
-  }
-}
+    @media screen and (max-width: 750px) {
+      body:not(.dark) .site-nav {
+        background-color: #F2F2F2 !important;
+      }
+      body:not(.dark) .site-nav input:checked ~ .trigger {
+        background-color: #F2F2F2 !important;
+        border-radius: 0 0 10px 10px;
+      }
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link,
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link:link,
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link:visited,
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link:hover,
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link:active,
+      body:not(.dark) .site-nav input:checked ~ .trigger .page-link:focus {
+        color: #333333 !important;
+      }
+    }
 
-    
     body {
       margin: 0;
-      padding: 0px;
+      padding: 0;
       background: var(--bg-colour);
       color: var(--text-colour);
       font-family: 'Lato', sans-serif;
@@ -397,10 +278,6 @@ td {
       --pre-bg: #252525;
       --pre-border: #666666;
     }
-    body {
-      background: var(--bg-colour);
-      color: var(--text-colour);
-    }
     blockquote,
     blockquote p {
       color: var(--blockquote-text-colour);
@@ -418,9 +295,23 @@ td {
       background: var(--header-footer-bg);
       border-top-color: var(--header-footer-border);
     }
+
+    /* Consolidated responsive table rules */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1em 0;
+    }
+    .table-wrap > table {
+      margin: 0;
+    }
     table {
       width: 100%;
+      max-width: 100%;
       border-collapse: collapse;
+      table-layout: fixed;
       margin: 1em 0;
       color: var(--text-colour);
     }
@@ -431,19 +322,31 @@ td {
       text-align: left;
       vertical-align: top;
       color: var(--text-colour);
+      overflow-wrap: anywhere;
+      word-break: normal;
+      box-sizing: border-box;
+    }
+    thead th {
+      background: var(--table-header-bg);
     }
     tbody tr:nth-child(odd),
     tbody tr:nth-child(even) {
       background: transparent !important;
     }
-    tr, table, thead, tbody, tfoot, th, td {
-      color: var(--text-colour);
+    table :not(pre) > code {
+      font-size: 0.85em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
-    body.dark code,
-    body.dark pre,
-    body.dark pre code {
-      color: #333333 !important;
+    table pre {
+      margin: 0.25em 0;
+      padding: 0.15em 0 0.15em 10px;
+      border-left-width: 2px;
+      font-size: 0.82em;
+      line-height: 1.3;
+      max-width: 100%;
     }
+
     body.dark .site-nav .page-link,
     body.dark .site-nav .page-link:link,
     body.dark .site-nav .page-link:visited,
@@ -470,6 +373,7 @@ td {
       }
     }
   </style>
+
   <!-- Camera Controls & Dials Styles -->
   <style>
     .camera-controls {
@@ -662,6 +566,120 @@ td {
     .camera-icon line { stroke: #222; stroke-width: 6; stroke-linecap: round; }
     .camera-icon polygon { fill: #222; }
   </style>
+
+  <style>
+    .site-header { margin-left: 0; margin-right: 0; border-top: 0 !important; }
+    .site-footer { margin-left: 0; margin-right: 0; }
+    .site-header .wrapper { padding-left: 10px; }
+    .site-nav { margin-right: 2px; }
+    html { background: transparent; }
+    body { max-width: none; margin: 0; background: var(--bg-colour); }
+    @media screen and (min-width: 1140px) {
+      html { background: #555555; }
+      body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
+      .site-header, .page-content, .site-footer { background: var(--bg-colour); }
+    }
+    @media screen and (min-width: 1000px) {
+      .wrapper { padding-left: 40px; padding-right: 40px; }
+      .site-header { margin-top: 20px; }
+      .site-header .wrapper, .page-content .wrapper, .site-footer .wrapper { padding-left: 40px; padding-right: 40px; }
+    }
+    @media screen and (max-width: 750px) {
+      .site-nav input:checked ~ .trigger { padding-left: 5px !important; }
+      .site-nav input:checked ~ .trigger .page-link,
+      .site-nav .trigger .page-link,
+      .site-nav .page-link { padding-left: 4px !important; margin-left: 0 !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    .site-nav,
+    .site-nav input:checked ~ .trigger,
+    .site-nav input:checked ~ .trigger .page-link,
+    .site-nav .trigger .page-link,
+    .site-nav .page-link {
+      font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em;
+    }
+    /* AF hero bottom-gap lock: keep space between image and "to Obsessive Observation" flat */
+    body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container),
+    body.af-scale .page-content .wrapper .gif-container {
+      margin-bottom: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
+    body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    @media screen and (min-width: 600px) {
+      body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) .jpeg-title,
+      body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) p[style*="line-height: 1.7em"],
+      body.af-scale .page-content .wrapper .gif-container + p[style*="line-height: 1.7em"] {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+    /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
+    .post-content > p {
+      margin-bottom: 1.8em !important;
+    }
+    .post-content > p:first-of-type {
+      margin-top: 2em !important;
+    }
+    /* Font size 2 line-height */
+    font[size="2"],
+    font[size="2"] * {
+      line-height: 1.2em !important;
+    }
+    /* Light mode only: #937500 for inline code and code blocks */
+    body:not(.dark) :not(pre) > code {
+      color: #937500 !important;
+    }
+    body:not(.dark) pre,
+    body:not(.dark) pre code,
+    body:not(.dark) pre code span {
+      color: #937500 !important;
+    }
+    /* Standardise space between paragraphs for font size 2 only */
+    p:has(font[size="2"]),
+    font[size="2"]:has(p) {
+      margin-top: 0 !important;
+      margin-bottom: 10px !important;
+    }
+    /* Force all blockquote text, links, and citations to stay strictly identical in size */
+    blockquote p,
+    blockquote cite,
+    blockquote a {
+      font-size: 1em !important;
+    }
+    /* Forcefully indent all quote blocks and add a 15px right border */
+    blockquote,
+    .page-content blockquote {
+      margin: 0.5em 0 0.5em 15px !important;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+    }
+    /* Subtle scale-up for Lato */
+    h4 {
+      font-size: 1.05em;
+    }
+    font[size="4"] {
+      font-size: 1.05em;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('theme') !== 'light') {
+      document.body.classList.add('dark');
+    }
+    var savedMode = localStorage.getItem('imageMode') || 'af';
+    document.body.classList.add(savedMode === 'mf' ? 'mf-original' : 'af-scale');
+  </script>
+  {%- include header.html -%}
+
   <!-- Controls Group Markup -->
   <div class="camera-controls">
     <div class="dial-wrapper" id="themeToggle" title="Theme Toggle">
@@ -708,7 +726,27 @@ td {
       </div>
     </a>
   </div>
+
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper">
+      <hr style="margin-top: -30px; background-color: #ccc">
+      {{ content }}
+      &nbsp;
+      <hr style="margin-top: -20px; background-color: #ccc">
+    </div>
+  </main>
+  {%- include footer.html -%}
+
   <!-- Scripts -->
+  <script src="/assets/vanilla-back-to-top.min.js"></script>
+  <script>addBackToTop({
+    innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>',
+    diameter: 36,
+    backgroundColor: '#FFCC40',
+    textColor: '#484848',
+    showWhenScrollTopIs: 3000, // px
+    cornerOffset: 20, // px
+  })</script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const toggle = document.getElementById('themeToggle');
@@ -751,111 +789,17 @@ td {
       });
     });
   </script>
-  <style>
-    .site-header { margin-left: 0; margin-right: 0; border-top: 0 !important; }
-    .site-footer { margin-left: 0; margin-right: 0; }
-    .site-header .wrapper { padding-left: 10px; }
-    .site-nav { margin-right: 2px; }
-  </style>
-  <style>
-    html { background: transparent; }
-    body { max-width: none; margin: 0; background: var(--bg-colour); }
-    @media screen and (min-width: 1140px) {
-      html { background: #555555; }
-      body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
-      .site-header, .page-content, .site-footer { background: var(--bg-colour); }
-    }
-  </style>
-  <style>
-    @media screen and (min-width: 1000px) {
-      .wrapper { padding-left: 40px; padding-right: 40px; }
-      .site-header { margin-top: 20px; }
-      .site-header .wrapper, .page-content .wrapper, .site-footer .wrapper { padding-left: 40px; padding-right: 40px; }
-    }
-  </style>
-  <style>
-    @media screen and (max-width: 750px) {
-      .site-nav input:checked ~ .trigger { padding-left: 5px !important; }
-      .site-nav input:checked ~ .trigger .page-link,
-      .site-nav .trigger .page-link,
-      .site-nav .page-link { padding-left: 4px !important; margin-left: 0 !important; }
-    }
-  </style>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
-  <style>
-    .site-nav,
-    .site-nav input:checked ~ .trigger,
-    .site-nav input:checked ~ .trigger .page-link,
-    .site-nav .trigger .page-link,
-    .site-nav .page-link {
-      font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.02em;
-    }
-  </style>
-  <style>
-    /* AF hero bottom-gap lock: keep space between image and "to Obsessive Observation" flat */
-    body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container),
-    body.af-scale .page-content .wrapper .gif-container {
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
-    }
-    body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p),
-    body.af-scale .page-content .wrapper .gif-container + :is(center, div, p, span) {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    @media screen and (min-width: 600px) {
-      body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) .jpeg-title,
-      body.af-scale .page-content .wrapper :is(center, div, p):has(.gif-container) + :is(center, div, p) p[style*="line-height: 1.7em"],
-      body.af-scale .page-content .wrapper .gif-container + p[style*="line-height: 1.7em"] {
-        margin-top: 0 !important;
-        padding-top: 0 !important;
-      }
-    }
-    html { background: transparent; }
-    body { max-width: none; margin: 0; background: var(--bg-colour); }
-    @media screen and (min-width: 1140px) {
-      html { background: #555555; }
-      body { max-width: 1000px; margin: 40px auto; background: var(--bg-colour); }
-    }
-  </style>
-  
-  <style>
-  /* Body paragraphs in posts/pages only (excludes home, headings, dates, tags, quotes, hero) */
-  .post-content > p {
-    /* margin-bottom: 1.80em !important; */
-    margin-bottom: 1.8em !important;
-  }
-
-  .post-content > p:first-of-type {
-    /* margin-top: 2em !important; */
-    margin-top: 2em !important;
-  }
-</style>
-
-<style>
-  /* Font size 2 line-height */
-font[size="2"],
-font[size="2"] * {
-  line-height: 1.2em !important;
-}
-</style>
-
-  <style>
-    /* Light mode only: #937500 for inline code and code blocks */
-    body:not(.dark) :not(pre) > code {
-      color: #937500 !important;
-    }
-    body:not(.dark) pre,
-    body:not(.dark) pre code,
-    body:not(.dark) pre code span {
-      color: #937500 !important;
-    }
-  </style>
-
-  
-
-  
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.post-content table, .page-content table').forEach(function (tbl) {
+        if (tbl.parentElement && !tbl.parentElement.classList.contains('table-wrap')) {
+          var wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
