@@ -6,10 +6,11 @@
   <style>
 
 
-/* Inline code: plain monospace, no background pill */
+/* Inline code: heavy IBM Plex Mono, no background */
 :not(pre) > code {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.9em;
+  font-weight: 700;
   background: transparent !important;
   color: var(--link-hover-colour);
   padding: 0;
@@ -19,11 +20,13 @@ body.dark :not(pre) > code {
   color: #ECC33E !important;
 }
 
-/* Code blocks: transparent surface, left rule only */
+/* Code blocks: very bold, transparent background, left rule only */
 pre,
-pre code {
+pre code,
+pre code span {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.88em;
+  font-weight: 700; /* 700 = true loaded weight; bump to 800/900 if you add weights to the URL */
   line-height: 1.45;
   background: transparent !important;
 }
@@ -31,15 +34,15 @@ pre {
   margin: 1em 0;
   padding: 0.25em 0 0.25em 14px;
   border: 0;
-  border-left: 2px solid var(--table-border-colour);
+  border-left: 3px solid var(--table-border-colour);
   border-radius: 0;
   color: var(--text-colour);
   overflow-x: auto;
 }
 body.dark pre,
-body.dark pre code {
-  color: #E6E6E6 !important;
-  border-left-color: rgba(242, 242, 242, 0.45);
+body.dark pre code,
+body.dark pre code span {
+  color: #F2F2F2 !important;
 }
 
 
