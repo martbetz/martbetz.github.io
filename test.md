@@ -39,7 +39,7 @@ body_class: colour-test-page
     font-weight: 600;
   }
   .swatch-desc {
-    margin-left: 12px;
+    margin-left: 8px;
   }
 </style>
 
