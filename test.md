@@ -89,7 +89,7 @@ body_class: colour-test-page
     <span style="color:#B000B0;">magenta</span>,
     hovered-over links are dark
     <span style="color:#008B8B;">cyan</span>,
-    and code text is dark
+    and inline/block code is dark
     <span style="color:#937500;">yellow</span>.</b>
   </div>
 
@@ -102,12 +102,12 @@ body_class: colour-test-page
       <span class="swatch-label"><span class="swatch-hex">#B000B0</span><span class="swatch-desc">(magenta)</span></span>
     </div>
     <div class="swatch-row">
-      <span class="swatch-box" style="background:#937500;"></span>
-      <span class="swatch-label"><span class="swatch-hex">#937500</span><span class="swatch-desc">(yellow)</span></span>
-    </div>
-    <div class="swatch-row">
       <span class="swatch-box" style="background:#008B8B;"></span>
       <span class="swatch-label"><span class="swatch-hex">#008B8B</span><span class="swatch-desc">(cyan)</span></span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#937500;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#937500</span><span class="swatch-desc">(yellow)</span></span>
     </div>
   </div>
 
