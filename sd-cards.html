@@ -1,0 +1,366 @@
+---
+title: SD Card Technical Specification Reference
+layout: page
+body_class: sd-card-reference-page
+---
+
+<head>
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive, nocache, nosnippet">
+</head>
+
+<style>
+  .ref-container {
+    font-family: 'Lato', sans-serif;
+    color: var(--text-colour);
+    line-height: 1.45;
+  }
+  .tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.92em;
+  }
+  .tech-table th {
+    background-color: var(--table-header-bg, #D8D8C8);
+    font-weight: 700;
+    border: 1px solid var(--table-border-colour);
+    padding: 10px 12px;
+  }
+  .tech-table td {
+    border: 1px solid var(--table-border-colour);
+    padding: 9px 12px;
+    vertical-align: top;
+  }
+  .tech-table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  body.dark .tech-table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+  .badge-v {
+    font-weight: 700;
+    color: #B000B0;
+  }
+  body.dark .badge-v {
+    color: #F55FFF;
+  }
+  .badge-u {
+    font-weight: 700;
+    color: #008B8B;
+  }
+  body.dark .badge-u {
+    color: #00CCCC;
+  }
+  .badge-c {
+    font-weight: 700;
+    color: #937500;
+  }
+  body.dark .badge-c {
+    color: #ECC33E;
+  }
+  .highlight-note {
+    background-color: #E8E8D8;
+    color: #333333;
+    border: 1px solid #CCCCCC;
+    padding: 16px;
+    margin: 1.5em 0;
+    border-radius: 4px;
+    font-size: 0.95em;
+  }
+  body.dark .highlight-note {
+    background-color: #4A4A4A;
+    color: #F2F2F2;
+    border-color: #666666;
+  }
+</style>
+
+<div class="ref-container">
+
+  <p style="margin-top: -0px">
+    <font size="4">
+      A granular technical breakdown of SD memory card standards, electrical bus architectures, signaling voltage tolerances, pinouts, and real-world camera video bitrate requirements.
+    </font>
+  </p>
+
+  <hr>
+
+  <!-- Infographic Graphic Display -->
+  <div style="text-align: center; margin: 25px auto; max-width: 620px;">
+    <img src="UH5qUfyEl7QRpWJD.jpg" alt="SD Card Technical Specification Reference Infographic" style="width: 100%; height: auto; border: 1px solid var(--table-border-colour); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <small style="display: block; margin-top: 8px; color: #666;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
+  </div>
+
+  <br>
+
+  <!-- 1. Capacity & File System Standards -->
+  <h3><u>1. Capacity Standards & File Systems</u></h3>
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Standard</th>
+        <th>Capacity Range</th>
+        <th>Default File System</th>
+        <th>Address Bus / Limit</th>
+        <th>Key Practical Caveat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SD</strong></td>
+        <td>≤ 2 GB</td>
+        <td>FAT16</td>
+        <td>Byte Addressing</td>
+        <td>Legacy format. Cards >2GB violate pure SD 1.1 spec.</td>
+      </tr>
+      <tr>
+        <td><strong>SDHC</strong></td>
+        <td>2 GB – 32 GB</td>
+        <td>FAT32</td>
+        <td>Block Addressing (32-bit)</td>
+        <td>Strict 4 GB maximum single-file size limit (video splits).</td>
+      </tr>
+      <tr>
+        <td><strong>SDXC</strong></td>
+        <td>32 GB – 2 TB</td>
+        <td>exFAT</td>
+        <td>Block Addressing (32-bit)</td>
+        <td>Requires exFAT support in-camera. Standard for modern video.</td>
+      </tr>
+      <tr>
+        <td><strong>SDUC</strong></td>
+        <td>2 TB – 128 TB</td>
+        <td>exFAT</td>
+        <td>Block Addressing (38-bit)</td>
+        <td>SD 7.0 specification. Backwards compatible only with SDUC hosts.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <!-- 2. Bus Interface & Pinout Specifications -->
+  <h3><u>2. Electrical Bus Interface & Signaling</u></h3>
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Bus Mode</th>
+        <th>Pins</th>
+        <th>Max Clock</th>
+        <th>Signaling Voltage</th>
+        <th>Max Theoretical Bus Speed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Default Speed</strong></td>
+        <td>9 Pins (Row 1)</td>
+        <td>25 MHz</td>
+        <td>3.3 V</td>
+        <td>12.5 MB/s</td>
+      </tr>
+      <tr>
+        <td><strong>High Speed</strong></td>
+        <td>9 Pins (Row 1)</td>
+        <td>50 MHz</td>
+        <td>3.3 V</td>
+        <td>25 MB/s</td>
+      </tr>
+      <tr>
+        <td><strong>UHS-I (SDR104)</strong></td>
+        <td>9 Pins (Row 1)</td>
+        <td>208 MHz</td>
+        <td>1.8 V (Low voltage init)</td>
+        <td>104 MB/s</td>
+      </tr>
+      <tr>
+        <td><strong>UHS-II (HD312)</strong></td>
+        <td>17 Pins (Rows 1 + 2)</td>
+        <td>52 MHz × 2</td>
+        <td>0.4 V (LVDS differential)</td>
+        <td>312 MB/s (Half-Duplex) / 156 MB/s (Full)</td>
+      </tr>
+      <tr>
+        <td><strong>UHS-III</strong></td>
+        <td>17 Pins (Rows 1 + 2)</td>
+        <td>Full Duplex</td>
+        <td>0.4 V (LVDS)</td>
+        <td>624 MB/s</td>
+      </tr>
+      <tr>
+        <td><strong>SD Express</strong></td>
+        <td>17 Pins (PCIe NVMe)</td>
+        <td>Gen 3 ×1 / Gen 4 ×1</td>
+        <td>PCIe / NVMe standards</td>
+        <td>985 MB/s – 3938 MB/s (PCIe 4.0)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-note">
+    <strong>The UHS-I Overclocking Trap:</strong> Many consumer UHS-I cards claim "Up to 170–200 MB/s" read speeds. This is achieved via proprietary, out-of-spec clock frequencies (DDR200) supported <em>only</em> by specific USB readers from the card manufacturer. Inside cameras, these cards strictly drop back to standard UHS-I SDR104 limits (max ~95–100 MB/s practical).
+  </div>
+
+  <br>
+
+  <!-- 3. Speed Class Ratings -->
+  <h3><u>3. Speed Class Ratings & Guaranteed Minimum Writes</u></h3>
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Class Designation</th>
+        <th>Symbol On Card</th>
+        <th>Min Sustained Write</th>
+        <th>Primary Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-v">Video Speed Class V90</span></td>
+        <td>V90</td>
+        <td><strong>90 MB/s</strong> (720 Mbps)</td>
+        <td>8K Video, 4K high-bitrate ALL-Intra, ProRes 422, uncompressed bursts</td>
+      </tr>
+      <tr>
+        <td><span class="badge-v">Video Speed Class V60</span></td>
+        <td>V60</td>
+        <td><strong>60 MB/s</strong> (480 Mbps)</td>
+        <td>4K 60p/120p, 6K recording, high-bitrate LongGOP / All-I</td>
+      </tr>
+      <tr>
+        <td><span class="badge-v">Video Speed Class V30</span></td>
+        <td>V30</td>
+        <td><strong>30 MB/s</strong> (240 Mbps)</td>
+        <td>Standard 4K 24p/30p, high-FPS burst photography</td>
+      </tr>
+      <tr>
+        <td><span class="badge-u">UHS Speed Class U3</span></td>
+        <td>U3 (U-cup with 3)</td>
+        <td><strong>30 MB/s</strong> (240 Mbps)</td>
+        <td>Identical minimum speed standard to V30</td>
+      </tr>
+      <tr>
+        <td><span class="badge-v">Video Speed Class V10</span></td>
+        <td>V10</td>
+        <td><strong>10 MB/s</strong> (80 Mbps)</td>
+        <td>Full HD 1080p, basic 4K recording</td>
+      </tr>
+      <tr>
+        <td><span class="badge-u">UHS Speed Class U1</span></td>
+        <td>U1 (U-cup with 1)</td>
+        <td><strong>10 MB/s</strong> (80 Mbps)</td>
+        <td>Identical minimum speed standard to V10 / Class 10</td>
+      </tr>
+      <tr>
+        <td><span class="badge-c">Legacy Speed Class 10</span></td>
+        <td>C10 (Circle 10)</td>
+        <td><strong>10 MB/s</strong> (80 Mbps)</td>
+        <td>Legacy baseline for Full HD 1080p video</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <!-- 4. Video Bitrate vs. Card Requirement Calculator -->
+  <h3><u>4. Camera Bitrate (Mbps) to SD Card (MB/s) Reference</u></h3>
+  <p>Camera bitrates are published in <strong>Megabits per second (Mbps)</strong>, while cards are rated in <strong>Megabytes per second (MB/s)</strong>. Use this exact translation matrix (accounting for a 20% safe write overhead):</p>
+  
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Camera Bitrate (Mbps)</th>
+        <th>Raw Data Equivalent</th>
+        <th>Required Write with Overhead</th>
+        <th>Minimum Guaranteed SD Class</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>50 Mbps</strong></td>
+        <td>6.25 MB/s</td>
+        <td>~7.5 MB/s</td>
+        <td><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></td>
+      </tr>
+      <tr>
+        <td><strong>100 Mbps</strong></td>
+        <td>12.5 MB/s</td>
+        <td>~15.0 MB/s</td>
+        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span> (V10 too marginal)</td>
+      </tr>
+      <tr>
+        <td><strong>200 Mbps</strong></td>
+        <td>25.0 MB/s</td>
+        <td>~30.0 MB/s</td>
+        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
+      </tr>
+      <tr>
+        <td><strong>400 Mbps</strong></td>
+        <td>50.0 MB/s</td>
+        <td>~60.0 MB/s</td>
+        <td><span class="badge-v">V60</span> (U3 / V30 will cause write aborts)</td>
+      </tr>
+      <tr>
+        <td><strong>600 Mbps</strong></td>
+        <td>75.0 MB/s</td>
+        <td>~90.0 MB/s</td>
+        <td><span class="badge-v">V90</span></td>
+      </tr>
+      <tr>
+        <td><strong>720+ Mbps</strong></td>
+        <td>90.0+ MB/s</td>
+        <td>~108.0 MB/s</td>
+        <td><span class="badge-v">V90</span> (Requires CFexpress / SSD beyond 720M)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <!-- 5. NAND Type & Flash Endurance -->
+  <h3><u>5. Flash NAND Cell Architecture & Endurance</u></h3>
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Cell Technology</th>
+        <th>Bits per Cell</th>
+        <th>Write Cycles (P/E)</th>
+        <th>Characteristics & Application</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SLC</strong> (Single-Level Cell)</td>
+        <td>1 bit</td>
+        <td>~50,000 – 100,000</td>
+        <td>Ultra-endurance. Extreme cost. Used only in industrial/military cards.</td>
+      </tr>
+      <tr>
+        <td><strong>pSLC</strong> (Pseudo-SLC)</td>
+        <td>1 bit (emulated)</td>
+        <td>~20,000 – 30,000</td>
+        <td>TLC/MLC configured to 1 bit. High sustained write, no cache drop. Professional V90 cards.</td>
+      </tr>
+      <tr>
+        <td><strong>MLC</strong> (Multi-Level Cell)</td>
+        <td>2 bits</td>
+        <td>~3,000 – 10,000</td>
+        <td>Consistent performance. High-end video and rugged dashcam cards.</td>
+      </tr>
+      <tr>
+        <td><strong>TLC</strong> (Triple-Level Cell)</td>
+        <td>3 bits</td>
+        <td>~1,500 – 3,000</td>
+        <td>Most consumer SD cards. Relies on SLC write caches to hit peak bursts.</td>
+      </tr>
+      <tr>
+        <td><strong>QLC</strong> (Quad-Level Cell)</td>
+        <td>4 bits</td>
+        <td>~500 – 1,000</td>
+        <td>Budget/high capacity. Writes degrade heavily once SLC cache fills. Unsuitable for video.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+</div>
