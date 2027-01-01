@@ -85,7 +85,7 @@ body_class: sd-card-reference-page
     line-height: 1.35;
   }
 
-  /* Responsive Cards on Mobile (No outer group container box, no line separators, individual item card boxes preserved) */
+  /* Responsive Mobile Layout (No Outer Borders, No Boxes) */
   @media screen and (max-width: 600px) {
     font[size="4"] {
       font-size: 0.95em !important;
@@ -113,19 +113,25 @@ body_class: sd-card-reference-page
       display: none;
     }
 
-    /* Individual item cards */
+    /* Individual item card groups: borderless, spaced with a simple bottom rule */
     .tech-table tr {
-      border: 1px solid var(--table-border-colour) !important;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
+      border: none !important;
+      border-bottom: 1px solid var(--table-border-colour) !important;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+    }
+
+    .tech-table tr:last-child {
+      border-bottom: none !important;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
 
     .tech-table td {
       border: none !important;
       padding: 4px 0;
       display: grid;
-      grid-template-columns: 105px 1fr;
+      grid-template-columns: 110px 1fr;
       gap: 10px;
       align-items: baseline;
       line-height: 1.35;
