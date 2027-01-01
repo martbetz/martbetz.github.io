@@ -34,12 +34,12 @@ body_class: colour-test-page
   <table style="margin:0 auto;margin-top:20px;width:260px;">
     <tr>
       <td style="width:32px;height:24px;background:#E8E8D8;"></td>
-      <td><code>#E8E8D8</code></td>
+      <td>#E8E8D8</td>
       <td>cream</td>
     </tr>
     <tr>
       <td style="width:32px;height:24px;background:#333333;"></td>
-      <td><code>#333333</code></td>
+      <td>#333333</td>
       <td>charcoal</td>
     </tr>
   </table>
@@ -62,17 +62,17 @@ body_class: colour-test-page
   <table style="margin:20px auto 0 auto;width:260px;">
     <tr>
       <td style="background:#B000B0;width:32px;height:24px;"></td>
-      <td><code>#B000B0</code></td>
+      <td>#B000B0</td>
       <td>magenta</td>
     </tr>
     <tr>
       <td style="background:#937500;width:32px;height:24px;"></td>
-      <td><code>#937500</code></td>
+      <td>#937500</td>
       <td>yellow</td>
     </tr>
     <tr>
       <td style="background:#008B8B;width:32px;height:24px;"></td>
-      <td><code>#008B8B</code></td>
+      <td>#008B8B</td>
       <td>cyan</td>
     </tr>
   </table>
@@ -93,22 +93,22 @@ body_class: colour-test-page
   <table style="margin:0 auto;margin-top:20px;width:260px;">
     <tr>
       <td style="background:#00B0B0;width:32px;height:24px;"></td>
-      <td><code>#00B0B0</code></td>
+      <td>#00B0B0</td>
       <td>cyan</td>
     </tr>
     <tr>
       <td style="background:#CB00CB;width:32px;height:24px;"></td>
-      <td><code>#CB00CB</code></td>
+      <td>#CB00CB</td>
       <td>magenta</td>
     </tr>
     <tr>
       <td style="background:#ECC33E;width:32px;height:24px;"></td>
-      <td><code>#ECC33E</code></td>
+      <td>#ECC33E</td>
       <td>yellow</td>
     </tr>
     <tr>
       <td style="background:#595959;width:32px;height:24px;"></td>
-      <td><code>#595959</code></td>
+      <td>#595959</td>
       <td>grey</td>
     </tr>
   </table>
@@ -164,42 +164,42 @@ body_class: colour-test-page
   <table style="margin:20px auto 0 auto;width:260px;">
     <tr>
       <td style="background:#FF0000;width:32px;height:24px;"></td>
-      <td><code>#FF0000</code></td>
+      <td>#FF0000</td>
       <td>red</td>
     </tr>
     <tr>
       <td style="background:#00FF00;width:32px;height:24px;"></td>
-      <td><code>#00FF00</code></td>
+      <td>#00FF00</td>
       <td>green</td>
     </tr>
     <tr>
       <td style="background:#0000FF;width:32px;height:24px;"></td>
-      <td><code>#0000FF</code></td>
+      <td>#0000FF</td>
       <td>blue</td>
     </tr>
     <tr>
       <td style="background:#00FFFF;width:32px;height:24px;"></td>
-      <td><code>#00FFFF</code></td>
+      <td>#00FFFF</td>
       <td>cyan</td>
     </tr>
     <tr>
       <td style="background:#FF00FF;width:32px;height:24px;"></td>
-      <td><code>#FF00FF</code></td>
+      <td>#FF00FF</td>
       <td>magenta</td>
     </tr>
     <tr>
       <td style="background:#FFFF00;width:32px;height:24px;"></td>
-      <td><code>#FFFF00</code></td>
+      <td>#FFFF00</td>
       <td>yellow</td>
     </tr>
     <tr>
       <td style="background:#000000;width:32px;height:24px;"></td>
-      <td><code>#000000</code></td>
+      <td>#000000</td>
       <td>black</td>
     </tr>
     <tr>
       <td style="background:#FFFFFF;width:32px;height:24px;"></td>
-      <td><code>#FFFFFF</code></td>
+      <td>#FFFFFF</td>
       <td>white</td>
     </tr>
   </table>
