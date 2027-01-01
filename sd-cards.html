@@ -23,10 +23,11 @@ body_class: sd-card-reference-page
     border-collapse: collapse;
     margin: 1.2em 0;
     font-size: 0.9em;
+    background: transparent !important;
   }
 
   .tech-table th {
-    background-color: var(--table-header-bg, #D8D8C8);
+    background: transparent !important;
     font-weight: 700;
     border: 1px solid var(--table-border-colour);
     padding: 10px 12px;
@@ -35,18 +36,15 @@ body_class: sd-card-reference-page
   }
 
   .tech-table td {
+    background: transparent !important;
     border: 1px solid var(--table-border-colour);
     padding: 9px 12px;
     vertical-align: top;
     font-size: 0.88em;
   }
 
-  .tech-table tr:nth-child(even) {
-    background-color: rgba(0, 0, 0, 0.02);
-  }
-
-  body.dark .tech-table tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.02);
+  .tech-table tr {
+    background: transparent !important;
   }
 
   /* Badge colors */
@@ -72,23 +70,18 @@ body_class: sd-card-reference-page
     color: #ECC33E;
   }
 
-  /* Highlight notice */
+  /* Note section without shading */
   .highlight-note {
-    background-color: #E8E8D8;
-    color: #333333;
-    border: 1px solid #CCCCCC;
+    background: transparent !important;
+    color: var(--text-colour);
+    border: 1px solid var(--table-border-colour);
     padding: 12px 14px;
     margin: 1.2em 0;
     border-radius: 6px;
     font-size: 0.9em;
   }
-  body.dark .highlight-note {
-    background-color: #4A4A4A;
-    color: #F2F2F2;
-    border-color: #666666;
-  }
 
-  /* Mobile Responsive Transformation (No Swiping Required) */
+  /* Mobile Responsive Transformation without Shading */
   @media screen and (max-width: 600px) {
     font[size="4"] {
       font-size: 0.95em !important;
@@ -100,7 +93,6 @@ body_class: sd-card-reference-page
       margin-bottom: 0.4em !important;
     }
     
-    /* Transform tables into vertically stacked data cards */
     .tech-table, 
     .tech-table thead, 
     .tech-table tbody, 
@@ -110,10 +102,11 @@ body_class: sd-card-reference-page
       display: block;
       width: 100% !important;
       box-sizing: border-box;
+      background: transparent !important;
     }
 
     .tech-table thead {
-      display: none; /* Hide traditional table headers */
+      display: none;
     }
 
     .tech-table tr {
@@ -121,10 +114,6 @@ body_class: sd-card-reference-page
       border-radius: 6px;
       margin-bottom: 12px;
       padding: 10px 12px;
-      background-color: rgba(0, 0, 0, 0.015);
-    }
-    body.dark .tech-table tr {
-      background-color: rgba(255, 255, 255, 0.02);
     }
 
     .tech-table td {
@@ -134,27 +123,21 @@ body_class: sd-card-reference-page
       grid-template-columns: 105px 1fr;
       gap: 10px;
       align-items: baseline;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-    }
-    body.dark .tech-table td {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      border-bottom: 1px solid var(--table-border-colour) !important;
     }
 
     .tech-table td:last-child {
       border-bottom: none !important;
     }
 
-    /* Inject labels from data-label attributes */
     .tech-table td::before {
       content: attr(data-label);
       font-weight: 700;
-      color: #666666;
+      color: var(--text-colour);
+      opacity: 0.7;
       font-size: 0.76em;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
-    body.dark .tech-table td::before {
-      color: #AAAAAA;
     }
   }
 </style>
