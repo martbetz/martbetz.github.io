@@ -9,6 +9,9 @@ body_class: colour-test-page
 </head>
 
 <style>
+  :root {
+    --test-border: #808080;
+  }
   .swatch-list {
     display: flex;
     flex-direction: column;
@@ -17,7 +20,7 @@ body_class: colour-test-page
     margin: 20px auto 0 auto;
     width: 262px;
     padding: 16px 24px;
-    border: 2px solid #555555;
+    border: 2px solid var(--test-border);
     box-sizing: border-box;
     text-align: left;
   }
@@ -31,7 +34,7 @@ body_class: colour-test-page
     width: 24px;
     height: 24px;
     flex: 0 0 24px;
-    border: 1px solid #555555;
+    border: 1px solid var(--test-border);
     box-sizing: border-box;
   }
   .swatch-label {
@@ -48,7 +51,7 @@ body_class: colour-test-page
     width: min(calc(100vw - 80px), 400px);
     height: 50px;
     margin: 0 auto;
-    border: 2px solid #555555;
+    border: 2px solid var(--test-border);
     box-sizing: border-box;
   }
 </style>
@@ -72,7 +75,7 @@ body_class: colour-test-page
   <!-- Light Mode -->
   <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Light Mode</h4>
 
-  <div style="width:210px;margin:0 auto;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid var(--test-border);">
     <b>This combination provides a <strong>warm off-white (cream) background</strong> with <strong>near-black (charcoal) text</strong>, rather than the harsher combination of pure white and pure black.</b>
   </div>
 
@@ -94,7 +97,7 @@ body_class: colour-test-page
 
   <!-- Hyperlink Colours -->
 
-  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid var(--test-border);">
     <b>Links are dark
     <span style="color:#B000B0;">magenta</span>,
     hovered-over links are dark
@@ -126,7 +129,7 @@ body_class: colour-test-page
   <!-- Dark Mode -->
   <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Dark Mode</h4>
 
-  <div style="width:210px;margin:0 auto;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid var(--test-border);">
     <b>This combination provides a <strong>dark grey background</strong> with <strong>light grey text</strong>, rather than the harsher combination of pure black and pure white.</b>
   </div>
 
@@ -148,7 +151,7 @@ body_class: colour-test-page
 
   <!-- Hyperlink Colours -->
 
-  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid #CCCCCC;">
+  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid var(--test-border);">
     <b>Links are
     <span style="color:#00CCCC;">cyan</span>,
     hovered-over links are
