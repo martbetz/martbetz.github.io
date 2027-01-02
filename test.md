@@ -31,7 +31,7 @@ body_class: colour-test-page
     width: 24px;
     height: 24px;
     flex: 0 0 24px;
-    border: 1px solid var(--table-border-colour);
+    border: 1px solid #888888;
     box-sizing: border-box;
   }
   .swatch-label {
@@ -61,6 +61,9 @@ body_class: colour-test-page
 <div style="text-align:center;">
 
   <h3 style="text-align:center;margin-top:50px;margin-bottom:30px;"><u>Page Colours</u></h3>
+
+  <!-- Light Mode -->
+  <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Light Mode</h4>
 
   <div style="width:210px;margin:0 auto;padding:24px;background:#E8E8D8;color:#333333;text-align:center;border:2px solid #CCCCCC;">
     <b>This combination provides a <strong>warm off-white (cream) background</strong> with <strong>near-black (charcoal) text</strong>, rather than the harsher combination of pure white and pure black.</b>
@@ -113,6 +116,60 @@ body_class: colour-test-page
 
   <br><br>
 
+  <!-- Dark Mode -->
+  <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Dark Mode</h4>
+
+  <div style="width:210px;margin:0 auto;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid #CCCCCC;">
+    <b>This combination provides a <strong>dark grey background</strong> with <strong>light grey text</strong>, rather than the harsher combination of pure black and pure white.</b>
+  </div>
+
+  <br>
+
+  <!-- Colour Swatches -->
+  <div class="swatch-list">
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#404040;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#404040</span><span class="swatch-desc">(dark grey)</span></span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#F2F2F2;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#F2F2F2</span><span class="swatch-desc">(light grey)</span></span>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Hyperlink Colours -->
+
+  <div style="width:210px;margin:0 auto;margin-top:20px;padding:24px;background:#404040;color:#F2F2F2;text-align:center;border:2px solid #CCCCCC;">
+    <b>Links are
+    <span style="color:#00CCCC;">cyan</span>,
+    hovered-over links are
+    <span style="color:#F55FFF;">magenta</span>,
+    and inline code is
+    <span style="color:#ECC33E;">yellow</span>.</b>
+  </div>
+
+  <br>
+
+  <!-- Colour Swatches -->
+  <div class="swatch-list">
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#00CCCC;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#00CCCC</span><span class="swatch-desc">(cyan)</span></span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#F55FFF;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#F55FFF</span><span class="swatch-desc">(magenta)</span></span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch-box" style="background:#ECC33E;"></span>
+      <span class="swatch-label"><span class="swatch-hex">#ECC33E</span><span class="swatch-desc">(yellow)</span></span>
+    </div>
+  </div>
+
+  <br><br>
+
   <!-- Favicon (Logo) Colours -->
 
   <h3 style="text-align:center;margin-top:20px;margin-bottom:20px;"><u>Favicon Colours</u></h3>
@@ -158,9 +215,10 @@ body_class: colour-test-page
 
   <h3 style="text-align:center;margin-top:20px;margin-bottom:30px;"><u>Image Ratio Set</u></h3>
 
-  <!-- 2:3 Portrait -->
+  <!-- 2:3 Portrait (max-height: 500px => max-width: 333.33px) -->
   <div style="
-    width:min(calc((100vw - 80px) * 2 / 3), 400px);
+    width:min(calc((100vw - 80px) * 2 / 3), 333.33px);
+    max-height:500px;
     aspect-ratio:2/3;
     margin:0 auto;
     background:#777777;
@@ -173,9 +231,9 @@ body_class: colour-test-page
 
   <br>
 
-  <!-- 3:2 Landscape -->
+  <!-- 3:2 Landscape (max-width: 500px) -->
   <div style="
-    width:min(calc(100vw - 80px), 600px);
+    width:min(calc(100vw - 80px), 500px);
     aspect-ratio:3/2;
     margin:0 auto;
     margin-top:20px;
@@ -189,9 +247,9 @@ body_class: colour-test-page
 
   <br>
 
-  <!-- 4:3 Double Portrait -->
+  <!-- 4:3 Landscape (max-width: 500px) -->
   <div style="
-    width:min(calc(100vw - 80px), 600px);
+    width:min(calc(100vw - 80px), 500px);
     aspect-ratio:4/3;
     margin:0 auto;
     margin-top:20px;
@@ -205,9 +263,9 @@ body_class: colour-test-page
 
   <br>
 
-  <!-- 6:2 Landscape (Panoramic) -->
+  <!-- 6:2 Landscape (max-width: 500px) -->
   <div style="
-    width:min(calc(100vw - 80px), 600px);
+    width:min(calc(100vw - 80px), 500px);
     aspect-ratio:6/2;
     margin:0 auto;
     margin-top:20px;
@@ -221,9 +279,9 @@ body_class: colour-test-page
 
   <br>
 
-  <!-- 9:2 Landscape -->
+  <!-- 9:2 Landscape (max-width: 500px) -->
   <div style="
-    width:min(calc(100vw - 80px), 600px);
+    width:min(calc(100vw - 80px), 500px);
     aspect-ratio:9/2;
     margin:0 auto;
     margin-top:20px;
@@ -241,7 +299,7 @@ body_class: colour-test-page
 
   <figure style="margin:0;">
     <div style="
-      width:min(calc(100vw - 80px), 600px);
+      width:min(calc(100vw - 80px), 500px);
       aspect-ratio:3/2;
       margin:0 auto;
       margin-top:20px;
