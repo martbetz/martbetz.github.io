@@ -1,673 +1,242 @@
 ---
-title: SD Card Technical Specification Reference
-layout: page
-body_class: sd-card-reference-page
+layout: "page"
+title: "SD Card Technical Specification Reference"
+date: 2027-01-01
 ---
 
-<head>
-  <meta name="robots" content="noindex, nofollow, noimageindex, noarchive, nocache, nosnippet">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-
-<style>
-  .content-hub {
-    max-width: 1032px;
-    margin: 0 auto;
-    padding: 0 4px;
-    font-family: 'Lato', sans-serif;
-    color: var(--text-colour);
-    line-height: 1.35;
-    box-sizing: border-box;
-    width: 100%;
-  }
-
-  .content-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 500px));
-    justify-content: center;
-    align-items: stretch;
-    gap: 16px;
-    margin: 1.5rem auto 0;
-  }
-
-  .content-card {
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    padding: 16px 18px;
-    border: 1px solid var(--table-border-colour, #888888);
-    border-radius: 8px;
-    background: rgba(128, 128, 128, 0.03);
-    min-width: 0;
-    line-height: 1.35;
-  }
-
-  .content-card h3 {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--table-border-colour, #888888);
-    font-size: 1.2rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--text-colour);
-  }
-
-  /* Card Item Rows with No Outer/Inner Box Line Shading */
-  .card-item {
-    margin-bottom: 12px;
-    padding-bottom: 4px;
-    font-size: 0.88rem;
-    line-height: 1.35;
-  }
-
-  .card-item:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .card-label {
-    display: block;
-    font-size: 0.76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-colour);
-    opacity: 0.7;
-    margin-bottom: 2px;
-  }
-
-  .card-value {
-    display: block;
-    color: var(--text-colour);
-    line-height: 1.35;
-  }
-
-  /* Monochromatic badges (color removed) */
-  .badge-v,
-  .badge-u,
-  .badge-c {
-    font-weight: 700;
-    color: inherit;
-  }
-
-  /* Note section with border only */
-  .highlight-note {
-    background: transparent !important;
-    color: var(--text-colour);
-    border: 1px solid var(--table-border-colour, #888888);
-    padding: 14px 16px;
-    margin: 1.5rem 0;
-    border-radius: 8px;
-    font-size: 0.9em;
-    line-height: 1.35;
-  }
-
-  /* Desktop Table Fallback (Min-width 681px) */
-  .desktop-table-view {
-    display: table;
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1em 0;
-    font-size: 0.88rem;
-  }
-
-  .desktop-table-view th {
-    font-weight: 700;
-    border: 1px solid var(--table-border-colour, #888888);
-    padding: 10px 12px;
-    text-align: left;
-  }
-
-  .desktop-table-view td {
-    border: 1px solid var(--table-border-colour, #888888);
-    padding: 9px 12px;
-    vertical-align: top;
-  }
-
-  @media (max-width: 680px) {
-    .content-grid {
-      grid-template-columns: minmax(0, 500px);
-      gap: 16px;
-    }
-    .desktop-table-view {
-      display: none !important;
-    }
-  }
-
-  @media (min-width: 681px) {
-    .content-card-mobile-only {
-      display: none !important;
-    }
-  }
-</style>
-
-<div class="content-hub">
-
-  <p style="margin-top: -0px">
-    <font size="4">
-      A granular technical breakdown of SD memory card standards, electrical bus architectures, signaling voltage tolerances, pinouts, and real-world camera video bitrate requirements.
-    </font>
-  </p>
-
-  <hr>
-
-  <!-- Infographic Graphic -->
-  <div style="text-align: center; margin: 20px auto; max-width: 100%; box-sizing: border-box;">
-    <img src="UH5qUfyEl7QRpWJD.jpg" alt="SD Card Technical Specification Reference Infographic" style="display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; border: 1px solid var(--table-border-colour, #888888); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-    <small style="display: block; margin-top: 8px; font-size: 0.78em; color: #666; line-height: 1.35;">Figure 1: SD Card Label Symbols, Pinouts (UHS-I vs UHS-II), Bus Modes, and Sustained Write Requirements.</small>
-  </div>
-
-  <br>
-  <hr>
-  <br>
-
-  <!-- 1. Capacity & File System Standards -->
-  <h3><u>1. Capacity Standards & File Systems</u></h3>
-
-  <!-- Mobile Card View -->
-  <div class="content-grid content-card-mobile-only">
-    <div class="content-card">
-      <h3>SD (Legacy)</h3>
-      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">≤ 2 GB</span></div>
-      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">FAT16</span></div>
-      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Byte (Legacy)</span></div>
-      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Cards &gt;2GB violate pure SD 1.1 spec.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>SDHC</h3>
-      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">2 GB – 32 GB</span></div>
-      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">FAT32</span></div>
-      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (32-bit)</span></div>
-      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Strict 4 GB maximum single-file limit.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>SDXC</h3>
-      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">32 GB – 2 TB</span></div>
-      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">exFAT</span></div>
-      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (32-bit)</span></div>
-      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Requires exFAT support in-camera.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>SDUC</h3>
-      <div class="card-item"><span class="card-label">Capacity Range</span><span class="card-value">2 TB – 128 TB</span></div>
-      <div class="card-item"><span class="card-label">Default File System</span><span class="card-value">exFAT</span></div>
-      <div class="card-item"><span class="card-label">Addressing</span><span class="card-value">Block (38-bit)</span></div>
-      <div class="card-item"><span class="card-label">Caveat</span><span class="card-value">Requires SDUC host hardware.</span></div>
-    </div>
-  </div>
-
-  <!-- Desktop Table View -->
-  <table class="desktop-table-view">
-    <thead>
-      <tr>
-        <th style="width: 18%;">Standard</th>
-        <th style="width: 22%;">Capacity Range</th>
-        <th style="width: 18%;">Default FS</th>
-        <th style="width: 18%;">Addressing</th>
-        <th style="width: 24%;">Practical Caveat</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>SD</strong></td>
-        <td>≤ 2 GB</td>
-        <td>FAT16</td>
-        <td>Byte (Legacy)</td>
-        <td>Cards &gt;2GB violate pure SD 1.1 spec.</td>
-      </tr>
-      <tr>
-        <td><strong>SDHC</strong></td>
-        <td>2 GB – 32 GB</td>
-        <td>FAT32</td>
-        <td>Block (32-bit)</td>
-        <td>Strict 4 GB maximum single-file limit.</td>
-      </tr>
-      <tr>
-        <td><strong>SDXC</strong></td>
-        <td>32 GB – 2 TB</td>
-        <td>exFAT</td>
-        <td>Block (32-bit)</td>
-        <td>Requires exFAT support in-camera.</td>
-      </tr>
-      <tr>
-        <td><strong>SDUC</strong></td>
-        <td>2 TB – 128 TB</td>
-        <td>exFAT</td>
-        <td>Block (38-bit)</td>
-        <td>Requires SDUC host hardware.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <br>
-  <hr>
-  <br>
-
-  <!-- 2. Bus Interface & Pinout Specifications -->
-  <h3><u>2. Electrical Bus Interface & Signaling</u></h3>
-
-  <!-- Mobile Card View -->
-  <div class="content-grid content-card-mobile-only">
-    <div class="content-card">
-      <h3>Default Speed</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">25 MHz</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">3.3 V</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">12.5 MB/s</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>High Speed</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">50 MHz</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">3.3 V</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">25 MB/s</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>UHS-I (SDR104)</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">9 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">208 MHz</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">1.8 V / 3.3 V</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">104 MB/s</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>UHS-II (HD312)</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">52 MHz × 2</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">0.4 V (LVDS)</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">312 MB/s (Half) / 156 MB/s (Full)</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>UHS-III</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">Full Duplex</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">0.4 V (LVDS)</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">624 MB/s</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>SD Express</h3>
-      <div class="card-item"><span class="card-label">Pins</span><span class="card-value">17 Pins</span></div>
-      <div class="card-item"><span class="card-label">Max Clock</span><span class="card-value">PCIe Gen 3/4</span></div>
-      <div class="card-item"><span class="card-label">Voltage</span><span class="card-value">NVMe standard</span></div>
-      <div class="card-item"><span class="card-label">Max Bus Speed</span><span class="card-value">985 – 3938 MB/s</span></div>
-    </div>
-  </div>
-
-  <!-- Desktop Table View -->
-  <table class="desktop-table-view">
-    <thead>
-      <tr>
-        <th style="width: 25%;">Bus Mode</th>
-        <th style="width: 15%;">Pins</th>
-        <th style="width: 18%;">Max Clock</th>
-        <th style="width: 18%;">Voltage</th>
-        <th style="width: 24%;">Max Bus Speed</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Default Speed</strong></td>
-        <td>9 Pins</td>
-        <td>25 MHz</td>
-        <td>3.3 V</td>
-        <td>12.5 MB/s</td>
-      </tr>
-      <tr>
-        <td><strong>High Speed</strong></td>
-        <td>9 Pins</td>
-        <td>50 MHz</td>
-        <td>3.3 V</td>
-        <td>25 MB/s</td>
-      </tr>
-      <tr>
-        <td><strong>UHS-I (SDR104)</strong></td>
-        <td>9 Pins</td>
-        <td>208 MHz</td>
-        <td>1.8 V / 3.3 V</td>
-        <td>104 MB/s</td>
-      </tr>
-      <tr>
-        <td><strong>UHS-II (HD312)</strong></td>
-        <td>17 Pins</td>
-        <td>52 MHz × 2</td>
-        <td>0.4 V (LVDS)</td>
-        <td>312 MB/s (Half) / 156 MB/s (Full)</td>
-      </tr>
-      <tr>
-        <td><strong>UHS-III</strong></td>
-        <td>17 Pins</td>
-        <td>Full Duplex</td>
-        <td>0.4 V (LVDS)</td>
-        <td>624 MB/s</td>
-      </tr>
-      <tr>
-        <td><strong>SD Express</strong></td>
-        <td>17 Pins</td>
-        <td>PCIe Gen 3/4</td>
-        <td>NVMe std</td>
-        <td>985 – 3938 MB/s</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="highlight-note">
-    <strong>UHS-I "Overclocking":</strong> Consumer cards claiming "Up to 170–200 MB/s" read speeds use out-of-spec clock frequencies supported <em>only</em> by specific USB readers from that brand. Inside cameras, they operate at standard UHS-I SDR104 limits (~95–100 MB/s practical).
-  </div>
-
-  <br>
-  <hr>
-  <br>
-
-  <!-- 3. Speed Class Ratings -->
-  <h3><u>3. Speed Class Ratings & Guaranteed Minimum Writes</u></h3>
-
-  <!-- Mobile Card View -->
-  <div class="content-grid content-card-mobile-only">
-    <div class="content-card">
-      <h3><span class="badge-v">Video Speed Class V90</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V90</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>90 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">8K, 4K ALL-Intra, ProRes 422, uncompressed burst</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-v">Video Speed Class V60</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V60</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>60 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">4K 60p/120p, 6K, high-bitrate LongGOP / All-I</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-v">Video Speed Class V30</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V30</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>30 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Standard 4K 24p/30p, high-FPS photography</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-u">UHS Speed Class U3</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">U3</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>30 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Identical baseline to V30 standard</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-v">Video Speed Class V10</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">V10</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Full HD 1080p, basic 4K recording</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-u">UHS Speed Class U1</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">U1</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Identical baseline to V10 / Class 10</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3><span class="badge-c">Legacy Speed Class 10</span></h3>
-      <div class="card-item"><span class="card-label">Symbol</span><span class="card-value">C10</span></div>
-      <div class="card-item"><span class="card-label">Min Write</span><span class="card-value"><strong>10 MB/s</strong></span></div>
-      <div class="card-item"><span class="card-label">Primary Use Cases</span><span class="card-value">Standard Full HD 1080p video</span></div>
-    </div>
-  </div>
-
-  <!-- Desktop Table View -->
-  <table class="desktop-table-view">
-    <thead>
-      <tr>
-        <th style="width: 25%;">Class Designation</th>
-        <th style="width: 15%;">Symbol</th>
-        <th style="width: 22%;">Min Write</th>
-        <th style="width: 38%;">Primary Use Cases</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="badge-v">Video V90</span></td>
-        <td>V90</td>
-        <td><strong>90 MB/s</strong></td>
-        <td>8K, 4K ALL-Intra, ProRes 422, uncompressed burst</td>
-      </tr>
-      <tr>
-        <td><span class="badge-v">Video V60</span></td>
-        <td>V60</td>
-        <td><strong>60 MB/s</strong></td>
-        <td>4K 60p/120p, 6K, high-bitrate LongGOP / All-I</td>
-      </tr>
-      <tr>
-        <td><span class="badge-v">Video V30</span></td>
-        <td>V30</td>
-        <td><strong>30 MB/s</strong></td>
-        <td>Standard 4K 24p/30p, high-FPS photography</td>
-      </tr>
-      <tr>
-        <td><span class="badge-u">UHS U3</span></td>
-        <td>U3</td>
-        <td><strong>30 MB/s</strong></td>
-        <td>Identical baseline to V30 standard</td>
-      </tr>
-      <tr>
-        <td><span class="badge-v">Video V10</span></td>
-        <td>V10</td>
-        <td><strong>10 MB/s</strong></td>
-        <td>Full HD 1080p, basic 4K recording</td>
-      </tr>
-      <tr>
-        <td><span class="badge-u">UHS U1</span></td>
-        <td>U1</td>
-        <td><strong>10 MB/s</strong></td>
-        <td>Identical baseline to V10 / Class 10</td>
-      </tr>
-      <tr>
-        <td><span class="badge-c">Legacy Class 10</span></td>
-        <td>C10</td>
-        <td><strong>10 MB/s</strong></td>
-        <td>Standard Full HD 1080p video</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <br>
-  <hr>
-  <br>
-
-  <!-- 4. Video Bitrate vs. Card Requirement Calculator -->
-  <h3><u>4. Camera Bitrate (Mbps) to SD Card (MB/s) Reference</u></h3>
-
-  <!-- Mobile Card View -->
-  <div class="content-grid content-card-mobile-only">
-    <div class="content-card">
-      <h3>50 Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">6.25 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~7.5 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>100 Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">12.5 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~15.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>200 Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">25.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~30.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V30</span> / <span class="badge-u">U3</span></span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>400 Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">50.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~60.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V60</span> (V30 will abort)</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>600 Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">75.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~90.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V90</span></span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>720+ Mbps</h3>
-      <div class="card-item"><span class="card-label">Data Conversion</span><span class="card-value">90.0+ MB/s</span></div>
-      <div class="card-item"><span class="card-label">Required Write + Safety</span><span class="card-value">~108.0 MB/s</span></div>
-      <div class="card-item"><span class="card-label">Minimum SD Class</span><span class="card-value"><span class="badge-v">V90</span> (Marginal; CFexpress preferred)</span></div>
-    </div>
-  </div>
-
-  <!-- Desktop Table View -->
-  <table class="desktop-table-view">
-    <thead>
-      <tr>
-        <th style="width: 22%;">Camera Bitrate</th>
-        <th style="width: 22%;">Data Conversion</th>
-        <th style="width: 26%;">Required Write + Safety</th>
-        <th style="width: 30%;">Minimum SD Class</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>50 Mbps</strong></td>
-        <td>6.25 MB/s</td>
-        <td>~7.5 MB/s</td>
-        <td><span class="badge-v">V10</span> / <span class="badge-u">U1</span> / <span class="badge-c">C10</span></td>
-      </tr>
-      <tr>
-        <td><strong>100 Mbps</strong></td>
-        <td>12.5 MB/s</td>
-        <td>~15.0 MB/s</td>
-        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
-      </tr>
-      <tr>
-        <td><strong>200 Mbps</strong></td>
-        <td>25.0 MB/s</td>
-        <td>~30.0 MB/s</td>
-        <td><span class="badge-v">V30</span> / <span class="badge-u">U3</span></td>
-      </tr>
-      <tr>
-        <td><strong>400 Mbps</strong></td>
-        <td>50.0 MB/s</td>
-        <td>~60.0 MB/s</td>
-        <td><span class="badge-v">V60</span> (V30 will abort)</td>
-      </tr>
-      <tr>
-        <td><strong>600 Mbps</strong></td>
-        <td>75.0 MB/s</td>
-        <td>~90.0 MB/s</td>
-        <td><span class="badge-v">V90</span></td>
-      </tr>
-      <tr>
-        <td><strong>720+ Mbps</strong></td>
-        <td>90.0+ MB/s</td>
-        <td>~108.0 MB/s</td>
-        <td><span class="badge-v">V90</span> (Marginal; CFexpress preferred)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <br>
-  <hr>
-  <br>
-
-  <!-- 5. NAND Type & Flash Endurance -->
-  <h3><u>5. Flash NAND Cell Architecture & Endurance</u></h3>
-
-  <!-- Mobile Card View -->
-  <div class="content-grid content-card-mobile-only">
-    <div class="content-card">
-      <h3>SLC</h3>
-      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">1 bit</span></div>
-      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~50k – 100k</span></div>
-      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Extreme cost. Industrial/military cards only.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>pSLC</h3>
-      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">1 bit (emulated)</span></div>
-      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~20k – 30k</span></div>
-      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">TLC run at 1-bit. Continuous sustained write. V90 cards.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>MLC</h3>
-      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">2 bits</span></div>
-      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~3k – 10k</span></div>
-      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Consistent performance. High-end video & dashcams.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>TLC</h3>
-      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">3 bits</span></div>
-      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~1.5k – 3k</span></div>
-      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Standard consumer SD cards. Uses SLC write caches.</span></div>
-    </div>
-
-    <div class="content-card">
-      <h3>QLC</h3>
-      <div class="card-item"><span class="card-label">Bits/Cell</span><span class="card-value">4 bits</span></div>
-      <div class="card-item"><span class="card-label">P/E Cycles</span><span class="card-value">~500 – 1k</span></div>
-      <div class="card-item"><span class="card-label">Application & Characteristics</span><span class="card-value">Budget cards. Drops speed heavily when cache fills.</span></div>
-    </div>
-  </div>
-
-  <!-- Desktop Table View -->
-  <table class="desktop-table-view">
-    <thead>
-      <tr>
-        <th style="width: 20%;">NAND Type</th>
-        <th style="width: 15%;">Bits/Cell</th>
-        <th style="width: 22%;">P/E Cycles</th>
-        <th style="width: 43%;">Application & Characteristics</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>SLC</strong></td>
-        <td>1 bit</td>
-        <td>~50k – 100k</td>
-        <td>Extreme cost. Industrial/military cards only.</td>
-      </tr>
-      <tr>
-        <td><strong>pSLC</strong></td>
-        <td>1 bit (emulated)</td>
-        <td>~20k – 30k</td>
-        <td>TLC run at 1-bit. Continuous sustained write. V90 cards.</td>
-      </tr>
-      <tr>
-        <td><strong>MLC</strong></td>
-        <td>2 bits</td>
-        <td>~3k – 10k</td>
-        <td>Consistent performance. High-end video & dashcams.</td>
-      </tr>
-      <tr>
-        <td><strong>TLC</strong></td>
-        <td>3 bits</td>
-        <td>~1.5k – 3k</td>
-        <td>Standard consumer SD cards. Uses SLC write caches.</td>
-      </tr>
-      <tr>
-        <td><strong>QLC</strong></td>
-        <td>4 bits</td>
-        <td>~500 – 1k</td>
-        <td>Budget cards. Drops speed heavily when cache fills.</td>
-      </tr>
-    </tbody>
-  </table>
-
+<div style="width: 100%; margin: -15px 0 0 0; padding: 0; text-align: center; box-sizing: border-box;">
+  <img
+    src="https://raw.githubusercontent.com/martbetz/martbetz.github.io/refs/heads/main/_includes/custom/cards.png"
+    alt="Cell Reference List"
+    style="display: block; width: 400px; max-width: 100%; height: auto; margin: 0 auto; padding: 0; float: none; box-sizing: border-box;"
+  >
 </div>
+
+<p style="margin-top: 0px !important;"><font size="4">A granular technical breakdown of SD memory card standards, electrical bus architectures, signaling voltage tolerances, pinouts, and real-world camera video bitrate requirements.</font></p>
+
+<hr>
+
+<span style="display:block; margin-left:2em; margin-right:2em">
+<b>Note on UHS-I "Overclocking":</b> Consumer cards claiming "Up to 170–200 MB/s" read speeds use out-of-spec clock frequencies supported <i>only</i> by specific USB readers from that brand. Inside cameras, they operate at standard UHS-I SDR104 limits (~95–100 MB/s practical).
+</span>
+
+<hr>
+
+<h3><strong>Capacity Standards &amp; File Systems — SD (Legacy)</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Capacity Range: ≤ 2 GB</li>
+  <li style="margin-bottom: 6px;">Default File System: FAT16</li>
+  <li style="margin-bottom: 6px;">Addressing: Byte (Legacy)</li>
+  <li style="margin-bottom: 6px;">Practical Caveat: Cards &gt;2GB violate pure SD 1.1 spec.</li>
+</ul>
+
+<h3><strong>Capacity Standards &amp; File Systems — SDHC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Capacity Range: 2 GB – 32 GB</li>
+  <li style="margin-bottom: 6px;">Default File System: FAT32</li>
+  <li style="margin-bottom: 6px;">Addressing: Block (32-bit)</li>
+  <li style="margin-bottom: 6px;">Practical Caveat: Strict 4 GB maximum single-file limit.</li>
+</ul>
+
+<h3><strong>Capacity Standards &amp; File Systems — SDXC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Capacity Range: 32 GB – 2 TB</li>
+  <li style="margin-bottom: 6px;">Default File System: exFAT</li>
+  <li style="margin-bottom: 6px;">Addressing: Block (32-bit)</li>
+  <li style="margin-bottom: 6px;">Practical Caveat: Requires exFAT support in-camera.</li>
+</ul>
+
+<h3><strong>Capacity Standards &amp; File Systems — SDUC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Capacity Range: 2 TB – 128 TB</li>
+  <li style="margin-bottom: 6px;">Default File System: exFAT</li>
+  <li style="margin-bottom: 6px;">Addressing: Block (38-bit)</li>
+  <li style="margin-bottom: 6px;">Practical Caveat: Requires SDUC host hardware.</li>
+</ul>
+
+<hr>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — Default Speed</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 9 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: 25 MHz</li>
+  <li style="margin-bottom: 6px;">Voltage: 3.3 V</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 12.5 MB/s</li>
+</ul>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — High Speed</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 9 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: 50 MHz</li>
+  <li style="margin-bottom: 6px;">Voltage: 3.3 V</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 25 MB/s</li>
+</ul>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — UHS-I (SDR104)</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 9 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: 208 MHz</li>
+  <li style="margin-bottom: 6px;">Voltage: 1.8 V / 3.3 V</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 104 MB/s</li>
+</ul>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — UHS-II (HD312)</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 17 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: 52 MHz × 2</li>
+  <li style="margin-bottom: 6px;">Voltage: 0.4 V (LVDS)</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 312 MB/s (Half) / 156 MB/s (Full)</li>
+</ul>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — UHS-III</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 17 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: Full Duplex</li>
+  <li style="margin-bottom: 6px;">Voltage: 0.4 V (LVDS)</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 624 MB/s</li>
+</ul>
+
+<h3><strong>Electrical Bus Interface &amp; Signaling — SD Express</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Pins: 17 Pins</li>
+  <li style="margin-bottom: 6px;">Max Clock: PCIe Gen 3/4</li>
+  <li style="margin-bottom: 6px;">Voltage: NVMe standard</li>
+  <li style="margin-bottom: 6px;">Max Bus Speed: 985 – 3938 MB/s</li>
+</ul>
+
+<hr>
+
+<h3><strong>Speed Class Ratings — Video Speed Class V90</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: V90</li>
+  <li style="margin-bottom: 6px;">Min Write: 90 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: 8K, 4K ALL-Intra, ProRes 422, uncompressed burst</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — Video Speed Class V60</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: V60</li>
+  <li style="margin-bottom: 6px;">Min Write: 60 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: 4K 60p/120p, 6K, high-bitrate LongGOP / All-I</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — Video Speed Class V30</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: V30</li>
+  <li style="margin-bottom: 6px;">Min Write: 30 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: Standard 4K 24p/30p, high-FPS photography</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — UHS Speed Class U3</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: U3</li>
+  <li style="margin-bottom: 6px;">Min Write: 30 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: Identical baseline to V30 standard</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — Video Speed Class V10</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: V10</li>
+  <li style="margin-bottom: 6px;">Min Write: 10 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: Full HD 1080p, basic 4K recording</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — UHS Speed Class U1</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: U1</li>
+  <li style="margin-bottom: 6px;">Min Write: 10 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: Identical baseline to V10 / Class 10</li>
+</ul>
+
+<h3><strong>Speed Class Ratings — Legacy Speed Class 10</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Symbol: C10</li>
+  <li style="margin-bottom: 6px;">Min Write: 10 MB/s</li>
+  <li style="margin-bottom: 6px;">Primary Use Cases: Standard Full HD 1080p video</li>
+</ul>
+
+<hr>
+
+<h3><strong>Bitrate Reference — 50 Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 6.25 MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~7.5 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V10 / U1 / C10</li>
+</ul>
+
+<h3><strong>Bitrate Reference — 100 Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 12.5 MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~15.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V30 / U3</li>
+</ul>
+
+<h3><strong>Bitrate Reference — 200 Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 25.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~30.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V30 / U3</li>
+</ul>
+
+<h3><strong>Bitrate Reference — 400 Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 50.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~60.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V60 (V30 will abort)</li>
+</ul>
+
+<h3><strong>Bitrate Reference — 600 Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 75.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~90.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V90</li>
+</ul>
+
+<h3><strong>Bitrate Reference — 720+ Mbps</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Data Conversion: 90.0+ MB/s</li>
+  <li style="margin-bottom: 6px;">Required Write + Safety: ~108.0 MB/s</li>
+  <li style="margin-bottom: 6px;">Minimum SD Class: V90 (Marginal; CFexpress preferred)</li>
+</ul>
+
+<hr>
+
+<h3><strong>Flash NAND Architecture — SLC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Bits/Cell: 1 bit</li>
+  <li style="margin-bottom: 6px;">P/E Cycles: ~50k – 100k</li>
+  <li style="margin-bottom: 6px;">Application &amp; Notes: Extreme cost. Industrial/military cards only.</li>
+</ul>
+
+<h3><strong>Flash NAND Architecture — pSLC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Bits/Cell: 1 bit (emulated)</li>
+  <li style="margin-bottom: 6px;">P/E Cycles: ~20k – 30k</li>
+  <li style="margin-bottom: 6px;">Application &amp; Notes: TLC run at 1-bit. Continuous sustained write. V90 cards.</li>
+</ul>
+
+<h3><strong>Flash NAND Architecture — MLC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Bits/Cell: 2 bits</li>
+  <li style="margin-bottom: 6px;">P/E Cycles: ~3k – 10k</li>
+  <li style="margin-bottom: 6px;">Application &amp; Notes: Consistent performance. High-end video &amp; dashcams.</li>
+</ul>
+
+<h3><strong>Flash NAND Architecture — TLC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Bits/Cell: 3 bits</li>
+  <li style="margin-bottom: 6px;">P/E Cycles: ~1.5k – 3k</li>
+  <li style="margin-bottom: 6px;">Application &amp; Notes: Standard consumer SD cards. Uses SLC write caches.</li>
+</ul>
+
+<h3><strong>Flash NAND Architecture — QLC</strong></h3>
+<ul style="line-height: 1.8; margin-top: 6px;">
+  <li style="margin-bottom: 6px;">Bits/Cell: 4 bits</li>
+  <li style="margin-bottom: 6px;">P/E Cycles: ~500 – 1k</li>
+  <li style="margin-bottom: 6px;">Application &amp; Notes: Budget cards. Drops speed heavily when cache fills.</li>
+</ul>
+
+<hr>
+
+<p style="margin-top: 0px !important;"><b>An Important note on UHS-I overclocking: consumer cards claiming "Up to 170–200 MB/s" read speeds use out-of-spec clock frequencies supported only by specific USB readers from that brand; inside cameras, they operate at standard UHS-I SDR104 limits (~95–100 MB/s practical).
+</b></p>
