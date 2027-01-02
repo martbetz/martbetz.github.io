@@ -156,7 +156,7 @@ body_class: colour-test-page
     <span style="color:#00CCCC;">cyan</span>,
     hovered-over links are
     <span style="color:#F55FFF;">magenta</span>,
-    and inline code is
+    and inline/block code text is
     <span style="color:#ECC33E;">yellow</span>.</b>
   </div>
 
