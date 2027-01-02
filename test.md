@@ -17,7 +17,7 @@ body_class: colour-test-page
     margin: 20px auto 0 auto;
     width: 262px;
     padding: 16px 24px;
-    border: 2px solid #CCCCCC;
+    border: 2px solid #555555;
     box-sizing: border-box;
     text-align: left;
   }
@@ -31,7 +31,7 @@ body_class: colour-test-page
     width: 24px;
     height: 24px;
     flex: 0 0 24px;
-    border: 1px solid #888888;
+    border: 1px solid #555555;
     box-sizing: border-box;
   }
   .swatch-label {
@@ -48,7 +48,7 @@ body_class: colour-test-page
     width: min(calc(100vw - 80px), 400px);
     height: 50px;
     margin: 0 auto;
-    border: 2px solid #CCCCCC;
+    border: 2px solid #555555;
     box-sizing: border-box;
   }
 </style>
