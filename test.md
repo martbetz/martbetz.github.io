@@ -114,7 +114,7 @@ body_class: colour-test-page
     </div>
   </div>
 
-  <br><br>
+  <br>
 
   <!-- Dark Mode -->
   <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Dark Mode</h4>
