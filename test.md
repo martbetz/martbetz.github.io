@@ -44,6 +44,13 @@ body_class: colour-test-page
   .swatch-desc {
     margin-left: 12px;
   }
+  .range-box {
+    width: min(calc(100vw - 80px), 400px);
+    height: 50px;
+    margin: 0 auto;
+    border: 2px solid #CCCCCC;
+    box-sizing: border-box;
+  }
 </style>
 
 <p style="margin-top: -0px">
@@ -114,7 +121,7 @@ body_class: colour-test-page
     </div>
   </div>
 
-  <br>
+  <br><br>
 
   <!-- Dark Mode -->
   <h4 style="text-align:center;margin-top:20px;margin-bottom:16px;">Dark Mode</h4>
@@ -371,10 +378,7 @@ body_class: colour-test-page
 
   <h3 style="text-align:center;margin-top:20px;margin-bottom:30px;"><u>Full Colour Range</u></h3>
 
-  <div style="
-    width:min(calc(100vw - 80px), 400px);
-    height:50px;
-    margin:0 auto;
+  <div class="range-box" style="
     background:linear-gradient(
       to right,
       #FF0000 0%,
@@ -408,10 +412,7 @@ body_class: colour-test-page
 
   <h3 style="text-align:center;margin-top:20px;margin-bottom:30px;"><u>Full Greyscale Range</u></h3>
 
-  <div style="
-    width:min(calc(100vw - 80px), 400px);
-    height:50px;
-    margin:0 auto;
+  <div class="range-box" style="
     background:linear-gradient(
       to right,
       #000000 0%,
